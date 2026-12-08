@@ -124,8 +124,12 @@ function paginate(){
   sheets.forEach((s,i)=>s.querySelector('.pn').textContent=(i+1)+' / '+sheets.length);
   const fitZ=()=>{ const avail=Math.min(window.innerWidth,document.documentElement.clientWidth)-24; const z=Math.min(1,avail/794); box.style.setProperty('--z',z.toFixed(3)); };
   fitZ(); window.addEventListener('resize',fitZ);
-  const c=document.getElementById('apCount'); if(c) c.textContent=sheets.length+' páginas A4';
+  const c=document.getElementById('apCount'); if(c) c.textContent=sheets.length+' páginas';
 }
+
+const apPrint=document.getElementById('apPrint');
+if(apPrint) apPrint.addEventListener('click',()=>{ const go=()=>{ try{ window.print(); }catch(e){ document.getElementById('apMsg').hidden=false; } };
+  if(!paginated){ paginated=true; (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{ paginate(); setTimeout(go,100); }); } else go(); });
 
 /* ================= slides ================= */
 const deck=document.querySelector('.deck'), shell=document.querySelector('.deckshell');

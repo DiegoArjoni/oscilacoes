@@ -49,7 +49,9 @@ function build(dir) {
   let body = `<main>
 <section class="tab" id="conteudo"><div class="wrap">${cont}</div></section>
 <section class="tab" id="apostila">
-  <div class="ap-tools"><p>Versão para impressão em folhas A4 (<span id="apCount">paginando…</span>). Para imprimir ou salvar em PDF, abra o arquivo HTML no navegador, vá a esta aba e use Ctrl+P com margens “nenhuma”; o PDF pronto acompanha o kit.</p></div>
+  <div class="ap-tools"><p>Versão para impressão em folhas A4 (<span id="apCount">paginando…</span>). Baixe o PDF pronto ou gere um novo pelo navegador (em “Destino”, escolha “Salvar como PDF”; margens: nenhuma).</p>
+    <div class="btnrow">${process.env.PUBLIC ? `<a class="btn primary" href="pdf/aula${String(meta.n).padStart(2, '0')}-apostila.pdf" download>Baixar PDF</a>` : ''}<button type="button" id="apPrint"${process.env.PUBLIC ? '' : ' class="primary"'}>Imprimir / salvar como PDF</button></div>
+    <p id="apMsg" class="note" hidden>O visualizador atual não permite imprimir. Abra a página diretamente no navegador e tente de novo.</p></div>
   <div class="flow" data-head="${meta.head} · ${meta.short}" data-foot="Aula ${meta.n}">${ap}</div>
   <div class="sheets"></div>
 </section>
