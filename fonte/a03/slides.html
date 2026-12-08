@@ -1,0 +1,149 @@
+<section class="slide title">
+  <span class="kick">Oscilações e Ondas Mecânicas · Aula 3</span>
+  <h1>Energia no movimento harmônico simples</h1>
+  <p>Conservação, gráficos de energia, mola vertical, método da energia e pequenas oscilações.</p>
+</section>
+
+<section class="slide">
+  <h2><small>Hoje</small>Objetivos da aula</h2>
+  <ul class="big">
+    <li>Mostrar que \(E = \tfrac12 kA^2\) é constante</li>
+    <li>Ler gráficos de K e U em função de x e de t</li>
+    <li>Usar energia para achar amplitude e velocidade</li>
+    <li>Achar \(\omega_0\) pelo método da energia</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2><small>Revisão</small>Sistema conservativo</h2>
+  <div class="formula key">\[\Delta K + \Delta U = 0\]</div>
+  <div class="formula">\[K = \tfrac12 mv^2 \qquad U_{el} = \tfrac12 kx^2 \qquad U_g = mgh\]</div>
+  <div class="q">Sem atrito, a energia do oscilador só muda de forma.</div>
+</section>
+
+<section class="slide">
+  <h2><small>Demonstração</small>A energia total do MHS</h2>
+  <div class="formula">\[E = \tfrac12 kA^2\operatorname{sen}^2(\omega_0 t + \theta_0) + \tfrac12 mA^2\omega_0^2\cos^2(\omega_0 t + \theta_0)\]</div>
+  <p>Com \(m\omega_0^2 = k\) e \(\operatorname{sen}^2 + \cos^2 = 1\):</p>
+  <div class="formula key">\[E = \tfrac12 kA^2 = \tfrac12 mv_{máx}^2\]</div>
+  <p class="muted">Energia ∝ amplitude². Dobrar A quadruplica E.</p>
+</section>
+
+<section class="slide">
+  <h2><small>Energia × posição</small>O poço parabólico</h2>
+  <div class="two w">
+    <figure><!--fig:energiaX--></figure>
+    <div>
+      <div class="formula key">\[v = \pm\,\omega_0\sqrt{A^2 - x^2}\]</div>
+      <ul>
+        <li>\(x = 0\): só cinética</li>
+        <li>\(x = \pm A\): só potencial, retorno</li>
+        <li>\(K = U\) em \(x = \pm A/\sqrt2\)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2><small>Energia × tempo</small>K e U trocam de lugar</h2>
+  <div class="two w">
+    <figure><!--fig:energiaT--></figure>
+    <ul>
+      <li>K e U oscilam com <b>o dobro</b> da frequência</li>
+      <li>Média de cada uma: \(E/2\)</li>
+      <li>A soma é uma reta horizontal</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2><small>Experimente</small>Simulador de energia</h2>
+  <div class="sim" data-sim="energia"></div>
+</section>
+
+<section class="slide">
+  <h2><small>Atalho</small>Amplitude pela energia</h2>
+  <div class="formula key">\[\tfrac12 kA^2 = \tfrac12 kx_0^2 + \tfrac12 mv_0^2 \;\Rightarrow\; A = \sqrt{x_0^2 + \frac{m}{k}v_0^2}\]</div>
+  <div class="q"><b>Exemplo:</b> 0,500 kg, k = 100 N/m, deslocado 20 cm e empurrado a 2,0 m/s.<br><span class="ans">E = 1,00 + 2,00 = 3,00 J → A = √(2E/k) = 0,245 m</span></div>
+</section>
+
+<section class="slide">
+  <h2><small>Mola vertical</small>Duas potenciais, um só poço</h2>
+  <div class="formula">\[U_{el} + U_g = \tfrac12 k(\delta + y)^2 - mgy = \tfrac12 k\delta^2 + (k\delta - mg)\,y + \tfrac12 ky^2\]</div>
+  <div class="formula key">\[U_{total} = \tfrac12 ky^2 + \text{cte}\quad (k\delta = mg)\]</div>
+  <p class="muted">Medindo y a partir do equilíbrio, tudo funciona como na mola horizontal. Mas a energia <i>só elástica</i> é \(\tfrac12 k(\delta + y)^2\).</p>
+</section>
+
+<section class="slide">
+  <h2><small>Ferramenta</small>Método da energia</h2>
+  <div class="formula key">\[E = \tfrac12 m_{eq}\dot x^2 + \tfrac12 k_{eq}x^2 \;\Rightarrow\; \omega_0 = \sqrt{\frac{k_{eq}}{m_{eq}}}\]</div>
+  <div class="two">
+    <figure><!--fig:cilindro--></figure>
+    <div>
+      <div class="formula">\[E = \tfrac12\left(\tfrac32 m\right)\dot x^2 + \tfrac12 kx^2\]</div>
+      <div class="formula">\[\omega_0 = \sqrt{\frac{2k}{3m}}\]</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2><small>No laboratório</small>A mola também tem massa</h2>
+  <div class="two w">
+    <figure><!--fig:mola_massa--></figure>
+    <div>
+      <div class="formula key">\[m_{eq} = M + \frac{m_{mola}}{3}\]</div>
+      <p>1,20 kg numa mola de 0,60 kg: o período sobe cerca de 8 %.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2><small>Generalização</small>Todo poço é parabólico no fundo</h2>
+  <div class="two w">
+    <figure><!--fig:poco--></figure>
+    <div>
+      <div class="formula">\[U \approx U(x_{eq}) + \tfrac12 U''(x_{eq})(x - x_{eq})^2\]</div>
+      <div class="formula key">\[\omega_0 = \sqrt{U''(x_{eq})/m}\]</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2><small>Exemplo</small>Leitura de gráfico de velocidade</h2>
+  <div class="two w">
+    <figure><!--fig:ex_t02_3--></figure>
+    <div>
+      <p>m = 0,100 kg. Ache E e x(t).</p>
+      <div class="formula">\[E = \tfrac12 mv_{máx}^2 = 0{,}800\ \text{J}\]</div>
+      <div class="formula">\[\omega_0 = 10{,}5\ \text{rad/s},\ A = 0{,}382\ \text{m}\]</div>
+      <div class="formula key">\[x = 0{,}382\operatorname{sen}(10{,}5t - 1{,}19)\ \text{m}\]</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2><small>Teste rápido</small>Verdadeiro ou falso?</h2>
+  <div class="two">
+    <ul>
+      <li>Em \(x = A/2\), metade da energia é cinética.</li>
+      <li>Aumentar a massa com A fixa aumenta E.</li>
+      <li>K atinge o máximo duas vezes por ciclo.</li>
+    </ul>
+    <div class="q"><span class="ans">F (é 3/4) · F (E = ½kA² não depende de m) · V</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2><small>Resumo</small>Para levar</h2>
+  <div class="two">
+    <div>
+      <div class="formula">\[E = \tfrac12 kA^2\]</div>
+      <div class="formula">\[v = \pm\omega_0\sqrt{A^2 - x^2}\]</div>
+    </div>
+    <div>
+      <div class="formula">\[\omega_0 = \sqrt{k_{eq}/m_{eq}}\]</div>
+      <div class="formula">\[k_{ef} = U''(x_{eq})\]</div>
+    </div>
+  </div>
+  
+</section>

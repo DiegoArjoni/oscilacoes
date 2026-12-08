@@ -1,0 +1,153 @@
+<section class="slide title">
+  <span class="kick">Oscilações e Ondas Mecânicas · Aula 1</span>
+  <h1>Apresentação e movimento periódico</h1>
+  <p>O que vamos estudar, como funciona a disciplina e o vocabulário de tudo que se repete.</p>
+</section>
+
+<section class="slide">
+  <h2><small>Hoje</small>Objetivos da aula</h2>
+  <ul class="big">
+    <li>Conhecer o programa, as aulas e a avaliação</li>
+    <li>Ver onde vibrações aparecem em engenharia</li>
+    <li>Período, frequência, frequência angular, rpm</li>
+    <li>Descrever uma senoide por \(A\), \(\omega\) e \(\theta_0\)</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2><small>A disciplina</small>Quatro etapas, um ingrediente a mais por vez</h2>
+  <div class="cols">
+    <div class="card"><span class="tag">1</span><h4>Harmônico simples</h4><p>massa + rigidez</p></div>
+    <div class="card"><span class="tag">2</span><h4>Amortecido</h4><p>+ dissipação</p></div>
+    <div class="card"><span class="tag">3</span><h4>Forçado</h4><p>+ força externa</p></div>
+    <div class="card"><span class="tag">4</span><h4>Ondas</h4><p>+ propagação</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2><small>Organização</small>Como as aulas funcionam</h2>
+  <div class="two">
+    <ul>
+      <li>Por semana: teoria ou exercícios + atividade prática</li>
+      <li>O mesmo problema por três caminhos:</li>
+    </ul>
+    <div class="q"><b>Modelo analítico</b> · equação e solução à mão<br><b>Cálculo numérico</b> · o mesmo modelo no computador<br><b>Experimento</b> · medir e confrontar com o modelo</div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2><small>Organização</small>Avaliação dos trabalhos</h2>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Trabalho</th><th>Conteúdo</th><th>Peso</th></tr>
+    <tr><td>T1</td><td>Listas de exercícios</td><td class="nw">10 %</td></tr>
+    <tr><td>T2</td><td>Relatórios das atividades práticas</td><td class="nw">60 %</td></tr>
+    <tr><td>T3</td><td>Projeto semestral em etapas: relatório, apresentação e arguição</td><td class="nw">30 %</td></tr>
+  </table></div>
+  <p class="muted">Além das provas previstas no calendário.</p>
+</section>
+
+<section class="slide">
+  <h2><small>Motivação</small>Queremos que vibre?</h2>
+  <div class="two">
+    <div class="q"><b>Sim</b><br>relógio de quartzo (32 768 Hz) · peneiras · vibradores de concreto · instrumentos musicais</div>
+    <div class="q"><b>Não</b><br>Passarela do Milênio (2000) · bombas e ventiladores desbalanceados · suspensão de veículos</div>
+  </div>
+  <p class="big">A pergunta de todo projeto: <b>com que frequência o sistema gosta de vibrar, e com que frequência ele será excitado?</b></p>
+</section>
+
+<section class="slide">
+  <h2><small>Definição</small>Movimento periódico</h2>
+  <div class="two w">
+    <figure><!--fig:periodicos--></figure>
+    <div>
+      <div class="formula key">\[x(t + T) = x(t)\]</div>
+      <p>Se repete igual a cada \(T\). Se vai e volta em torno do equilíbrio, é também <b>oscilatório</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2><small>Vocabulário</small>Período, frequência, rotação</h2>
+  <div class="two">
+    <div>
+      <div class="formula">\[f = \frac{1}{T}\ \text{(Hz)}\]</div>
+      <div class="formula">\[\omega = 2\pi f = \frac{2\pi}{T}\ \text{(rad/s)}\]</div>
+      <div class="formula">\[f = \frac{n}{60}\ \ (n\ \text{em rpm})\]</div>
+    </div>
+    <div class="q">Motor a 1 800 rpm<br><span class="ans">f = 30 Hz · T = 33,3 ms · ω = 188,5 rad/s</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2><small>Movimento harmônico</small>A senoide</h2>
+  <div class="formula key">\[x(t) = A\operatorname{sen}(\omega t + \theta_0)\]</div>
+  <ul>
+    <li>\(A\): amplitude, \(x\) entre \(-A\) e \(+A\)</li>
+    <li>\(\omega\): frequência angular</li>
+    <li>\(\omega t + \theta_0\): fase; \(\theta_0\) é a fase inicial (rad)</li>
+    <li>Livros com cosseno: \(\phi_0 = \theta_0 - \pi/2\)</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2><small>Gráfico</small>Onde está cada parâmetro</h2>
+  <figure><!--fig:xt--></figure>
+</section>
+
+<section class="slide">
+  <h2><small>Experimente</small>Senoide como sombra de um giro</h2>
+  <div class="sim" data-sim="fasor" data-mode="param"></div>
+</section>
+
+<section class="slide">
+  <h2><small>Na máquina</small>Scotch yoke</h2>
+  <div class="two w">
+    <figure><!--fig:scotch--></figure>
+    <p>O pino da manivela corre numa corrediça que só se move numa direção: rotação uniforme vira \(y = r\operatorname{sen}(\omega t + \theta_0)\), exatamente.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <h2><small>Método</small>Lendo A, T e θ₀ num registro</h2>
+  <ul class="big">
+    <li><b>A:</b> do eixo ao pico</li>
+    <li><b>T:</b> entre picos; meça vários ciclos e divida</li>
+    <li><b>θ₀:</b> \(\operatorname{sen}\theta_0 = x(0)/A\); subindo → \(\cos\theta_0 \gt 0\), descendo → \(\cos\theta_0 \lt 0\)</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2><small>Exemplo</small>Escreva x(t)</h2>
+  <p class="big">\(A = 5{,}0\) cm, \(f = 2{,}0\) Hz. Em \(t = 0\): \(x = -2{,}5\) cm, <b>subindo</b>.</p>
+  <div class="q">Quais são os dois ângulos com seno −0,5? Qual deles serve?</div>
+</section>
+
+<section class="slide">
+  <h2><small>Exemplo · solução</small>Escreva x(t)</h2>
+  <div class="formula">\[\omega = 2\pi f = 4\pi\ \text{rad/s} \qquad \operatorname{sen}\theta_0 = -0{,}5 \Rightarrow \theta_0 = -\tfrac{\pi}{6}\ \text{ou}\ -\tfrac{5\pi}{6}\]</div>
+  <p>Subindo: \(\cos\theta_0 \gt 0\), logo \(\theta_0 = -\pi/6\).</p>
+  <div class="formula key">\[x(t) = 5{,}0\operatorname{sen}\left(4\pi t - \tfrac{\pi}{6}\right)\ \text{cm}\]</div>
+</section>
+
+<section class="slide">
+  <h2><small>Teste rápido</small>Converta</h2>
+  <div class="two">
+    <ul class="big">
+      <li>Turbina eólica a 15 rpm, 3 pás: frequência de passagem das pás?</li>
+      <li>12 ciclos em 30 s: T e f?</li>
+      <li>Do equilíbrio ao extremo: que fração de T?</li>
+    </ul>
+    <div class="q"><span class="ans">0,75 Hz · 2,5 s e 0,40 Hz · T/4</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2><small>Resumo</small>Para levar</h2>
+  <div class="two">
+    <div>
+      <div class="formula">\[f = 1/T,\ \ \omega = 2\pi f\]</div>
+      <div class="formula">\[x = A\operatorname{sen}(\omega t + \theta_0)\]</div>
+    </div>
+    <div class="q">Próxima aula: <b>por que</b> o sistema massa-mola oscila assim, e como as condições iniciais definem \(A\) e \(\theta_0\).</div>
+  </div>
+</section>

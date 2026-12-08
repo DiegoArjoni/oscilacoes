@@ -1,0 +1,148 @@
+<section class="slide title">
+  <span class="kick">Oscilações e Ondas Mecânicas · Aula 2</span>
+  <h1>MHS: massa-mola e condições iniciais</h1>
+  <p>Da 2ª lei de Newton à equação do MHS, frequência natural, condições iniciais e mola vertical.</p>
+</section>
+
+<section class="slide">
+  <h2><small>Hoje</small>Objetivos da aula</h2>
+  <ul class="big">
+    <li>Força restauradora linear e pequenas oscilações</li>
+    <li>2ª lei de Newton → equação do MHS → \(\omega_0 = \sqrt{k/m}\)</li>
+    <li>\(x(t)\), \(v(t)\), \(a(t)\) e valores máximos</li>
+    <li>\(A\) e \(\theta_0\) a partir de \(x_0\) e \(v_0\); mola vertical</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2><small>Ponte com a aula 1</small>Descrever × explicar</h2>
+  <div class="two">
+    <div class="q"><b>Aula 1:</b> o movimento harmônico é \(x = A\operatorname{sen}(\omega t + \theta_0)\).</div>
+    <div class="q"><b>Hoje:</b> que sistema obedece a isso, quanto vale \(\omega\), e quem decide \(A\) e \(\theta_0\)?</div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2><small>O modelo</small>Força restauradora linear</h2>
+  <div class="formula key">\[F(x) = -k\,x\]</div>
+  <figure><!--fig:massamola--></figure>
+</section>
+
+<section class="slide">
+  <h2><small>Por que funciona tão bem?</small>Pequenas oscilações</h2>
+  <p>Perto de qualquer equilíbrio estável, expandindo em série de Taylor:</p>
+  <div class="formula">\[F(x) \approx \underbrace{F(x_{eq})}_{=0} + F'(x_{eq})\,(x - x_{eq}) \quad\Rightarrow\quad k = -F'(x_{eq})\]</div>
+  <p class="muted">Termos de ordem superior só importam para deslocamentos grandes. Por isso o MHS descreve sistemas tão diferentes.</p>
+</section>
+
+<section class="slide">
+  <h2><small>2ª lei de Newton</small>A equação do MHS</h2>
+  <div class="formula">\[m\frac{d^2x}{dt^2} = -kx \;\Rightarrow\; \frac{d^2x}{dt^2} + \omega_0^2 x = 0\]</div>
+  <div class="formula key">\[\omega_0 = \sqrt{\frac{k}{m}} \qquad T = 2\pi\sqrt{\frac{m}{k}}\]</div>
+  <p class="muted">“Segunda derivada + constante positiva × variável = 0” → MHS, e a constante é \(\omega_0^2\).</p>
+</section>
+
+<section class="slide">
+  <h2><small>Experimente</small>Simulador massa-mola</h2>
+  <div class="sim" data-sim="massamola"></div>
+</section>
+
+<section class="slide">
+  <h2><small>Solução</small>Posição, velocidade e aceleração</h2>
+  <div class="two w">
+    <div>
+      <div class="formula key">\[x = A\operatorname{sen}(\omega_0 t + \theta_0)\]</div>
+      <div class="formula">\[v = A\omega_0\cos(\omega_0 t + \theta_0)\]</div>
+      <div class="formula">\[a = -\omega_0^2\,x\]</div>
+      <p>\(v_{máx} = A\omega_0\) · \(a_{máx} = A\omega_0^2\)</p>
+    </div>
+    <figure><!--fig:xva--></figure>
+  </div>
+</section>
+
+<section class="slide">
+  <h2><small>Atenção aos livros</small>Seno ou cosseno?</h2>
+  <div class="formula">\[A\operatorname{sen}(\omega_0 t + \theta_0) = A\cos(\omega_0 t + \phi_0), \qquad \phi_0 = \theta_0 - \frac{\pi}{2}\]</div>
+  <ul>
+    <li>Nesta disciplina: <b>seno</b>, com fase \(\theta_0\)</li>
+    <li>Halliday e Young: cosseno, com fase \(\phi_0\)</li>
+    <li>Mesmo movimento, mesma \(A\) e mesma \(\omega_0\); só a fase muda</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2><small>Como começa o movimento</small>Condições iniciais</h2>
+  <div class="two">
+    <div>
+      <div class="formula">\[x_0 = A\operatorname{sen}\theta_0 \qquad v_0 = A\omega_0\cos\theta_0\]</div>
+      <div class="formula key">\[A = \sqrt{x_0^2 + \left(\frac{v_0}{\omega_0}\right)^2}\]</div>
+      <div class="formula key">\[\operatorname{tg}\theta_0 = \frac{\omega_0 x_0}{v_0}\]</div>
+    </div>
+    <div class="q"><b>Cuidado com o quadrante.</b><br>sen θ₀ tem o sinal de x₀; cos θ₀ tem o sinal de v₀. Se v₀ &lt; 0, corrija o arctg da calculadora em ±π.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2><small>Experimente</small>Condições iniciais no fasor</h2>
+  <div class="sim" data-sim="fasor"></div>
+</section>
+
+<section class="slide">
+  <h2><small>Mola vertical</small>A gravidade só desloca o equilíbrio</h2>
+  <div class="two w">
+    <figure><!--fig:vertical--></figure>
+    <div>
+      <div class="formula">\[k\delta = mg\]</div>
+      <div class="formula">\[m\ddot y = -k(\delta + y) + mg = -ky\]</div>
+      <div class="formula key">\[\omega_0 = \sqrt{\frac{g}{\delta}}\]</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2><small>Exemplo</small>Deflexão estática</h2>
+  <p class="big">Ao pendurar 5,00 kg numa mola, ela estica 40,0 mm até o equilíbrio. Determine \(k\) e a frequência natural.</p>
+  <div class="q">Antes de calcular: precisamos de \(k\) para achar \(f\)?</div>
+</section>
+
+<section class="slide">
+  <h2><small>Exemplo · solução</small>Deflexão estática</h2>
+  <div class="formula">\[k = \frac{mg}{\delta} = \frac{5{,}00 \times 9{,}81}{0{,}0400} = 1{,}23 \times 10^3\ \text{N/m}\]</div>
+  <div class="formula key">\[f = \frac{1}{2\pi}\sqrt{\frac{g}{\delta}} = \frac{1}{2\pi}\sqrt{\frac{9{,}81}{0{,}0400}} = 2{,}49\ \text{Hz}\]</div>
+  <p class="muted">Não: \(\sqrt{g/\delta}\) dispensa conhecer \(k\) e \(m\) separadamente.</p>
+</section>
+
+<section class="slide">
+  <h2><small>Exemplo</small>Agulha da máquina de costura</h2>
+  <p>MHS com \(f = 2{,}50\) Hz. Em \(t = 0\): \(y_0 = 1{,}10\) cm e \(v_0 = 15{,}0\) cm/s. Escreva \(y(t)\).</p>
+  <div class="formula">\[\omega_0 = 2\pi f = 15{,}7\ \text{rad/s} \qquad A = \sqrt{1{,}10^2 + (15{,}0/15{,}7)^2} = 1{,}46\ \text{cm}\]</div>
+  <div class="formula">\[\operatorname{tg}\theta_0 = \frac{15{,}7 \times 1{,}10}{15{,}0} \;\Rightarrow\; \theta_0 = 0{,}856\ \text{rad (1º quadrante)}\]</div>
+  <div class="formula key">\[y(t) = 1{,}46\operatorname{sen}(15{,}7t + 0{,}856)\ \text{cm}\]</div>
+</section>
+
+<section class="slide">
+  <h2><small>Teste rápido</small>O que muda o período do massa-mola?</h2>
+  <div class="two">
+    <ul class="big">
+      <li>Dobrar a amplitude</li>
+      <li>Dobrar a massa</li>
+      <li>Dobrar a rigidez \(k\)</li>
+      <li>Levar para a Lua</li>
+    </ul>
+    <div class="q"><span class="ans">Nada · T × √2 · T ÷ √2 · nada (g só muda o equilíbrio)</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2><small>Resumo</small>Para levar</h2>
+  <div class="two">
+    <div>
+      <div class="formula">\[\ddot x + \omega_0^2 x = 0,\ \ \omega_0 = \sqrt{k/m} = \sqrt{g/\delta}\]</div>
+      <div class="formula">\[x = A\operatorname{sen}(\omega_0 t + \theta_0)\]</div>
+    </div>
+    <div>
+      <div class="formula">\[A = \sqrt{x_0^2 + (v_0/\omega_0)^2}\]</div>
+      <div class="formula">\[\operatorname{tg}\theta_0 = \omega_0 x_0/v_0\]</div>
+    </div>
+  </div>
+</section>

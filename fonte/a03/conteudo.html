@@ -1,0 +1,168 @@
+<header class="ah">
+  <h1>Energia no movimento harmônico simples</h1>
+  <p class="lead">Sem atrito, o oscilador não perde nem ganha energia: ela só troca de forma, de potencial para cinética e de volta. Olhar o MHS pela energia dá atalhos para calcular amplitude e velocidade, e um método para achar a frequência natural de sistemas mais complicados.</p>
+  <ul class="goals">
+    <li>Mostrar que a energia mecânica do MHS é constante e vale ½kA².</li>
+    <li>Ler e desenhar os gráficos de K e U em função da posição e do tempo.</li>
+    <li>Usar a conservação da energia para obter amplitude, velocidade e pontos de retorno.</li>
+    <li>Aplicar o método da energia para achar ω₀ e reconhecer pequenas oscilações em qualquer poço de potencial.</li>
+  </ul>
+</header>
+
+<section class="blk">
+  <h2><small>1 · Revisão</small>Sistemas conservativos</h2>
+  <p>Um sistema é conservativo quando a variação da energia mecânica é nula:</p>
+  <div class="formula">\[\Delta E_M = 0 \quad\Rightarrow\quad \Delta K + \Delta U = 0\]</div>
+  <p>No oscilador massa-mola sem atrito, as duas parcelas são a energia cinética do bloco e a energia potencial elástica da mola:</p>
+  <div class="formula">\[K = \tfrac12 m v^2 \qquad U = \tfrac12 k x^2\]</div>
+  <p class="note">\(U = \tfrac12 kx^2\) é o trabalho para deformar a mola de 0 até \(x\) contra a força \(kx\): a área sob a reta força × deformação.</p>
+</section>
+
+<section class="blk">
+  <h2><small>2 · Energia total</small>A energia do MHS é \(\tfrac12 kA^2\)</h2>
+  <p>Com \(x = A\operatorname{sen}(\omega_0 t + \theta_0)\) e \(v = A\omega_0\cos(\omega_0 t + \theta_0)\):</p>
+  <div class="formula">\[E = \tfrac12 kA^2\operatorname{sen}^2(\omega_0 t + \theta_0) + \tfrac12 m A^2\omega_0^2\cos^2(\omega_0 t + \theta_0)\]</div>
+  <p>Como \(m\omega_0^2 = k\), os dois termos têm o mesmo coeficiente e \(\operatorname{sen}^2 + \cos^2 = 1\):</p>
+  <div class="formula key">\[E = \tfrac12 kA^2 = \tfrac12 m v_{máx}^2 = \text{constante}\]</div>
+  <p>A energia depende do <b>quadrado da amplitude</b>: dobrar a amplitude quadruplica a energia armazenada. Esse resultado vale para qualquer oscilador harmônico e reaparece em ondas, onde a energia transportada também cresce com o quadrado da amplitude.</p>
+</section>
+
+<section class="blk">
+  <h2><small>3 · Energia × posição</small>O poço parabólico</h2>
+  <figure><!--fig:energiaX--><figcaption>U (azul) é uma parábola; E é uma reta horizontal; K é a distância entre as duas. Nos pontos de retorno ±A toda a energia é potencial.</figcaption></figure>
+  <p>Da conservação \(\tfrac12 mv^2 + \tfrac12 kx^2 = \tfrac12 kA^2\) sai a velocidade em qualquer posição, sem precisar do tempo:</p>
+  <div class="formula key">\[v(x) = \pm\,\omega_0\sqrt{A^2 - x^2}\]</div>
+  <ul>
+    <li>Em \(x = 0\): \(U = 0\), \(K = E\), velocidade máxima \(v_{máx} = A\omega_0\).</li>
+    <li>Em \(x = \pm A\): \(K = 0\), o corpo para e volta. A região \(|x| > A\) é proibida: lá \(K\) seria negativa.</li>
+    <li>\(K = U\) quando \(x = \pm A/\sqrt2 \approx \pm 0{,}71A\), não na metade da amplitude.</li>
+  </ul>
+</section>
+
+<section class="blk">
+  <h2><small>4 · Energia × tempo</small>K e U trocam de lugar duas vezes por ciclo</h2>
+  <div class="formula">\[U(t) = E\operatorname{sen}^2(\omega_0 t + \theta_0) \qquad K(t) = E\cos^2(\omega_0 t + \theta_0)\]</div>
+  <figure><!--fig:energiaT--><figcaption>K e U oscilam com o dobro da frequência do movimento e valem, em média, E/2 cada uma.</figcaption></figure>
+  <div class="sim" data-sim="energia"></div>
+  <p class="note">No simulador, observe a barra laranja (K) e a azul (U) somando sempre a mesma altura. Mude \(m\) com \(A\) fixa: a energia não muda, mas a velocidade máxima sim.</p>
+</section>
+
+<section class="blk">
+  <h2><small>5 · Atalho</small>Amplitude pela energia</h2>
+  <p>Se o corpo está em \(x_0\) com velocidade \(v_0\), a energia total é conhecida, e a amplitude sai direto:</p>
+  <div class="formula key">\[\tfrac12 kA^2 = \tfrac12 kx_0^2 + \tfrac12 mv_0^2 \quad\Rightarrow\quad A = \sqrt{x_0^2 + \frac{m}{k}v_0^2} = \sqrt{x_0^2 + \left(\frac{v_0}{\omega_0}\right)^2}\]</div>
+  <p>É a mesma expressão da aula 2, agora com significado físico: a energia que entra pelas condições iniciais decide até onde o corpo chega. A energia não diz o sentido do movimento; para a fase \(\theta_0\) ainda é preciso o sinal de \(v_0\).</p>
+</section>
+
+<section class="blk">
+  <h2><small>6 · Mola vertical</small>Gravidade e mola juntas</h2>
+  <p>Na mola vertical há duas energias potenciais: elástica e gravitacional. Medindo \(y\) para baixo a partir do equilíbrio (onde a mola já está esticada de \(\delta = mg/k\)):</p>
+  <div class="formula">\[U_{el} + U_g = \tfrac12 k(\delta + y)^2 - mgy = \tfrac12 k\delta^2 + \underbrace{(k\delta - mg)}_{=0}\,y + \tfrac12 ky^2\]</div>
+  <div class="formula key">\[U_{total} = \tfrac12 k y^2 + \text{constante}\]</div>
+  <p>A soma das duas potenciais tem a mesma forma parabólica do caso horizontal, com o mínimo no equilíbrio. Por isso tudo que vale para a mola horizontal vale para a vertical, desde que \(y\) seja medido a partir do equilíbrio. Cuidado: a energia <i>só elástica</i> da mola não é \(\tfrac12 ky^2\); ela é \(\tfrac12 k(\delta + y)^2\).</p>
+</section>
+
+<section class="blk">
+  <h2><small>7 · Método da energia</small>Frequência natural sem desenhar forças</h2>
+  <p>Se a energia de um sistema de um grau de liberdade pode ser escrita como</p>
+  <div class="formula key">\[E = \tfrac12 m_{eq}\,\dot x^2 + \tfrac12 k_{eq}\,x^2 \quad\Rightarrow\quad \frac{dE}{dt} = 0 \;\Rightarrow\; m_{eq}\ddot x + k_{eq}x = 0 \;\Rightarrow\; \omega_0 = \sqrt{\frac{k_{eq}}{m_{eq}}}\]</div>
+  <p>O método é muito útil quando há rotação, várias massas ligadas ou forças de vínculo que seriam trabalhosas num diagrama de corpo livre.</p>
+  <div class="split">
+    <figure><!--fig:cilindro--><figcaption>Cilindro maciço rolando sem deslizar, com o eixo preso a uma mola.</figcaption></figure>
+    <div class="prose">
+      <p><b>Exemplo.</b> Para o cilindro, \(v = \dot x\) e \(\omega = \dot x/R\), com \(I = \tfrac12 mR^2\):</p>
+      <div class="formula">\[E = \tfrac12 m\dot x^2 + \tfrac12\left(\tfrac12 mR^2\right)\frac{\dot x^2}{R^2} + \tfrac12 kx^2 = \tfrac12\left(\tfrac32 m\right)\dot x^2 + \tfrac12 kx^2\]</div>
+      <p>Logo \(m_{eq} = \tfrac32 m\) e \(\omega_0 = \sqrt{2k/3m}\): a inércia de rotação deixa a oscilação mais lenta que a de um bloco deslizando.</p>
+    </div>
+  </div>
+  <div class="callout"><b class="t">Massa da mola</b><p>Uma mola real também tem massa. Supondo que cada espira se mova proporcionalmente à distância até o apoio, a energia cinética da mola equivale a um terço da sua massa movendo-se com o bloco: \(m_{eq} = M + m_{mola}/3\). Isso explica parte da diferença entre o período medido e o calculado no laboratório massa-mola.</p></div>
+</section>
+
+<section class="blk">
+  <h2><small>8 · Generalização</small>Qualquer poço vira MHS para pequenas amplitudes</h2>
+  <p>Perto de um mínimo \(x_{eq}\) de qualquer energia potencial, a série de Taylor dá</p>
+  <div class="formula key">\[U(x) \approx U(x_{eq}) + \tfrac12 U''(x_{eq})\,(x - x_{eq})^2 \quad\Rightarrow\quad k_{ef} = U''(x_{eq}), \quad \omega_0 = \sqrt{\frac{U''(x_{eq})}{m}}\]</div>
+  <p>O termo linear some porque \(U'(x_{eq}) = 0\) no equilíbrio. A curvatura do poço no fundo faz o papel da rigidez. Com mais energia, o corpo explora regiões onde o poço deixa de ser parabólico e o período passa a depender da amplitude.</p>
+  <div class="sim" data-sim="poco" data-fig="poco" data-cap="Poço de potencial e aproximação parabólica"></div>
+  <p class="note">No simulador, compare o período real com o harmônico enquanto aumenta a energia. No potencial do tipo 1 − cos x o período cresce com a energia; no poço assimétrico de uma ligação atômica a oscilação deixa de ser simétrica.</p>
+</section>
+
+<section class="blk">
+  <h2><small>9 · Exemplos resolvidos</small>Energia na prática</h2>
+  <div class="exgrid">
+    <article class="ex"><div class="k"><b>Exemplo 1</b><span>energia e velocidade</span></div>
+      <p>Um corpo de 0,500 kg preso a uma mola de 450 N/m executa MHS com amplitude de 0,040 m. Calcule (a) a velocidade máxima; (b) a velocidade em \(x = 0{,}015\) m; (c) a aceleração máxima; (d) a aceleração em \(x = 0{,}015\) m; (e) a energia mecânica total.</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>(e) \(E = \tfrac12 kA^2 = \tfrac12 \times 450 \times 0{,}040^2 = 0{,}360\) J. (a) \(v_{máx} = \sqrt{2E/m} = 1{,}20\) m/s.</p>
+        <p>(b) \(0{,}360 = \tfrac12(0{,}500)v^2 + \tfrac12(450)(0{,}015)^2 \Rightarrow v = 1{,}11\) m/s.</p>
+        <p>(c) \(\omega_0^2 = k/m = 900\) s⁻²: \(a_{máx} = \omega_0^2 A = 36{,}0\) m/s². (d) \(a = -\omega_0^2 x = -13{,}5\) m/s².</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 2</b><span>amplitude pela energia</span></div>
+      <p>Um corpo de 0,150 kg preso a uma mola de 300 N/m, a 0,0120 m do equilíbrio, tem velocidade de 0,300 m/s. Calcule (a) a energia total; (b) a amplitude; (c) a velocidade máxima.</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>(a) \(E = \tfrac12(0{,}150)(0{,}300)^2 + \tfrac12(300)(0{,}0120)^2 = 0{,}0284\) J.</p>
+        <p>(b) \(A = \sqrt{2E/k} = 0{,}0137\) m. (c) \(v_{máx} = \sqrt{2E/m} = 0{,}615\) m/s.</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 3</b><span>gráfico de velocidade</span></div>
+      <figure><!--fig:ex_t02_3--></figure>
+      <p>O gráfico é a velocidade de uma partícula de 0,100 kg em MHS. (a) Determine a energia mecânica total. (b) Escreva a função horária da posição.</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>(a) Onde a velocidade é máxima, toda a energia é cinética: \(E = \tfrac12(0{,}100)(4{,}0)^2 = 0{,}800\) J.</p>
+        <p>(b) \(T = 0{,}60\) s, \(\omega_0 = 10{,}5\) rad/s, \(k = m\omega_0^2 = 11{,}0\) N/m, \(A = \sqrt{2E/k} = 0{,}382\) m.</p>
+        <p>\(v(0) = A\omega_0\cos\theta_0 = 1{,}5\) m/s dá \(\cos\theta_0 = 0{,}375\), \(\theta_0 = \pm 1{,}19\) rad. No gráfico a velocidade cresce em \(t = 0\), então \(a(0) = -A\omega_0^2\operatorname{sen}\theta_0 > 0\) e \(\operatorname{sen}\theta_0 \lt 0\): \(\theta_0 = -1{,}19\) rad.</p>
+        <p>\(x(t) = 0{,}382\operatorname{sen}(10{,}5t - 1{,}19)\) m.</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 4</b><span>empurrão inicial</span></div>
+      <p>Um bloco de 0,500 kg está preso a uma mola de 100 N/m. Ele é deslocado 20 cm do equilíbrio e empurrado com velocidade de 2,0 m/s. Determine a amplitude.</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>\(E = \tfrac12(0{,}500)(2{,}0)^2 + \tfrac12(100)(0{,}20)^2 = 3{,}00\) J e \(A = \sqrt{2E/k} = 0{,}245\) m.</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 5</b><span>gráfico de velocidade</span></div>
+      <figure><!--fig:ex_t02_5--></figure>
+      <p>O gráfico é a velocidade de uma partícula de 0,150 kg em MHS. (a) Calcule a energia total. (b) Escreva a função horária da posição. (c) Determine a energia cinética em \(t = \pi\) s.</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>(a) A amplitude da velocidade é constante (sistema conservativo): \(E = K_{máx} = \tfrac12(0{,}150)(2{,}0)^2 = 0{,}300\) J.</p>
+        <p>(b) \(T = \pi\) s, \(\omega_0 = 2{,}00\) rad/s, \(k = m\omega_0^2 = 0{,}600\) N/m, \(A = \sqrt{2E/k} = 1{,}00\) m. Como \(v(0) = v_{máx}\), \(\cos\theta_0 = 1\) e \(\theta_0 = 0\): \(x(t) = 1{,}00\operatorname{sen}(2{,}00t)\) m.</p>
+        <p>(c) Em \(t = \pi\) s = um período, a velocidade volta ao máximo: \(U = 0\) e \(K = E = 0{,}300\) J.</p>
+      </div></details></article>
+  </div>
+</section>
+
+<section class="blk">
+  <h2><small>10 · Resumo</small>Formulário da aula</h2>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Item</th><th>Expressão</th></tr>
+    <tr><td>Conservação</td><td>\(\Delta K + \Delta U = 0\)</td></tr>
+    <tr><td>Energias</td><td>\(K = \tfrac12 mv^2\), \(U_{el} = \tfrac12 kx^2\), \(U_g = mgh\)</td></tr>
+    <tr><td>Energia total do MHS</td><td>\(E = \tfrac12 kA^2 = \tfrac12 mv_{máx}^2\)</td></tr>
+    <tr><td>Velocidade × posição</td><td>\(v = \pm\omega_0\sqrt{A^2 - x^2}\)</td></tr>
+    <tr><td>Amplitude</td><td>\(A = \sqrt{x_0^2 + (m/k)v_0^2}\)</td></tr>
+    <tr><td>K = U</td><td>\(x = \pm A/\sqrt2\)</td></tr>
+    <tr><td>Mola vertical</td><td>\(U_{el} + U_g = \tfrac12 ky^2 + \text{cte}\), \(y\) a partir do equilíbrio</td></tr>
+    <tr><td>Método da energia</td><td>\(E = \tfrac12 m_{eq}\dot x^2 + \tfrac12 k_{eq}x^2 \Rightarrow \omega_0 = \sqrt{k_{eq}/m_{eq}}\)</td></tr>
+    <tr><td>Pequenas oscilações</td><td>\(k_{ef} = U''(x_{eq})\)</td></tr>
+  </table></div>
+  <div class="callout"><b class="t">No laboratório</b><p>Com o sensor de movimento (ou vídeo), calcule K e U ponto a ponto a partir de x(t) e v(t) e verifique se a soma fica constante. A diferença entre o período medido e \(2\pi\sqrt{M/k}\) pode ser explicada, em parte, pela massa da mola (\(M + m_{mola}/3\)).</p></div>
+</section>
+
+<section class="blk">
+  <h2><small>11 · Para estudar</small>Bibliografia e materiais</h2>
+  <h3>Capítulos dos livros</h3>
+  <ul class="bib">
+    <li>HALLIDAY, D.; RESNICK, R.; WALKER, J. <em>Fundamentos de Física</em>, v. 2. 12. ed. LTC, 2023. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 15, Oscilações: seção 15.2 (energia do movimento harmônico simples).</span></li>
+    <li>NUSSENZVEIG, H. M. <em>Curso de Física Básica</em>, v. 2. Blucher. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 3, O oscilador harmônico: energia do oscilador e aplicações.</span></li>
+    <li>TIPLER, P. A.; MOSCA, G. <em>Física para Cientistas e Engenheiros</em>, v. 1. 6. ed. LTC, 2009. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 14, Oscilações: energia no movimento harmônico simples; oscilações em torno do mínimo de um potencial.</span></li>
+    <li>SERWAY, R. A.; JEWETT, J. W. <em>Física para Cientistas e Engenheiros</em>, v. 2. Cengage, 2018. <span class="badge">Minha Biblioteca</span><span class="where">Capítulo Movimento oscilatório: energia do oscilador harmônico simples.</span></li>
+    <li>YOUNG, H. D.; FREEDMAN, R. A. <em>Física II</em>. 14. ed. Pearson. <span class="badge off">fonte da lista</span><span class="where">Cap. 13, Movimento periódico: seções 13.3 (energia no MHS) e 13.4 (aplicações, mola vertical).</span></li>
+    <li>INMAN, D. J. <em>Vibrações Mecânicas</em>. LTC, 2018. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 1: método da energia e efeito da massa da mola.</span></li>
+  </ul>
+  <!--web--><h3>Vídeos, textos e simulações</h3>
+  <div class="media">
+    <a href="https://app.jove.com/pt/science-education/v/12765/energy-in-simple-harmonic-motion"><small>JoVE · vídeo em português</small>Energia em Movimento Harmônico Simples<span>Troca entre energia cinética e potencial no bloco com mola (acesso pode exigir login institucional).</span></a>
+    <a href="https://openstax.org/books/university-physics-volume-1/pages/15-2-energy-in-simple-harmonic-motion"><small>OpenStax · texto aberto</small>University Physics 15.2: Energy in SHM<span>Energia × tempo e energia × posição, com oscilações em torno do equilíbrio.</span></a>
+    <a href="https://phet.colorado.edu/pt_BR/simulations/masses-and-springs"><small>PhET · simulação</small>Massas e Molas<span>Na tela Energia, acompanhe K, U gravitacional e U elástica de uma mola vertical.</span></a>
+    <a href="https://efisica2.if.usp.br/mod/resource/view.php?id=2962"><small>e-Física USP · texto</small>O MHS e o sistema massa-mola (G. C. Marques)<span>Texto de apoio em português sobre o oscilador massa-mola.</span></a>
+    <a href="https://www.pbs.org/video/crash-course-physics-16"><small>Crash Course Physics #16 · vídeo</small>Simple Harmonic Motion<span>Revisão rápida do MHS com foco em energia e em estruturas.</span></a>
+  </div><!--/web-->
+  <div class="print-only"><h3>Vídeos, textos e simulações</h3><p>JoVE: Energia em Movimento Harmônico Simples. OpenStax University Physics, seção 15.2. PhET: Massas e Molas (tela Energia). e-Física USP: O MHS e o sistema massa-mola. Links na versão online.</p></div>
+</section>

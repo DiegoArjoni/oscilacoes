@@ -1,0 +1,144 @@
+<header class="ah">
+  <h1>MHS: sistema massa-mola e condições iniciais</h1>
+  <p class="lead">Na aula anterior descrevemos o movimento harmônico; agora explicamos por que ele acontece. Partindo da 2ª lei de Newton para uma massa presa a uma mola, chegamos à equação do MHS, à frequência natural e à forma de obter amplitude e fase a partir de como o movimento começou.</p>
+  <ul class="goals">
+    <li>Reconhecer a força restauradora linear e o limite de pequenas oscilações.</li>
+    <li>Escrever a 2ª lei de Newton para o massa-mola e chegar à equação do MHS.</li>
+    <li>Obter x(t), v(t), a(t) e os valores máximos de velocidade e aceleração.</li>
+    <li>Determinar A e θ₀ a partir de x₀ e v₀ e modelar a mola vertical.</li>
+  </ul>
+</header>
+
+<section class="blk">
+  <h2><small>1 · O modelo</small>Força restauradora linear</h2>
+  <p>Considere uma partícula que oscila em uma dimensão em torno de um ponto de equilíbrio estável. No limite de pequenas oscilações, a força resultante é proporcional ao deslocamento e aponta de volta para o equilíbrio:</p>
+  <div class="formula key">\[F(x) = -k\,x\]</div>
+  <p>O sinal negativo é o que faz o sistema oscilar: deslocado para a direita, é empurrado para a esquerda, e vice-versa. A constante \(k\) (N/m) mede a rigidez. Para uma mola ideal, essa é a lei de Hooke; para outros sistemas, \(k\) é a “rigidez equivalente”.</p>
+  <figure><!--fig:massamola--><figcaption>Sistema massa-mola horizontal sem atrito: a força da mola é sempre oposta ao deslocamento.</figcaption></figure>
+  <div class="callout"><b class="t">Por que “pequenas oscilações”?</b><p>Qualquer força conservativa pode ser expandida em série de Taylor em torno do equilíbrio \(x_{eq}\): \(F(x) \approx F(x_{eq}) + F'(x_{eq})(x - x_{eq})\). Como \(F(x_{eq}) = 0\), sobra o termo linear, com \(k = -F'(x_{eq})\). Os termos seguintes só ficam relevantes para deslocamentos grandes.</p></div>
+</section>
+
+
+<section class="blk">
+  <h2><small>2 · Sistema massa-mola</small>A equação do MHS</h2>
+  <p>Com a força elástica como força resultante (sem atrito), a 2ª lei de Newton dá:</p>
+  <div class="formula">\[m\frac{d^2x}{dt^2} = -kx \quad\Rightarrow\quad \frac{d^2x}{dt^2} + \omega_0^2\,x = 0, \qquad \omega_0 = \sqrt{\frac{k}{m}}\]</div>
+  <p>Essa é a <b>equação diferencial do MHS</b>. Toda vez que você chegar a “segunda derivada + constante positiva × variável = 0”, o sistema executa MHS e a constante é \(\omega_0^2\). O período e a frequência naturais são:</p>
+  <div class="formula key">\[\omega_0 = \sqrt{\frac{k}{m}} \qquad T = 2\pi\sqrt{\frac{m}{k}} \qquad f = \frac{1}{2\pi}\sqrt{\frac{k}{m}}\]</div>
+  <div class="sim" data-sim="massamola"></div>
+  <p class="note">No simulador: mude a amplitude e observe que o período não muda. A frequência natural depende só de \(k\) e \(m\); mola mais rígida ou massa menor oscilam mais rápido.</p>
+</section>
+
+
+<section class="blk">
+  <h2><small>3 · Solução</small>Posição, velocidade e aceleração</h2>
+  <p>A solução geral da equação do MHS é uma senoide. Nesta disciplina usamos a forma com seno:</p>
+  <div class="formula key">\[x(t) = A\,\operatorname{sen}(\omega_0 t + \theta_0)\]</div>
+  <p>em que \(A\) é a amplitude e \(\theta_0\) a <b>fase inicial</b> (rad). Derivando:</p>
+  <div class="formula">\[v(t) = \frac{dx}{dt} = A\omega_0\cos(\omega_0 t + \theta_0) \qquad a(t) = \frac{d^2x}{dt^2} = -A\omega_0^2\operatorname{sen}(\omega_0 t + \theta_0) = -\omega_0^2\,x(t)\]</div>
+  <p>Daí saem os valores máximos, muito usados em projeto:</p>
+  <div class="formula">\[v_{máx} = A\,\omega_0 \qquad a_{máx} = A\,\omega_0^2\]</div>
+  <figure><!--fig:xva--><figcaption>Posição (azul), velocidade (laranja) e aceleração (vermelho tracejado) normalizadas. A velocidade está adiantada de um quarto de ciclo em relação à posição; a aceleração está em oposição de fase.</figcaption></figure>
+  <div class="callout warn"><b class="t">Seno ou cosseno?</b><p>Muitos livros (Halliday, Young) escrevem \(x(t) = A\cos(\omega_0 t + \phi_0)\). As duas formas descrevem o mesmo movimento; só a fase muda: \(\phi_0 = \theta_0 - \pi/2\). Ao comparar com o gabarito de um livro, verifique qual convenção ele usa.</p></div>
+</section>
+
+
+<section class="blk">
+  <h2><small>4 · Condições iniciais</small>Como achar \(A\) e \(\theta_0\)</h2>
+  <p>\(\omega_0\) vem do sistema (\(k\) e \(m\)). Já \(A\) e \(\theta_0\) vêm de como o movimento começou: posição \(x_0\) e velocidade \(v_0\) em \(t = 0\).</p>
+  <div class="formula">\[x_0 = A\operatorname{sen}\theta_0 \qquad v_0 = A\omega_0\cos\theta_0\]</div>
+  <div class="formula key">\[A = \sqrt{x_0^2 + \left(\frac{v_0}{\omega_0}\right)^2} \qquad \operatorname{tg}\theta_0 = \frac{\omega_0\,x_0}{v_0}\]</div>
+  <div class="callout warn"><b class="t">Cuidado com o quadrante</b><p>A calculadora devolve arctg entre −90° e +90°. Confira os sinais: \(\operatorname{sen}\theta_0\) tem o sinal de \(x_0\) e \(\cos\theta_0\) tem o sinal de \(v_0\). Se \(v_0 \lt 0\), some ou subtraia \(\pi\) do resultado da calculadora.</p></div>
+  <div class="sim" data-sim="fasor" data-fig="fasor" data-cap="Fasor: o MHS como projeção de um movimento circular uniforme"></div>
+  <p><b>De volta ao fasor da aula 1.</b> No simulador, \(x_0\) é a projeção inicial do fasor e \(v_0/\omega_0\) é sua componente horizontal. A amplitude é o comprimento do fasor (Pitágoras) e \(\theta_0\) é o ângulo inicial dele: as duas fórmulas acima são só geometria do triângulo.</p>
+</section>
+
+
+<section class="blk">
+  <h2><small>5 · Mola vertical</small>A gravidade só desloca o equilíbrio</h2>
+  <p>Pendurando a massa, a mola estica até o equilíbrio, onde a força elástica equilibra o peso: \(k\,\delta = mg\). Medindo o deslocamento \(y\) a partir dessa nova posição, a gravidade se cancela e sobra a mesma equação:</p>
+  <div class="formula">\[m\ddot y = -k(\delta + y) + mg = -k\,y \quad\Rightarrow\quad \omega_0 = \sqrt{\frac{k}{m}} = \sqrt{\frac{g}{\delta}}\]</div>
+  <figure><!--fig:vertical--><figcaption>Comprimento natural, equilíbrio estático (deflexão δ) e posição deslocada y.</figcaption></figure>
+  <p>O resultado \(\omega_0 = \sqrt{g/\delta}\) é muito prático: basta medir quanto a mola (ou um apoio elástico) cede sob o peso para estimar a frequência natural, sem conhecer \(k\) nem \(m\) separadamente.</p>
+</section>
+
+
+<section class="blk">
+  <h2><small>6 · Exemplos resolvidos</small>Da teoria aos números</h2>
+  <div class="exgrid">
+    <article class="ex"><div class="k"><b>Exemplo 1</b><span>frequência natural</span></div>
+      <p>Um sistema massa-mola horizontal, sem atrito, tem \(k = 150\) N/m e \(m = 3{,}00\) kg. Determine a frequência angular e a frequência do movimento.</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>\(\omega_0 = \sqrt{k/m} = \sqrt{150/3{,}00} = 7{,}07\) rad/s e \(f = \omega_0/2\pi = 1{,}13\) Hz.</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 2</b><span>deflexão estática</span></div>
+      <p>Ao pendurar 5,00 kg numa mola, ela estica 40,0 mm até o equilíbrio. Determine \(k\) e a frequência natural.</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>No equilíbrio \(k\delta = mg\): \(k = 5{,}00 \times 9{,}81 / 0{,}0400 = 1{,}23 \times 10^3\) N/m.</p>
+        <p>\(f = \dfrac{1}{2\pi}\sqrt{k/m} = \dfrac{1}{2\pi}\sqrt{g/\delta} = 2{,}49\) Hz.</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 3</b><span>meio período</span></div>
+      <p>Um deslizador de 0,200 kg preso a uma mola ideal oscila num trilho sem atrito. Entre a primeira e a segunda passagem pelo equilíbrio decorrem 2,60 s. Determine \(k\).</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>Duas passagens consecutivas pelo equilíbrio = meio período, então \(T = 5{,}20\) s e \(\omega_0 = 2\pi/T = 1{,}21\) rad/s.</p>
+        <p>\(k = m\omega_0^2 = 0{,}200 \times 1{,}21^2 = 0{,}292\) N/m.</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 4</b><span>condições iniciais</span></div>
+      <p>A ponta da agulha de uma máquina de costura executa MHS no eixo \(y\) com \(f = 2{,}50\) Hz. Em \(t = 0\): \(y_0 = 1{,}10\) cm e \(v_0 = 15{,}0\) cm/s. (a) Calcule \(a(0)\). (b) Escreva \(y(t)\), \(v(t)\) e \(a(t)\).</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>(a) \(\omega_0 = 2\pi f = 15{,}7\) rad/s; \(a(0) = -\omega_0^2 y_0 = -15{,}7^2 \times 0{,}0110 = -2{,}71\) m/s².</p>
+        <p>(b) \(\operatorname{tg}\theta_0 = \omega_0 y_0/v_0 = 15{,}7 \times 1{,}10/15{,}0\), com seno e cosseno positivos: \(\theta_0 = 0{,}856\) rad. \(A = \sqrt{1{,}10^2 + (15{,}0/15{,}7)^2} = 1{,}46\) cm.</p>
+        \[\begin{aligned} y(t) &= 1{,}46\operatorname{sen}(15{,}7t + 0{,}856)\ \text{cm}\\ v(t) &= 22{,}9\cos(15{,}7t + 0{,}856)\ \text{cm/s}\\ a(t) &= -360\operatorname{sen}(15{,}7t + 0{,}856)\ \text{cm/s}^2\end{aligned}\]
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 5</b><span>gráfico de velocidade</span></div>
+      <figure><!--fig:ex_t01_7--></figure>
+      <p>O gráfico é a velocidade de um corpo de 1,00 kg preso a uma mola. (a) Determine \(k\). (b) Escreva \(x(t)\), sabendo que \(x(0) = 0\).</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>(a) \(T = 10\) s, \(\omega_0 = 2\pi/10 = 0{,}628\) rad/s, \(k = m\omega_0^2 = 0{,}395\) N/m.</p>
+        <p>(b) Do gráfico, \(v(t) = 7{,}0\cos(0{,}628t)\) cm/s, ou seja, \(A\omega_0 = 7{,}0\) cm/s e \(\theta_0 = 0\). Então \(A = 7{,}0/0{,}628 = 11{,}1\) cm e \(x(t) = 11{,}1\operatorname{sen}(0{,}628t)\) cm. Confira: \(x(0) = 0\) e a derivada reproduz o gráfico.</p>
+      </div></details></article>
+  </div>
+</section>
+
+
+<section class="blk">
+  <h2><small>7 · Resumo</small>Formulário da aula</h2>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Item</th><th>Expressão</th></tr>
+    <tr><td>Força restauradora</td><td>\(F = -kx\)</td></tr>
+    <tr><td>Equação do MHS</td><td>\(\ddot x + \omega_0^2 x = 0\)</td></tr>
+    <tr><td>Massa-mola</td><td>\(\omega_0 = \sqrt{k/m} = \sqrt{g/\delta}\)</td></tr>
+        <tr><td>Período e frequência</td><td>\(T = 2\pi/\omega_0\), \(f = 1/T\)</td></tr>
+    <tr><td>Posição</td><td>\(x = A\operatorname{sen}(\omega_0 t + \theta_0)\)</td></tr>
+    <tr><td>Velocidade e aceleração</td><td>\(v = A\omega_0\cos(\omega_0 t + \theta_0)\), \(a = -\omega_0^2 x\)</td></tr>
+    <tr><td>Máximos</td><td>\(v_{máx} = A\omega_0\), \(a_{máx} = A\omega_0^2\)</td></tr>
+    <tr><td>Condições iniciais</td><td>\(A = \sqrt{x_0^2 + (v_0/\omega_0)^2}\), \(\operatorname{tg}\theta_0 = \omega_0 x_0/v_0\)</td></tr>
+  </table></div>
+  <div class="callout"><b class="t">No laboratório</b><p>A atividade prática desta etapa mede o período de um massa-mola para várias massas e compara com \(T = 2\pi\sqrt{m/k}\). Linearizando (\(T^2\) contra \(m\)), o coeficiente angular dá \(4\pi^2/k\); a deflexão estática dá outra estimativa de \(k\), e as duas devem concordar.</p></div>
+
+</section>
+
+
+<section class="blk">
+  <h2><small>8 · Para estudar</small>Bibliografia e materiais</h2>
+  <h3>Capítulos dos livros</h3>
+  <ul class="bib">
+    <li>HALLIDAY, D.; RESNICK, R.; WALKER, J. <em>Fundamentos de Física</em>, v. 2. 12. ed. LTC, 2023. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 15, Oscilações: seção 15.1 (movimento harmônico simples: lei da força, frequência angular, velocidade e aceleração).</span></li>
+    <li>NUSSENZVEIG, H. M. <em>Curso de Física Básica</em>, v. 2. Blucher. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 3, O oscilador harmônico: a equação do oscilador, sua solução e condições iniciais.</span></li>
+    <li>TIPLER, P. A.; MOSCA, G. <em>Física para Cientistas e Engenheiros</em>, v. 1. 6. ed. LTC, 2009. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 14, Oscilações: movimento harmônico simples e objeto pendurado em mola vertical.</span></li>
+    <li>SERWAY, R. A.; JEWETT, J. W. <em>Física para Cientistas e Engenheiros</em>, v. 2: oscilações, ondas e termodinâmica. Cengage, 2018. <span class="badge">Minha Biblioteca</span><span class="where">Capítulo Movimento oscilatório: partícula presa a uma mola e análise do modelo do MHS.</span></li>
+    <li>YOUNG, H. D.; FREEDMAN, R. A. <em>Física II</em>. 14. ed. Pearson. <span class="badge off">fonte da lista</span><span class="where">Cap. 13, Movimento periódico: seção 13.2 (MHS) e parte da 13.4 (MHS vertical). Os exercícios da aba 4 vêm deste capítulo.</span></li>
+    <li>INMAN, D. J. <em>Vibrações Mecânicas</em>. LTC, 2018. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 1, Introdução à vibração e à resposta livre: o mesmo modelo com olhar de engenharia (rigidez equivalente, deflexão estática).</span></li>
+  </ul>
+  <!--web--><h3>Vídeos e simulações</h3>
+  <div class="media">
+    <a href="https://www.khanacademy.org/science/physics/mechanics/v/introduction-to-harmonic-motion"><small>Khan Academy · vídeo</small>Introduction to harmonic motion<span>Lei de Hooke e a força restauradora (inglês, legendas disponíveis).</span></a>
+    <a href="https://www.khanacademy.org/science/physics/mechanics/v/harmonic-motion-part-2--calculus"><small>Khan Academy · vídeo</small>Harmonic motion part 2 (calculus)<span>Resolve a equação diferencial e chega a ω₀ = √(k/m).</span></a>
+    <a href="https://pt.khanacademy.org/science/physics/mechanical-waves-and-sound/harmonic-motion/v/euqation-for-simple-harmonic-oscillators"><small>Khan Academy · vídeo</small>Equação do oscilador harmônico simples<span>Como montar x(t) com amplitude e período, com exemplo resolvido.</span></a>
+    <a href="https://www.pbs.org/video/crash-course-physics-16"><small>Crash Course Physics #16 · vídeo</small>Simple Harmonic Motion<span>MHS, oscilações e o caso da Passarela do Milênio, em 9 minutos.</span></a>
+    <a href="https://phet.colorado.edu/pt_BR/simulations/masses-and-springs"><small>PhET · simulação</small>Massas e Molas<span>Pendure massas, varie k e meça o período com cronômetro embutido.</span></a>
+    <a href="https://midia.atp.usp.br/plc/plc0002/impressos/plc0002_11.pdf"><small>USP/Univesp · texto</small>Movimento Harmônico Simples (G. C. Marques)<span>Capítulo de apoio, em português, gratuito.</span></a>
+    <a href="https://www.flippingphysics.com/simple-harmonic-motion-gifs.html"><small>Flipping Physics · animações</small>Simple harmonic motion GIFs<span>Animações curtas de x, v e a no MHS, boas para projetar.</span></a>
+  </div><!--/web-->
+  <div class="print-only"><h3>Vídeos e simulações</h3><p>Khan Academy: Introduction to harmonic motion; Harmonic motion part 2 (calculus); Equação do oscilador harmônico simples. Crash Course Physics #16. PhET: Massas e Molas. Links na versão online.</p></div>
+</section>

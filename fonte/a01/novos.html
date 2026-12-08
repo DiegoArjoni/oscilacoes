@@ -1,0 +1,58 @@
+<header class="ah">
+  <h1>Exercícios novos</h1>
+  <p class="lead">Sete exercícios inéditos sobre movimento periódico e harmônico, em ordem de dificuldade, com gabarito e resolução. Convenção: \(x = A\operatorname{sen}(\omega t + \theta_0)\).</p>
+</header>
+<div class="exgrid">
+
+<article class="ex"><div class="k"><b>N1</b><span class="lvl l1">básico</span><span class="ctx">eletrônica</span></div>
+<!--enun--><p>O diapasão de quartzo de um relógio vibra a 32 768 Hz. Determine o período e a frequência angular. Por que esse valor é conveniente (dica: escreva-o como potência de 2)?</p><!--/enun-->
+<details><summary>Gabarito</summary><div class="sol">
+<p class="ans-short">T = 30,5 µs; ω = 2,06 × 10⁵ rad/s; 32 768 = 2¹⁵</p>
+<p>\(T = 1/f = 3{,}05 \times 10^{-5}\) s; \(\omega = 2\pi f = 2{,}06 \times 10^5\) rad/s. Como \(32\,768 = 2^{15}\), um contador binário de 15 estágios divide a frequência até exatamente 1 pulso por segundo.</p>
+</div></details></article>
+
+<article class="ex"><div class="k"><b>N2</b><span class="lvl l1">básico</span><span class="ctx">estruturas</span></div>
+<!--enun--><p>Um acelerômetro no topo de um edifício registra 12 ciclos completos de oscilação em 30 s após uma rajada de vento. Determine o período, a frequência e a frequência angular da oscilação.</p><!--/enun-->
+<details><summary>Gabarito</summary><div class="sol">
+<p class="ans-short">T = 2,5 s; f = 0,40 Hz; ω = 2,51 rad/s</p>
+<p>\(T = 30/12 = 2{,}5\) s; \(f = 1/T = 0{,}40\) Hz; \(\omega = 2\pi f = 2{,}51\) rad/s.</p>
+<p class="note">Uma regra empírica estima a frequência fundamental de edifícios em cerca de 10/N Hz, com N o número de andares; 0,40 Hz corresponde a uns 25 andares.</p>
+</div></details></article>
+
+<article class="ex"><div class="k"><b>N3</b><span class="lvl l1">básico</span><span class="ctx">máquinas</span></div>
+<!--enun--><p>Um motor elétrico gira a 1 750 rpm e aciona, por correia, um ventilador com polia duas vezes maior. Determine frequência, período e frequência angular (a) do motor e (b) do ventilador.</p><!--/enun-->
+<details><summary>Gabarito</summary><div class="sol">
+<p class="ans-short">(a) 29,2 Hz; 34,3 ms; 183 rad/s (b) 14,6 Hz; 68,6 ms; 91,6 rad/s</p>
+<p>(a) \(f = 1750/60 = 29{,}2\) Hz, \(T = 1/f = 34{,}3\) ms, \(\omega = 2\pi f = 183\) rad/s. (b) Polia duas vezes maior gira com metade da rotação: 875 rpm, \(f = 14{,}6\) Hz.</p>
+</div></details></article>
+
+<article class="ex"><div class="k"><b>N4</b><span class="lvl l2">intermediário</span><span class="ctx">mecanismos</span></div>
+<!--enun--><figure><!--fig:scotch--></figure><p>Um <i>scotch yoke</i> tem manivela de raio 4,0 cm girando a 300 rpm. Em \(t = 0\) a manivela forma 30° com a horizontal, subindo. (a) Determine \(A\), \(f\) e \(\omega\) do movimento da corrediça. (b) Escreva \(y(t)\). (c) Em que instante a corrediça chega pela primeira vez ao ponto mais alto?</p><!--/enun-->
+<details><summary>Gabarito</summary><div class="sol">
+<p class="ans-short">(a) 4,0 cm; 5,0 Hz; 31,4 rad/s (b) y = 4,0 sen(10πt + π/6) cm (c) 0,033 s</p>
+<p>(a) A amplitude é o raio da manivela; \(f = 300/60 = 5{,}0\) Hz; \(\omega = 10\pi = 31{,}4\) rad/s. (b) \(\theta_0 = 30° = \pi/6\).</p>
+<p>(c) Topo quando \(10\pi t + \pi/6 = \pi/2\): \(t = (\pi/3)/(10\pi) = 1/30\) s \(= 0{,}033\) s. A manivela gira 60° até lá, ou seja, 1/6 de volta: \(T/6\).</p>
+</div></details></article>
+
+<article class="ex"><div class="k"><b>N5</b><span class="lvl l2">intermediário</span><span class="ctx">leitura de gráfico</span></div>
+<!--enun--><figure><!--fig:n_a1_graf--></figure><p>O gráfico mostra a posição de uma peça em movimento harmônico. Em \(t = 0\), \(x = -1{,}5\) cm e a peça está descendo. Determine (a) \(A\), \(T\), \(f\) e \(\omega\); (b) a fase inicial \(\theta_0\); (c) a função horária.</p><!--/enun-->
+<details><summary>Gabarito</summary><div class="sol">
+<p class="ans-short">(a) 3,0 cm; 0,80 s; 1,25 Hz; 7,85 rad/s (b) θ₀ = 7π/6 (ou −5π/6) (c) x = 3,0 sen(7,85t + 7π/6) cm</p>
+<p>\(\operatorname{sen}\theta_0 = -1{,}5/3{,}0 = -0{,}5\): candidatos \(-\pi/6\) e \(7\pi/6\). Descendo exige \(\cos\theta_0 \lt 0\): \(\theta_0 = 7\pi/6\) (equivalente a \(-5\pi/6\)).</p>
+</div></details></article>
+
+<article class="ex"><div class="k"><b>N6</b><span class="lvl l2">intermediário</span><span class="ctx">tempo entre posições</span></div>
+<!--enun--><p>Um ponto executa movimento harmônico com período de 0,60 s. Partindo do equilíbrio, quanto tempo leva para chegar (a) à metade da amplitude e (b) da metade da amplitude até o extremo? (c) Por que os dois tempos são diferentes se as distâncias são iguais?</p><!--/enun-->
+<details><summary>Gabarito</summary><div class="sol">
+<p class="ans-short">(a) T/12 = 0,050 s (b) T/6 = 0,10 s (c) o ponto é rápido no centro e lento perto do extremo</p>
+<p>(a) \(\operatorname{sen}(\omega t) = 1/2 \Rightarrow \omega t = \pi/6\), ou 30° do fasor: \(T/12\). (b) De 30° a 90°: 60°, ou \(T/6\).</p>
+<p>(c) No fasor, ângulos iguais levam tempos iguais, mas a projeção avança muito perto do centro e pouco perto do extremo.</p>
+</div></details></article>
+
+<article class="ex"><div class="k"><b>N7</b><span class="lvl l3">desafio</span><span class="ctx">sinais periódicos</span></div>
+<!--enun--><p>A vibração medida num mancal é \(x(t) = 2{,}0\operatorname{sen}(2\pi \cdot 5t) + 1{,}0\operatorname{sen}(2\pi \cdot 15t)\) (em µm, \(t\) em s). (a) O sinal é periódico? Qual é o período? (b) E se a segunda parcela tivesse 7 Hz em vez de 15 Hz? (c) Por que a parcela de 15 Hz é chamada de “3º harmônico”?</p><!--/enun-->
+<details><summary>Gabarito</summary><div class="sol">
+<p class="ans-short">(a) sim, T = 0,20 s (b) T = 1,0 s (c) 15 Hz = 3 × 5 Hz</p>
+<p>(a) A soma se repete quando as duas parcelas completam números inteiros de ciclos. 0,20 s contém 1 ciclo de 5 Hz e 3 de 15 Hz. (b) 5 Hz e 7 Hz só coincidem a cada 1,0 s (5 e 7 ciclos). (c) Frequências múltiplas inteiras da fundamental são harmônicos; vibrações de máquinas costumam ter vários.</p>
+</div></details></article>
+</div>

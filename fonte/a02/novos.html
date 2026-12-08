@@ -1,0 +1,62 @@
+<header class="ah">
+  <h1>Exercícios novos</h1>
+  <p class="lead">Sete exercícios inéditos sobre o massa-mola e condições iniciais, em ordem de dificuldade, com gabarito e resolução. Use \(g = 9{,}81\) m/s² e a convenção \(x = A\operatorname{sen}(\omega_0 t + \theta_0)\).</p>
+</header>
+<div class="exgrid">
+<article class="ex"><div class="k"><b>N1</b><span class="lvl l1">básico</span><span class="ctx">estruturas</span></div>
+<!--enun--><p>Um acelerômetro no topo de um edifício registra 12 ciclos completos de oscilação em 30 s após uma rajada de vento. Modelando o prédio como um oscilador de um grau de liberdade com massa efetiva de \(2{,}0 \times 10^6\) kg, determine (a) a frequência natural, (b) a frequência angular e (c) a rigidez lateral equivalente.</p><!--/enun-->
+<details><summary>Gabarito</summary><div class="sol">
+<p class="ans-short">(a) 0,40 Hz (b) 2,51 rad/s (c) 1,26 × 10⁷ N/m</p>
+<p>\(f = 12/30 = 0{,}40\) Hz; \(\omega_0 = 2\pi f = 2{,}51\) rad/s; \(k = m\omega_0^2 = 2{,}0 \times 10^6 \times 2{,}51^2 = 1{,}26 \times 10^7\) N/m.</p>
+<p class="note">Uma regra empírica de projeto estima a frequência fundamental de edifícios em cerca de 10/N Hz, com N o número de andares; 0,40 Hz corresponde a uns 25 andares.</p>
+</div></details></article>
+
+<article class="ex"><div class="k"><b>N2</b><span class="lvl l1">básico</span><span class="ctx">máquinas</span></div>
+<!--enun--><p>Um compressor de 400 kg é apoiado sobre coxins de borracha que cedem 2,5 mm quando ele é instalado. Estime (a) a frequência natural vertical do conjunto e (b) a rigidez total dos coxins. (c) Se o motor gira a 1 750 rpm, a rotação está perto da frequência natural?</p><!--/enun-->
+<details><summary>Gabarito</summary><div class="sol">
+<p class="ans-short">(a) 9,97 Hz (b) 1,57 × 10⁶ N/m (c) não: 1 750 rpm = 29,2 Hz, cerca de 3 vezes fₙ</p>
+<p>\(\omega_0 = \sqrt{g/\delta} = \sqrt{9{,}81/0{,}0025} = 62{,}6\) rad/s, \(f = 9{,}97\) Hz. \(k = mg/\delta = 400 \times 9{,}81/0{,}0025 = 1{,}57 \times 10^6\) N/m.</p>
+<p>A rotação \(1750/60 = 29{,}2\) Hz fica bem acima de \(f_n\). Esse afastamento é o que se busca no isolamento de vibrações, assunto da aula de oscilações forçadas.</p>
+</div></details></article>
+
+<article class="ex"><div class="k"><b>N3</b><span class="lvl l1">básico</span><span class="ctx">veículos</span></div>
+<!--enun--><p>Quando quatro pessoas, somando 300 kg, entram num carro de 1 200 kg, a carroceria baixa 3,0 cm. Modelando a suspensão como uma única mola vertical, determine (a) a rigidez equivalente; (b) a frequência natural vertical com o carro vazio e (c) carregado.</p><!--/enun-->
+<details><summary>Gabarito</summary><div class="sol">
+<p class="ans-short">(a) 9,81 × 10⁴ N/m (b) 1,44 Hz (c) 1,29 Hz</p>
+<p>(a) \(k = \Delta F/\Delta x = 300 \times 9{,}81/0{,}030 = 9{,}81 \times 10^4\) N/m.</p>
+<p>(b) \(f = \frac{1}{2\pi}\sqrt{k/m} = \frac{1}{2\pi}\sqrt{98\,100/1200} = 1{,}44\) Hz. (c) Com 1 500 kg: 1,29 Hz. Suspensões de carros de passeio costumam ficar entre 1 e 1,5 Hz, faixa considerada confortável.</p>
+</div></details></article>
+
+<article class="ex"><div class="k"><b>N4</b><span class="lvl l2">intermediário</span><span class="ctx">condições iniciais</span></div>
+<!--enun--><p>Um bloco de 0,50 kg preso a uma mola de 200 N/m, sobre superfície sem atrito, está em \(x_0 = -3{,}0\) cm em \(t = 0\), movendo-se com \(v_0 = -40\) cm/s. (a) Determine \(\omega_0\), \(A\) e \(\theta_0\). (b) Escreva \(x(t)\). (c) Qual seria o erro de quem usasse direto o arctg da calculadora?</p><!--/enun-->
+<details><summary>Gabarito</summary><div class="sol">
+<p class="ans-short">(a) ω₀ = 20 rad/s; A = 3,61 cm; θ₀ = −2,16 rad (ou 4,12 rad) (b) x = 3,61 sen(20t − 2,16) cm (c) obteria 0,983 rad, que dá x₀ = +3 cm</p>
+<p>\(\omega_0 = \sqrt{200/0{,}50} = 20\) rad/s; \(v_0/\omega_0 = -2{,}0\) cm; \(A = \sqrt{3{,}0^2 + 2{,}0^2} = 3{,}61\) cm.</p>
+<p>\(\operatorname{sen}\theta_0 = x_0/A \lt 0\) e \(\cos\theta_0 = v_0/(A\omega_0) \lt 0\): terceiro quadrante. \(\operatorname{arctg}(20 \times (-3)/(-40)) = \operatorname{arctg}(1{,}5) = 0{,}983\) rad está no primeiro quadrante; o correto é \(0{,}983 - \pi = -2{,}16\) rad.</p>
+<p>Verificação: \(3{,}61\operatorname{sen}(-2{,}16) = -3{,}0\) cm e \(3{,}61 \times 20\cos(-2{,}16) = -40\) cm/s.</p>
+</div></details></article>
+
+<article class="ex"><div class="k"><b>N5</b><span class="lvl l2">intermediário</span><span class="ctx">instrumentação</span></div>
+<!--enun--><p>Em órbita não se pode usar balança comum. Astronautas medem a própria massa sentando numa cadeira de 10,0 kg presa a molas de rigidez total 600 N/m e cronometrando a oscilação. Se o período medido é 2,10 s, (a) qual é a massa do astronauta? (b) Um erro de 1 % no período produz que erro na massa?</p><!--/enun-->
+<details><summary>Gabarito</summary><div class="sol">
+<p class="ans-short">(a) 57,0 kg (b) cerca de 2 %</p>
+<p>(a) \(m_{total} = kT^2/(4\pi^2) = 600 \times 2{,}10^2/39{,}48 = 67{,}0\) kg; descontando a cadeira, 57,0 kg.</p>
+<p>(b) \(m \propto T^2\), então \(\Delta m/m \approx 2\,\Delta T/T = 2\) %. Por isso se medem vários ciclos.</p>
+</div></details></article>
+
+<article class="ex"><div class="k"><b>N6</b><span class="lvl l2">intermediário</span><span class="ctx">processos industriais</span></div>
+<!--enun--><p>Uma peneira vibratória oscila verticalmente em MHS com amplitude de 3,0 mm. Os grãos sobre ela deixam de acompanhar a tela (“descolam”) quando a aceleração para baixo da tela supera \(g\). Qual é a maior frequência em que os grãos ainda ficam apoiados o tempo todo?</p><!--/enun-->
+<details><summary>Gabarito</summary><div class="sol">
+<p class="ans-short">9,1 Hz</p>
+<p>O grão só é puxado para baixo pelo peso, então a tela não pode acelerar para baixo mais que \(g\): \(A\omega_0^2 \le g\). \(\omega_0 \le \sqrt{9{,}81/0{,}0030} = 57{,}2\) rad/s, ou \(f \le 9{,}1\) Hz. Acima disso os grãos saltam, o que em peneiramento é justamente o efeito desejado.</p>
+</div></details></article>
+
+<article class="ex"><div class="k"><b>N7</b><span class="lvl l3">desafio</span><span class="ctx">naval e offshore</span></div>
+<!--enun--><figure><!--fig:boia--></figure><p>Uma boia cilíndrica vertical, de seção \(S\) e massa \(m\), flutua em água de densidade \(\rho\) com altura submersa \(h\) no equilíbrio. (a) Mostre que, ao afundá-la de \(y\) além do equilíbrio, a força resultante é \(-\rho g S\,y\). (b) Mostre que a frequência natural vertical é \(\omega_0 = \sqrt{g/h}\). (c) Calcule o período para \(h = 0{,}50\) m. Despreze a massa de água arrastada.</p><!--/enun-->
+<details><summary>Gabarito</summary><div class="sol">
+<p class="ans-short">(a) empuxo extra ρgSy (b) ω₀ = √(ρgS/m) = √(g/h) (c) 1,42 s</p>
+<p>(a) No equilíbrio, \(\rho g S h = mg\). Afundando \(y\), o empuxo cresce \(\rho g S y\), e a resultante é \(-\rho g S\,y\): uma “mola” de rigidez \(k = \rho g S\).</p>
+<p>(b) \(\omega_0 = \sqrt{k/m} = \sqrt{\rho g S/m}\); como \(m = \rho S h\), \(\omega_0 = \sqrt{g/h}\), a mesma forma da mola vertical com \(\delta = h\).</p>
+<p>(c) \(T = 2\pi\sqrt{0{,}50/9{,}81} = 1{,}42\) s.</p>
+</div></details></article>
+</div>

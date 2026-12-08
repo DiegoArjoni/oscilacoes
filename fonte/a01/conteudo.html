@@ -1,0 +1,165 @@
+<header class="ah">
+  <h1>Apresentação e movimento periódico</h1>
+  <p class="lead">Primeiro encontro: o que a disciplina estuda, como ela funciona e por que vibrações importam para quem projeta estruturas e máquinas. Em seguida, o vocabulário de qualquer movimento que se repete: período, frequência, amplitude e fase, e a senoide como a forma mais simples de oscilação.</p>
+  <ul class="goals">
+    <li>Conhecer o programa, a organização das aulas e a forma de avaliação.</li>
+    <li>Reconhecer vibrações desejadas e indesejadas em engenharia.</li>
+    <li>Definir e converter período, frequência, frequência angular e rotação (rpm).</li>
+    <li>Descrever um movimento harmônico por A, ω e θ₀ e ler esses parâmetros num gráfico.</li>
+  </ul>
+</header>
+
+<section class="blk">
+  <h2><small>1 · A disciplina</small>O que vamos estudar</h2>
+  <p>Oscilações e Ondas Mecânicas trata de sistemas que vibram: como modelá-los, como prever a resposta e como medi-la. O semestre segue uma sequência em que cada modelo acrescenta um ingrediente ao anterior.</p>
+  <div class="cols">
+    <div class="card"><span class="tag">Etapa 1</span><h4>Movimento harmônico simples</h4><p>Massa, rigidez e nenhuma perda. Frequência natural, condições iniciais, energia.</p></div>
+    <div class="card"><span class="tag">Etapa 2</span><h4>Movimento amortecido</h4><p>Entra a dissipação de energia: a oscilação decai, e o amortecimento decide como.</p></div>
+    <div class="card"><span class="tag">Etapa 3</span><h4>Movimento forçado</h4><p>Uma força externa periódica: ressonância, isolamento de vibrações, desbalanceamento.</p></div>
+    <div class="card"><span class="tag">Etapa 4</span><h4>Ondas mecânicas</h4><p>A oscilação se propaga num meio: ondas progressivas, estacionárias e modos de vibração.</p></div>
+  </div>
+  <h3>Como as aulas funcionam</h3>
+  <p>São dois encontros por semana: um de teoria ou exercícios e um de atividade prática no laboratório. Os mesmos problemas são vistos por três caminhos, que se conferem entre si:</p>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Caminho</th><th>O que fazemos</th></tr>
+    <tr><td>Modelo analítico</td><td>Escrever a equação do movimento e resolvê-la à mão.</td></tr>
+    <tr><td>Cálculo numérico</td><td>Resolver o mesmo modelo no computador, inclusive quando a solução à mão não existe.</td></tr>
+    <tr><td>Experimento</td><td>Medir no laboratório e confrontar a medida com o modelo.</td></tr>
+  </table></div>
+  <h3>Avaliação</h3>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Trabalho</th><th>Conteúdo</th><th>Peso</th></tr>
+    <tr><td>T1</td><td>Listas de exercícios</td><td class="nw">10 %</td></tr>
+    <tr><td>T2</td><td>Relatórios das atividades práticas</td><td class="nw">60 %</td></tr>
+    <tr><td>T3</td><td>Projeto semestral: uma experiência de maior complexidade, entregue em etapas, com relatório final, apresentação e arguição</td><td class="nw">30 %</td></tr>
+  </table></div>
+  <p class="note">Somam-se às provas previstas no calendário, conforme o critério de avaliação da disciplina.</p>
+</section>
+
+<section class="blk">
+  <h2><small>2 · Motivação</small>Às vezes queremos que vibre, às vezes não</h2>
+  <div class="cols">
+    <div class="card"><span class="tag">Desejada</span><h4>Relógio de quartzo</h4><p>Um cristal vibra a 32 768 Hz; o circuito conta os ciclos. A estabilidade da frequência é o que faz o relógio preciso.</p></div>
+    <div class="card"><span class="tag">Desejada</span><h4>Peneiras e compactadores</h4><p>Vibração controlada separa grãos, adensa concreto fresco e compacta solo.</p></div>
+    <div class="card"><span class="tag">Indesejada</span><h4>Passarela do Milênio, Londres</h4><p>Fechada dias após a inauguração, em 2000, por oscilar lateralmente com o caminhar do público. Reabriu com amortecedores.</p></div>
+    <div class="card"><span class="tag">Indesejada</span><h4>Máquinas desbalanceadas</h4><p>Uma bomba ou um ventilador com massa excêntrica sacode a base a cada volta; perto da ressonância, o problema se agrava.</p></div>
+  </div>
+  <div class="callout"><b class="t">A pergunta de engenharia</b><p>Em quase todo projeto a pergunta é a mesma: com que frequência o sistema “gosta” de vibrar, e com que frequência ele será excitado? O semestre inteiro gira em torno dessas duas frequências.</p></div>
+</section>
+
+<section class="blk">
+  <h2><small>3 · Movimento periódico</small>Tudo que se repete</h2>
+  <p>Um movimento é <b>periódico</b> quando se repete igual em intervalos de tempo iguais: existe um \(T\) tal que \(x(t + T) = x(t)\) para todo \(t\). Quando o movimento vai e volta em torno de uma posição de equilíbrio, ele é também <b>oscilatório</b>.</p>
+  <figure><!--fig:periodicos--><figcaption>Três sinais periódicos com o mesmo período. Só o primeiro é harmônico (uma senoide pura).</figcaption></figure>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Grandeza</th><th>Definição</th><th>Unidade</th></tr>
+    <tr><td>Período \(T\)</td><td>tempo de um ciclo completo</td><td>s</td></tr>
+    <tr><td>Frequência \(f\)</td><td>ciclos por segundo, \(f = 1/T\)</td><td>Hz</td></tr>
+    <tr><td>Frequência angular \(\omega\)</td><td>\(\omega = 2\pi f = 2\pi/T\)</td><td>rad/s</td></tr>
+    <tr><td>Rotação \(n\)</td><td>voltas por minuto, \(f = n/60\)</td><td>rpm</td></tr>
+  </table></div>
+  <p class="note">Em máquinas rotativas, a frequência das vibrações costuma vir em rpm. Um motor a 1 800 rpm gira 30 vezes por segundo: 30 Hz, ou \(\omega = 188{,}5\) rad/s.</p>
+</section>
+
+<section class="blk">
+  <h2><small>4 · Movimento harmônico</small>A senoide</h2>
+  <p>O movimento periódico mais simples é o <b>harmônico</b>, descrito por uma senoide. Nesta disciplina usamos a forma</p>
+  <div class="formula key">\[x(t) = A\operatorname{sen}(\omega t + \theta_0)\]</div>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Parâmetro</th><th>Significado</th></tr>
+    <tr><td>\(A\)</td><td>amplitude: afastamento máximo do equilíbrio; \(x\) varia entre \(-A\) e \(+A\)</td></tr>
+    <tr><td>\(\omega\)</td><td>frequência angular: quão rápido o argumento do seno avança (rad/s)</td></tr>
+    <tr><td>\(\omega t + \theta_0\)</td><td>fase: em que ponto do ciclo o movimento está</td></tr>
+    <tr><td>\(\theta_0\)</td><td>fase inicial: o ponto do ciclo em \(t = 0\), em radianos</td></tr>
+  </table></div>
+  <figure><!--fig:xt--><figcaption>Amplitude lida no eixo vertical; período entre dois picos; \(x(0) = A\operatorname{sen}\theta_0\).</figcaption></figure>
+  <div class="callout warn"><b class="t">Seno ou cosseno?</b><p>Halliday e Young escrevem \(x = A\cos(\omega t + \phi_0)\). É o mesmo movimento, com \(\phi_0 = \theta_0 - \pi/2\). Ao comparar com gabaritos de livros, confira a convenção.</p></div>
+</section>
+
+<section class="blk">
+  <h2><small>5 · Interpretação geométrica</small>Senoide é a sombra de um giro</h2>
+  <p>Um ponto que gira com velocidade angular constante \(\omega\) numa circunferência de raio \(A\) tem altura \(A\operatorname{sen}(\omega t + \theta_0)\). A projeção de um movimento circular uniforme num diâmetro é um movimento harmônico; por isso \(\omega\) se chama frequência <i>angular</i> e a fase se mede em radianos.</p>
+  <div class="sim" data-sim="fasor" data-mode="param" data-fig="fasor" data-cap="O movimento harmônico como projeção de um movimento circular uniforme"></div>
+  <div class="split">
+    <figure><!--fig:scotch--><figcaption>Mecanismo <i>scotch yoke</i> (manivela com corrediça): a rotação vira deslocamento harmônico.</figcaption></figure>
+    <div class="prose"><p>O mecanismo <i>scotch yoke</i> faz isso fisicamente: o pino da manivela corre dentro de uma corrediça, que só pode se mover numa direção. A corrediça executa exatamente \(y = r\operatorname{sen}(\omega t + \theta_0)\). É usado em atuadores de válvulas e em bancadas que precisam de excitação senoidal.</p></div>
+  </div>
+</section>
+
+<section class="blk">
+  <h2><small>6 · Leitura de gráficos</small>Tirando A, T e θ₀ de um registro</h2>
+  <ol>
+    <li><b>Amplitude:</b> metade da distância entre o pico e o vale (ou do eixo ao pico).</li>
+    <li><b>Período:</b> tempo entre dois pontos equivalentes; meça vários ciclos e divida, para errar menos.</li>
+    <li><b>Fase inicial:</b> \(\operatorname{sen}\theta_0 = x(0)/A\). Duas fases têm o mesmo seno; escolha pela inclinação em \(t = 0\): subindo, \(\cos\theta_0 \gt 0\); descendo, \(\cos\theta_0 \lt 0\).</li>
+  </ol>
+  <div class="callout"><b class="t">Por que a senoide?</b><p>Na próxima aula veremos que qualquer sistema com uma força restauradora proporcional ao deslocamento oscila exatamente assim. E sinais periódicos mais complicados, como os da figura do item 3, podem ser escritos como somas de senoides; por isso a senoide é a peça básica de toda a disciplina.</p></div>
+</section>
+
+<section class="blk">
+  <h2><small>7 · Exemplos resolvidos</small>Da definição aos números</h2>
+  <div class="exgrid">
+    <article class="ex"><div class="k"><b>Exemplo 1</b><span>leitura de gráfico</span></div>
+      <figure><!--fig:ex_t01_3--></figure>
+      <p>O gráfico mostra o deslocamento de um objeto oscilante. Determine frequência, amplitude, período e frequência angular.</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>\(T = 16{,}0\) s e \(A = 10{,}0\) cm. \(f = 1/T = 0{,}0625\) Hz; \(\omega = 2\pi/T = 0{,}393\) rad/s.</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 2</b><span>rotação</span></div>
+      <p>O rotor de uma turbina eólica gira a 15 rpm e tem três pás. (a) Qual é a frequência de rotação? (b) Com que frequência uma pá passa em frente à torre?</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>(a) \(f = 15/60 = 0{,}25\) Hz (\(T = 4{,}0\) s). (b) Três passagens por volta: \(0{,}75\) Hz. Essa frequência de passagem das pás é uma das excitações que a torre precisa evitar no projeto.</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 3</b><span>meio período</span></div>
+      <p>Entre a primeira e a segunda passagem de um deslizador pela posição de equilíbrio decorrem 2,60 s. Qual é o período? E a frequência angular?</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>Duas passagens consecutivas pelo equilíbrio estão separadas por meio ciclo: \(T = 5{,}20\) s e \(\omega = 2\pi/T = 1{,}21\) rad/s.</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 4</b><span>fase inicial</span></div>
+      <p>Um ponto oscila com \(A = 5{,}0\) cm e \(f = 2{,}0\) Hz. Em \(t = 0\) ele está em \(x = -2{,}5\) cm, subindo. Escreva \(x(t)\).</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>\(\omega = 2\pi f = 4\pi\) rad/s. \(\operatorname{sen}\theta_0 = -2{,}5/5{,}0 = -0{,}5\): \(\theta_0 = -\pi/6\) ou \(\theta_0 = -5\pi/6\). Subindo exige \(\cos\theta_0 \gt 0\), então \(\theta_0 = -\pi/6\).</p>
+        <p>\(x(t) = 5{,}0\operatorname{sen}(4\pi t - \pi/6)\) cm.</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 5</b><span>tempo entre posições</span></div>
+      <p>Uma peça vibra com \(f = 4{,}00\) Hz e \(A = 1{,}80\) cm. Quanto tempo ela leva para ir de \(x = 0\) até \(x = -1{,}80\) cm?</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>Do equilíbrio até um extremo é um quarto de ciclo, como se vê no giro do fasor (90°): \(\Delta t = T/4 = 1/(4 \times 4{,}00) = 0{,}0625\) s.</p>
+      </div></details></article>
+  </div>
+</section>
+
+<section class="blk">
+  <h2><small>8 · Resumo</small>Formulário da aula</h2>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Item</th><th>Expressão</th></tr>
+    <tr><td>Periodicidade</td><td>\(x(t + T) = x(t)\)</td></tr>
+    <tr><td>Frequência</td><td>\(f = 1/T\); \(f = n/60\) com \(n\) em rpm</td></tr>
+    <tr><td>Frequência angular</td><td>\(\omega = 2\pi f = 2\pi/T\)</td></tr>
+    <tr><td>Movimento harmônico</td><td>\(x = A\operatorname{sen}(\omega t + \theta_0)\)</td></tr>
+    <tr><td>Posição inicial</td><td>\(x(0) = A\operatorname{sen}\theta_0\)</td></tr>
+    <tr><td>Convenção cosseno</td><td>\(\phi_0 = \theta_0 - \pi/2\)</td></tr>
+  </table></div>
+  <div class="callout"><b class="t">No laboratório</b><p>Na primeira atividade prática: segurança e regras do laboratório, os equipamentos disponíveis e a medida de períodos com cronômetro e com sensor, incluindo como estimar a incerteza medindo vários ciclos.</p></div>
+</section>
+
+<section class="blk">
+  <h2><small>9 · Para estudar</small>Bibliografia e materiais</h2>
+  <h3>Capítulos dos livros</h3>
+  <ul class="bib">
+    <li>HALLIDAY, D.; RESNICK, R.; WALKER, J. <em>Fundamentos de Física</em>, v. 2. 12. ed. LTC, 2023. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 15, Oscilações: início da seção 15.1 (movimento harmônico simples, frequência, período, fase) e a parte da seção 15.4 sobre MHS e movimento circular uniforme.</span></li>
+    <li>YOUNG, H. D.; FREEDMAN, R. A. <em>Física II</em>. 14. ed. Pearson. <span class="badge off">fonte da lista</span><span class="where">Cap. 13, Movimento periódico: seção 13.1 (causas da oscilação) e início da 13.2 (círculo de referência).</span></li>
+    <li>NUSSENZVEIG, H. M. <em>Curso de Física Básica</em>, v. 2. Blucher. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 3, O oscilador harmônico: oscilações harmônicas e relação com o movimento circular uniforme.</span></li>
+    <li>TIPLER, P. A.; MOSCA, G. <em>Física para Cientistas e Engenheiros</em>, v. 1. 6. ed. LTC, 2009. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 14, Oscilações: seção sobre movimento harmônico simples e movimento circular.</span></li>
+    <li>INMAN, D. J. <em>Vibrações Mecânicas</em>. LTC, 2018. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 1, Introdução à vibração: exemplos de engenharia e vocabulário da área.</span></li>
+  </ul>
+  <!--web--><h3>Vídeos e materiais</h3>
+  <div class="media">
+    <a href="https://www.khanacademy.org/science/physics/mechanics/v/introduction-to-harmonic-motion"><small>Khan Academy · vídeo</small>Introduction to harmonic motion<span>Intuição do movimento harmônico (inglês, legendas disponíveis).</span></a>
+    <a href="https://pt.khanacademy.org/science/physics/mechanical-waves-and-sound/harmonic-motion/v/euqation-for-simple-harmonic-oscillators"><small>Khan Academy · vídeo</small>Equação do oscilador harmônico simples<span>Como montar x(t) a partir de amplitude e período.</span></a>
+    <a href="https://www.pbs.org/video/crash-course-physics-16"><small>Crash Course Physics #16 · vídeo</small>Simple Harmonic Motion<span>Oscilações e o caso da Passarela do Milênio, em 9 minutos.</span></a>
+    <a href="https://www.flippingphysics.com/simple-harmonic-motion-gifs.html"><small>Flipping Physics · animações</small>Simple harmonic motion GIFs<span>Animações curtas, incluindo a relação com o movimento circular.</span></a>
+    <a href="https://midia.atp.usp.br/plc/plc0002/impressos/plc0002_11.pdf"><small>USP/Univesp · texto</small>Movimento Harmônico Simples (G. C. Marques)<span>Movimentos periódicos, período e frequência, em português.</span></a>
+  </div><!--/web-->
+  <div class="print-only"><h3>Vídeos e materiais</h3><p>Khan Academy: Introduction to harmonic motion; Equação do oscilador harmônico simples. Crash Course Physics #16. Flipping Physics: Simple harmonic motion GIFs. USP/Univesp: Movimento Harmônico Simples. Links na versão online.</p></div>
+</section>

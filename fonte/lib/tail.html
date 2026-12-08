@@ -1,0 +1,338 @@
+<style>
+/* ---------- apostila A4 ---------- */
+.ap-tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:22px max(16px,3vw) 0}
+.ap-tools p{font-size:.88em;color:var(--muted);max-width:70ch}
+.sheets{display:flex;flex-direction:column;align-items:center;gap:22px;padding:22px 0 72px;zoom:var(--z,1)}
+.flow{position:absolute;left:-9999px;top:0;width:174mm;visibility:hidden}
+.sheet{color-scheme:light;width:210mm;height:297mm;background:#fff;color:#13202A;box-shadow:0 2px 12px rgba(0,0,0,.18);padding:14mm 18mm 13mm;display:flex;flex-direction:column;position:relative;flex:none}
+.sheet .rh{display:flex;justify-content:space-between;gap:10px;font-family:var(--f-mono);font-size:7.5pt;color:#55636E;border-bottom:.6pt solid #C6D0D7;padding-bottom:2.5mm;margin-bottom:5mm}
+.sheet .rf{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:7.5pt;color:#55636E;border-top:.6pt solid #C6D0D7;padding-top:2.5mm;margin-top:auto}
+.pbody,.flow{font-family:var(--f-serif);font-size:10.4pt;line-height:1.45}
+.pbody{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:2.6mm}
+.pbody>*{flex-shrink:0}
+.flow>*{margin-bottom:2.6mm}
+.pbody h1,.flow h1{font-family:var(--f-display);font-size:22pt;line-height:1.08;font-weight:800}
+.pbody h2,.flow h2{font-family:var(--f-display);font-size:14pt;font-weight:700;margin-top:3mm;padding-bottom:1mm;border-bottom:1.2pt solid #1D5BD6}
+.pbody h2 small,.flow h2 small{display:block;font-family:var(--f-mono);font-size:7.5pt;font-weight:500;color:#1D5BD6;margin-bottom:.6mm}
+.pbody h3,.flow h3{font-size:11.2pt;margin-top:1.5mm}
+.pbody .lead,.flow .lead{font-size:11pt;color:#55636E}
+.pbody .formula,.flow .formula{border-width:.6pt;border-left-width:3pt;padding:1.5mm 5mm;background:#fff}
+.pbody .formula.key,.flow .formula.key{background:#FBF3E6}
+.pbody figure svg,.flow figure svg{max-height:62mm;width:auto;max-width:100%;margin:0 auto}
+.pbody figcaption,.flow figcaption{text-align:center;font-size:8.5pt}
+.pbody .callout,.flow .callout{padding:2.5mm 4mm;font-size:9.8pt}
+.pbody .ex,.flow .ex{padding:3mm 4mm;gap:1.8mm;border-radius:2mm;font-size:10pt}
+.pbody .card,.flow .card{padding:2.5mm 3.5mm}
+.pbody .card p,.flow .card p{font-size:9pt}
+.pbody .goals li,.flow .goals li{padding:1.5mm 3mm;font-size:9pt}
+.pbody .split,.flow .split{grid-template-columns:1fr;gap:2mm}
+.pbody .cols,.flow .cols{gap:3mm;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pbody table.t,.flow table.t{font-size:9pt}
+.pbody .sol-print,.flow .sol-print{border-left:2pt solid #C6D0D7;padding-left:3.5mm;font-size:9.8pt;display:flex;flex-direction:column;gap:1.5mm}
+.pbody .bib li,.flow .bib li{padding:1.8mm 3mm;font-size:9.3pt}
+.pbody .media,.flow .media{grid-template-columns:1fr 1fr;gap:2mm}
+.pbody .media a,.flow .media a{padding:1.8mm 3mm;font-size:9pt}
+.pbody .anslist,.flow .anslist{font-family:var(--f-mono);font-size:8.6pt;columns:2;column-gap:8mm}
+.pbody .anslist p,.flow .anslist p{break-inside:avoid;margin-bottom:1.5mm}
+.pbody .ex .k,.flow .ex .k{font-size:7.6pt}
+.pbody .ex ol.it,.flow .ex ol.it{gap:.5mm}
+.cover-meta{display:flex;flex-wrap:wrap;gap:2mm 8mm;font-family:var(--f-mono);font-size:8pt;color:#55636E}
+.pbody .print-only,.flow .print-only{display:block}
+/* ---------- slides ---------- */
+.deckbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.deckbar .cnt{font-family:var(--f-mono);font-size:.86em;color:var(--muted);min-width:7ch;text-align:center}
+.deckbar p{font-size:.86em;color:var(--muted)}
+.deckshell{background:#0b1218;border-radius:10px;padding:0;overflow:hidden}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;container-type:inline-size;scrollbar-width:thin;scroll-behavior:smooth}
+.slide{--u:1cqw;color-scheme:light;flex:0 0 100%;aspect-ratio:16/9;scroll-snap-align:start;background:#FFFFFF;color:#13202A;background-image:linear-gradient(#EEF2F4 1px,transparent 1px),linear-gradient(90deg,#EEF2F4 1px,transparent 1px);background-size:calc(var(--u)*2.4) calc(var(--u)*2.4);padding:calc(var(--u)*4.2) calc(var(--u)*5.5) calc(var(--u)*5.2);display:flex;flex-direction:column;gap:calc(var(--u)*1.6);font-size:calc(var(--u)*2.05);line-height:1.35;position:relative;overflow:hidden}
+.deckshell:fullscreen{display:flex;align-items:center;justify-content:center;border-radius:0}
+.deckshell:fullscreen .deck{width:100vw;height:100vh;container-type:size}
+.deckshell:fullscreen .slide{--u:min(1cqw,1.7778cqh);aspect-ratio:auto;height:100%}
+.slide h2{font-size:2em;line-height:1.08;font-weight:800;color:#13202A}
+.slide h2 small{display:block;font-family:var(--f-mono);font-size:.38em;font-weight:500;color:#1D5BD6;letter-spacing:.04em;margin-bottom:calc(var(--u)*.6)}
+.slide .big{font-size:1.3em}
+.slide math[display=block]{font-size:1.25em}
+.slide .formula{padding:calc(var(--u)*.6) calc(var(--u)*2)}
+.slide ul{gap:calc(var(--u)*.8)}
+.slide .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--u)*3);align-items:center;flex:1}
+.slide .two.w{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.slide figure svg{max-height:calc(var(--u)*30)}
+.slide .muted{color:#55636E}
+.slide .foot{position:absolute;left:calc(var(--u)*5.5);right:calc(var(--u)*5.5);bottom:calc(var(--u)*1.8);display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:.55em;color:#55636E}
+.slide.title{justify-content:center;background:#13202A;color:#fff;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px)}
+.slide.title h1{font-size:3.4em;line-height:1.02;font-weight:800;color:#fff;max-width:18ch}
+.slide.title p{color:#B9C6CF;font-size:1.1em;max-width:46ch}
+.slide.title .kick{font-family:var(--f-mono);font-size:.7em;color:#72A6FF}
+.slide.title .foot{color:#93A3AF}
+.slide.sec{background:#1D5BD6;color:#fff;justify-content:center;background-image:none}
+.slide.sec h2{color:#fff;font-size:2.8em}.slide.sec h2 small{color:#CFE0FF}
+.slide.sec .foot{color:#CFE0FF}
+.slide .q{background:#EEF4FF;border-left:calc(var(--u)*.4) solid #1D5BD6;padding:calc(var(--u)*1.2) calc(var(--u)*1.8);border-radius:4px}
+.slide .sim{font-size:12px;flex:1;min-height:0;padding:10px 12px;gap:10px;grid-template-columns:minmax(0,230px) minmax(0,1fr)}
+.slide .sim .controls{gap:5px}.slide .sim .ctl{gap:0}.slide .sim input[type=range]{min-height:16px}.slide .sim select{font-size:12px;padding:2px 4px}
+.slide .sim .readouts{grid-template-columns:1fr 1fr;gap:4px}.slide .sim .ro{padding:2px 6px}.slide .sim button{min-height:28px;padding:3px 10px}.slide .sim .simtitle{display:none}
+.slide .sim canvas{height:min(30vh,calc(var(--u)*24))}
+.slide .callout{max-width:none}
+.slide .cols{grid-template-columns:repeat(4,minmax(0,1fr))}
+.slide .ans{font-family:var(--f-mono);font-size:.85em;color:#1F7F48}
+/* ---------- impressão ---------- */
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff!important}
+  .bar,.tab:not(#apostila),.ap-tools{display:none!important}
+  #apostila{display:block!important}
+  .sheets{zoom:1!important;padding:0;gap:0}
+  .sheet{box-shadow:none;break-after:page;margin:0}
+}
+</style>
+
+<script>
+{
+"use strict";
+/*HELPERS*/
+
+/* ================= abas ================= */
+const TABS=['conteudo','apostila','slides','livro','novos'];
+let active=null, paginated=false;
+function showTab(id){
+  if(!TABS.includes(id)) id='conteudo';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===id));
+  document.querySelectorAll('.tabs a').forEach(a=>{ if(a.getAttribute('href')==='#'+id) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  active=document.getElementById(id);
+  active.querySelectorAll('.sim[data-sim]').forEach(mountSim);
+  if(id==='apostila'&&!paginated){ paginated=true; (document.fonts?document.fonts.ready:Promise.resolve()).then(paginate); }
+  if(id==='slides') updCount();
+}
+window.addEventListener('hashchange',()=>{ showTab(location.hash.slice(1)); window.scrollTo(0,0); });
+
+/* ================= apostila: paginação ================= */
+function paginate(){
+  const flow=document.querySelector('#apostila .flow'), box=document.querySelector('#apostila .sheets');
+  box.innerHTML=''; box.style.setProperty('--z',1);
+  const blocks=[]; const walk=el=>[...el.children].forEach(c=>{ if(c.classList.contains('blk')||c.classList.contains('exgrid')) walk(c); else blocks.push(c); }); walk(flow);
+  const head=flow.dataset.head||'', foot=flow.dataset.foot||'';
+  let body=null; const sheets=[];
+  const newSheet=()=>{ const s=document.createElement('div'); s.className='sheet'; s.innerHTML='<div class="rh"><span>'+head+'</span><span>'+foot+'</span></div><div class="pbody"></div><div class="rf"><span>Instituto Mauá de Tecnologia · 2027</span><span class="pn"></span></div>'; box.appendChild(s); sheets.push(s); body=s.querySelector('.pbody'); };
+  const over=()=>body.scrollHeight>body.clientHeight+1;
+  newSheet();
+  for(let i=0;i<blocks.length;i++){
+    const b=blocks[i], group=[b.cloneNode(true)];
+    while(/^H[1-4]$/.test(blocks[i].tagName)&&blocks[i+1]){ i++; group.push(blocks[i].cloneNode(true)); }
+    group.forEach(g=>body.appendChild(g));
+    if(over()&&body.children.length>group.length){ group.forEach(g=>g.remove()); newSheet(); group.forEach(g=>body.appendChild(g)); }
+  }
+  sheets.forEach((s,i)=>s.querySelector('.pn').textContent=(i+1)+' / '+sheets.length);
+  const fitZ=()=>{ const avail=Math.min(window.innerWidth,document.documentElement.clientWidth)-24; const z=Math.min(1,avail/794); box.style.setProperty('--z',z.toFixed(3)); };
+  fitZ(); window.addEventListener('resize',fitZ);
+  const c=document.getElementById('apCount'); if(c) c.textContent=sheets.length+' páginas A4';
+}
+
+/* ================= slides ================= */
+const deck=document.querySelector('.deck'), shell=document.querySelector('.deckshell');
+const slides=deck?[...deck.children]:[];
+function curIdx(){ return Math.round(deck.scrollLeft/Math.max(1,deck.clientWidth)); }
+function go(i){ i=Math.max(0,Math.min(slides.length-1,i)); slides[i].scrollIntoView({block:'nearest',inline:'start'}); }
+function updCount(){ const c=document.getElementById('slCount'); if(c&&deck) c.textContent=(curIdx()+1)+' / '+slides.length; }
+if(deck){
+  slides.forEach((s,i)=>{ const f=document.createElement('div'); f.className='foot'; f.innerHTML='<span>'+(deck.dataset.foot||'')+'</span><span>'+(i+1)+' / '+slides.length+'</span>'; s.appendChild(f); });
+  deck.addEventListener('scroll',()=>requestAnimationFrame(updCount),{passive:true});
+  document.getElementById('slPrev').addEventListener('click',()=>go(curIdx()-1));
+  document.getElementById('slNext').addEventListener('click',()=>go(curIdx()+1));
+  document.getElementById('slFull').addEventListener('click',()=>{ try{ if(document.fullscreenElement) document.exitFullscreen(); else shell.requestFullscreen().catch(()=>{}); }catch(e){} });
+  document.addEventListener('keydown',e=>{
+    if(!active||active.id!=='slides') return; if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){ e.preventDefault(); go(curIdx()+1); }
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); go(curIdx()-1); }
+    if(e.key==='Home') go(0); if(e.key==='End') go(slides.length-1);
+  });
+  document.addEventListener('fullscreenchange',()=>setTimeout(()=>go(curIdx()),60));
+}
+
+/* ================= simuladores ================= */
+const SIMS={}, running=[];
+function mountSim(el){ if(el._sim) return; const f=SIMS[el.dataset.sim]; if(!f) return; el._sim=f(el); el._sim.el=el; running.push(el._sim); }
+const deg=v=>v*Math.PI/180;
+function pauseBtns(controls,S,reset){ return buttons(controls,[{label:'Pausar',primary:true,on:b=>{S.run=!S.run; b.textContent=S.run?'Pausar':'Continuar';}},{label:'Reiniciar',on:reset}]); }
+
+/* massa-mola: x = A sen(ω₀t + θ₀) */
+SIMS.massamola=function(el){
+  const {controls,views}=scaffold(el,'Oscilador massa-mola','x(t) = A sen(ω₀t + θ₀)');
+  const S={t:0,run:true,hist:[]}; const reset=()=>{S.t=0;S.hist=[];};
+  const vert=selectCtl(controls,{label:'Montagem',value:el.dataset.vertical==='1'?'v':'h',options:[['h','Horizontal (trilho sem atrito)'],['v','Vertical (pendurada)']],on:reset});
+  const m=slider(controls,{label:'Massa m',min:0.1,max:5,step:0.1,value:1,fmt:v=>fmt(v,1)+' kg',on:reset});
+  const k=slider(controls,{label:'Rigidez k',min:10,max:400,step:5,value:100,fmt:v=>fmt(v,0)+' N/m',on:reset});
+  const A=slider(controls,{label:'Amplitude A',min:0.5,max:10,step:0.5,value:6,fmt:v=>fmt(v,1)+' cm',on:reset});
+  const th=slider(controls,{label:'Fase inicial θ₀',min:-180,max:180,step:15,value:0,fmt:v=>v+'°',on:reset});
+  const ro=readouts(controls,[['w','ω₀'],['f','f'],['T','T'],['d','δ estática']]);
+  pauseBtns(controls,S,reset);
+  const v2=row(views,'views two'); const c1=canvas(v2,'','Animação da massa'); const c2=canvas(v2,'','Gráfico x(t)');
+  return {canvases:[c1,c2],frame(dt,C){
+    const isV=vert.v==='v', w=Math.sqrt(k.v/m.v), f=w/TAU, d=m.v*9.81/k.v;
+    ro.w.textContent=fmt(w,2)+' rad/s'; ro.f.textContent=fmt(f,2)+' Hz'; ro.T.textContent=fmt(1/f,3)+' s'; ro.d.textContent=isV?(d<0.1?fmt(d*1000,1)+' mm':fmt(d*100,1)+' cm'):'—';
+    if(S.run&&!reduce) S.t+=dt;
+    const x=A.v*Math.sin(w*S.t+deg(th.v)); if(S.run){ S.hist.push([S.t,x]); while(S.hist.length&&S.hist[0][0]<S.t-5.2) S.hist.shift(); }
+    let {ctx,w:W,h:H}=fit(c1); const size=24+14*Math.cbrt(m.v);
+    ctx.font=MONO;
+    if(isV){
+      const cx=W/2, top=18, eq=H*0.56, sc=(H*0.3)/10, my=eq-x*sc;
+      ground(ctx,cx-50,cx+50,top,C,true);
+      ctx.setLineDash([4,4]); ctx.lineWidth=1; ctx.strokeStyle=C.muted; ctx.beginPath(); ctx.moveTo(8,eq); ctx.lineTo(W-8,eq); ctx.stroke(); ctx.strokeStyle=C.excite; ctx.beginPath(); ctx.moveTo(8,eq-A.v*sc); ctx.lineTo(W-8,eq-A.v*sc); ctx.moveTo(8,eq+A.v*sc); ctx.lineTo(W-8,eq+A.v*sc); ctx.stroke(); ctx.setLineDash([]);
+      drawSpring(ctx,cx,top,cx,my-size/2,9,14,C.signal); block(ctx,cx,my,size,size,C,'m');
+      ctx.textAlign='left'; ctx.fillStyle=C.muted; ctx.fillText('equilíbrio (já esticada de δ)',8,eq-4); ctx.fillStyle=C.excite; ctx.fillText('+A',8,eq-A.v*sc-4);
+    } else {
+      const cy=H*0.55, eq=W*0.55, sc=(W*0.36)/10, mx=eq+x*sc;
+      ctx.strokeStyle=C.ink; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(14,cy-40); ctx.lineTo(14,cy+size/2); ctx.lineTo(W-8,cy+size/2); ctx.stroke();
+      ctx.setLineDash([4,4]); ctx.lineWidth=1; ctx.strokeStyle=C.muted; ctx.beginPath(); ctx.moveTo(eq,16); ctx.lineTo(eq,H-8); ctx.stroke(); ctx.strokeStyle=C.excite; ctx.beginPath(); ctx.moveTo(eq-A.v*sc,24); ctx.lineTo(eq-A.v*sc,H-8); ctx.moveTo(eq+A.v*sc,24); ctx.lineTo(eq+A.v*sc,H-8); ctx.stroke(); ctx.setLineDash([]);
+      drawSpring(ctx,14,cy,mx-size/2,cy,9,12,C.signal); block(ctx,mx,cy,size,size,C,'m');
+      ctx.textAlign='center'; ctx.fillStyle=C.muted; ctx.fillText('x = 0',eq,14); ctx.fillStyle=C.excite; ctx.fillText('+A',eq+A.v*sc,22); ctx.fillText('−A',eq-A.v*sc,22);
+      const F=-k.v*x/100; ctx.strokeStyle=C.crit; ctx.fillStyle=C.crit; ctx.lineWidth=2.5; const len=F/40*sc*10; if(Math.abs(len)>3){ ctx.beginPath(); ctx.moveTo(mx,cy-size/2-12); ctx.lineTo(mx+len,cy-size/2-12); ctx.stroke(); ctx.fillText('F = −kx',mx+len/2,cy-size/2-18); }
+    }
+    ({ctx,w:W,h:H}=fit(c2)); const t0=Math.max(0,S.t-5);
+    const ax=axes(ctx,W,H,{x0:t0,x1:t0+5,y0:-11,y1:11,xstep:1,ystep:5,yl:'x (cm)',xl:'t (s)'},C);
+    ax.clip(); plotPts(ctx,ax,S.hist.filter(p=>p[0]>=t0),C.signal,2.5); ax.unclip(); dot(ctx,ax.X(S.t),ax.Y(x),5,C.signal);
+  }};
+};
+
+/* fasor e condições iniciais (convenção seno: x é a projeção vertical) */
+SIMS.fasor=function(el){
+  const P=el.dataset.mode==='param';
+  const {controls,views}=scaffold(el,P?'Senoide e movimento circular':'Condições iniciais e fasor',P?'x(t) = A sen(ωt + θ₀)':'MHS e movimento circular');
+  const S={t:0,run:true}; const reset=()=>{S.t=0;};
+  let wn,x0,v0,Ap,Tp,thp;
+  if(P){ Ap=slider(controls,{label:'Amplitude A',min:0.5,max:5,step:0.1,value:3,fmt:v=>fmt(v,1)+' cm',on:reset});
+    Tp=slider(controls,{label:'Período T',min:0.5,max:6,step:0.1,value:3,fmt:v=>fmt(v,1)+' s',on:reset});
+    thp=slider(controls,{label:'Fase inicial θ₀',min:-180,max:180,step:15,value:30,fmt:v=>v+'°',on:reset});
+    wn={get v(){return TAU/Tp.v;}}; x0={get v(){return Ap.v*Math.sin(deg(thp.v));}}; v0={get v(){return Ap.v*wn.v*Math.cos(deg(thp.v));}}; }
+  else { wn=slider(controls,{label:'ω₀',min:1,max:8,step:0.1,value:2,fmt:v=>fmt(v,1)+' rad/s',on:reset});
+    x0=slider(controls,{label:'Posição inicial x₀',min:-5,max:5,step:0.1,value:3,fmt:v=>fmt(v,1)+' cm',on:reset});
+    v0=slider(controls,{label:'Velocidade inicial v₀',min:-30,max:30,step:0.5,value:8,fmt:v=>fmt(v,1)+' cm/s',on:reset}); }
+  const ro=P?readouts(controls,[['A','A'],['f','f'],['vm','ω'],['p','x(0)']]):readouts(controls,[['A','A'],['p','θ₀'],['vm','v máx'],['am','a máx']]);
+  pauseBtns(controls,S,reset);
+  const v2=row(views,'views two'); const c1=canvas(v2,'','Fasor girando'); const c2=canvas(v2,'','Posição, velocidade e aceleração');
+  if(!P) legend(views,[['--signal','x(t)'],['--excite','v(t)/ω₀'],['--crit','a(t)/ω₀²']]);
+  return {canvases:[c1,c2],frame(dt,C){
+    const w=wn.v, A=Math.hypot(x0.v,v0.v/w), th0=Math.atan2(w*x0.v,v0.v);
+    if(P){ ro.A.textContent=fmt(A,2)+' cm'; ro.f.textContent=fmt(w/TAU,3)+' Hz'; ro.vm.textContent=fmt(w,2)+' rad/s'; ro.p.textContent=fmt(x0.v,2)+' cm'; }
+    else { ro.A.textContent=fmt(A,2)+' cm'; ro.p.textContent=fmt(th0,3)+' rad ('+fmt(th0*180/Math.PI,0)+'°)'; ro.vm.textContent=fmt(A*w,1)+' cm/s'; ro.am.textContent=fmt(A*w*w,1)+' cm/s²'; }
+    if(S.run&&!reduce) S.t+=dt; if(S.t>12) S.t=0;
+    const ph=w*S.t+th0;
+    let {ctx,w:W,h:H}=fit(c1); const R=Math.min(W,H)*0.36, cx=W/2, cy=H/2, sc=R/Math.max(A,5.5);
+    ctx.strokeStyle=C.line; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(cx,cy,A*sc,0,TAU); ctx.stroke(); ctx.beginPath(); ctx.moveTo(cx-R*1.3,cy); ctx.lineTo(cx+R*1.3,cy); ctx.moveTo(cx,cy-R*1.3); ctx.lineTo(cx,cy+R*1.3); ctx.stroke();
+    ctx.strokeStyle=C.violet; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(cx,cy,Math.min(26,A*sc*0.4),0,-th0,th0>0); ctx.stroke();
+    const ex=cx+A*sc*Math.cos(ph), ey=cy-A*sc*Math.sin(ph);
+    ctx.strokeStyle=C.signal; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(ex,ey); ctx.stroke(); dot(ctx,ex,ey,4,C.signal);
+    ctx.setLineDash([3,3]); ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(ex,ey); ctx.lineTo(cx,ey); ctx.stroke(); ctx.setLineDash([]); dot(ctx,cx,ey,6,C.signal);
+    ctx.font=MONO; ctx.fillStyle=C.muted; ctx.textAlign='left'; ctx.fillText('x',cx+5,cy-R*1.3+10); ctx.fillStyle=C.violet; ctx.fillText('θ₀',cx+8,cy+16);
+    ({ctx,w:W,h:H}=fit(c2)); const T=12, mm=Math.max(A,1)*1.15;
+    const ax=axes(ctx,W,H,{x0:0,x1:T,y0:-mm,y1:mm,xstep:2,yl:'cm',xl:'t (s)'},C);
+    plotFn(ctx,ax,t=>A*Math.sin(w*t+th0),0,T,C.signal,2.4); if(!P){ plotFn(ctx,ax,t=>A*Math.cos(w*t+th0),0,T,C.excite,1.8); plotFn(ctx,ax,t=>-A*Math.sin(w*t+th0),0,T,C.crit,1.5,[4,3]); }
+    vline(ctx,ax,S.t,C.muted,[2,3]); dot(ctx,ax.X(S.t),ax.Y(A*Math.sin(ph)),5,C.signal); dot(ctx,ax.X(0),ax.Y(x0.v),4,C.ink);
+  }};
+};
+
+/* pêndulo: linear x real */
+function ellipK(k){ let a=1,b=Math.sqrt(1-k*k); for(let i=0;i<25;i++){ const an=(a+b)/2; b=Math.sqrt(a*b); a=an; } return Math.PI/(2*a); }
+SIMS.pendulo=function(el){
+  const {controls,views}=scaffold(el,'Pêndulo: modelo linear x real','limite de pequenas oscilações');
+  const S={t:0,st:[0,0],hist:[]}; const reset=()=>{S.t=0; S.st=[deg(th0.v),0]; S.hist=[];};
+  const L=slider(controls,{label:'Comprimento L',min:0.2,max:2,step:0.05,value:1,fmt:v=>fmt(v,2)+' m',on:reset});
+  const th0=slider(controls,{label:'Amplitude θ₀ (solto do repouso)',min:5,max:170,step:5,value:30,fmt:v=>v+'°',on:reset});
+  const ro=readouts(controls,[['T0','T linear'],['T','T real'],['r','erro']]);
+  buttons(controls,[{label:'Reiniciar',on:reset}]); reset();
+  const v2=row(views,'views two'); const c1=canvas(v2,'','Dois pêndulos'); const c2=canvas(v2,'','θ(t) linear e real');
+  legend(views,[['--signal','real (sen θ)'],['--excite','linear (sen θ ≈ θ)']]);
+  return {canvases:[c1,c2],frame(dt,C){
+    const g=9.81, w=Math.sqrt(g/L.v), a0=deg(th0.v), T0=TAU/w, T=T0*2/Math.PI*ellipK(Math.sin(a0/2));
+    ro.T0.textContent=fmt(T0,3)+' s'; ro.T.textContent=fmt(T,3)+' s'; ro.r.textContent='+'+fmt((T/T0-1)*100,1)+' %';
+    if(!reduce){ const n=Math.ceil(dt/0.002); for(let i=0;i<n;i++) rk4(S.st,(t,s)=>[s[1],-w*w*Math.sin(s[0])],0,dt/n); S.t+=dt; }
+    const thl=a0*Math.sin(w*S.t+Math.PI/2); S.hist.push([S.t,S.st[0],thl]); while(S.hist.length&&S.hist[0][0]<S.t-8) S.hist.shift();
+    let {ctx,w:W,h:H}=fit(c1); const len=H*0.62, py=20;
+    [[W*0.3,S.st[0],C.signal,'real'],[W*0.7,thl,C.excite,'linear']].forEach(([px,th,col,lab])=>{ ctx.fillStyle=C.ink; ctx.fillRect(px-20,py-4,40,4); const bx=px+len*Math.sin(th), by=py+len*Math.cos(th); ctx.strokeStyle=C.muted; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(bx,by); ctx.stroke(); dot(ctx,bx,by,10,col); ctx.fillStyle=C.muted; ctx.font=MONO; ctx.textAlign='center'; ctx.fillText(lab,px,H-8); });
+    ({ctx,w:W,h:H}=fit(c2)); const t0=Math.max(0,S.t-8), ym=Math.max(th0.v,10)*1.15;
+    const ax=axes(ctx,W,H,{x0:t0,x1:t0+8,y0:-ym,y1:ym,xstep:2,yl:'θ (°)',xl:'t (s)'},C);
+    ax.clip(); plotPts(ctx,ax,S.hist.map(p=>[p[0],p[1]*180/Math.PI]),C.signal,2.2); plotPts(ctx,ax,S.hist.map(p=>[p[0],p[2]*180/Math.PI]),C.excite,1.8); ax.unclip();
+  }};
+};
+
+/* energia no MHS */
+SIMS.energia=function(el){
+  const {controls,views}=scaffold(el,'Energia no MHS','sistema conservativo');
+  const S={t:0,run:true,hist:[]}; const reset=()=>{S.t=0;S.hist=[];};
+  const m=slider(controls,{label:'Massa m',min:0.1,max:3,step:0.1,value:0.5,fmt:v=>fmt(v,1)+' kg',on:reset});
+  const k=slider(controls,{label:'Rigidez k',min:20,max:400,step:5,value:200,fmt:v=>fmt(v,0)+' N/m',on:reset});
+  const A=slider(controls,{label:'Amplitude A',min:1,max:10,step:0.5,value:5,fmt:v=>fmt(v,1)+' cm',on:reset});
+  const ro=readouts(controls,[['E','E = ½kA²'],['K','K agora'],['U','U agora'],['v','v máx']]);
+  pauseBtns(controls,S,reset);
+  const v2=row(views,'views two'); const c1=canvas(v2,'','Energia em função de x'); const c2=canvas(v2,'','K e U no tempo');
+  legend(views,[['--excite','K (cinética)'],['--signal','U (potencial elástica)'],['--ink','E (total)']]);
+  return {canvases:[c1,c2],frame(dt,C){
+    const w=Math.sqrt(k.v/m.v), Am=A.v/100, E=0.5*k.v*Am*Am; if(S.run&&!reduce) S.t+=dt;
+    const x=Am*Math.sin(w*S.t), U=0.5*k.v*x*x, K=E-U;
+    ro.E.textContent=fmt(E,3)+' J'; ro.K.textContent=fmt(K,3)+' J'; ro.U.textContent=fmt(U,3)+' J'; ro.v.textContent=fmt(Am*w,2)+' m/s';
+    if(S.run){ S.hist.push([S.t,K,U]); while(S.hist.length&&S.hist[0][0]<S.t-4) S.hist.shift(); }
+    let {ctx,w:W,h:H}=fit(c1); const ymax=Math.max(0.5*k.v*0.11*0.11,E*1.25,0.02);
+    const ax=axes(ctx,W,H,{x0:-11,x1:11,y0:0,y1:ymax,xstep:5,yl:'J',xl:'x (cm)',t:28},C);
+    plotFn(ctx,ax,xc=>0.5*k.v*(xc/100)**2,-11,11,C.signal,2.2);
+    ctx.strokeStyle=C.ink; ctx.setLineDash([5,4]); ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(ax.X(-A.v),ax.Y(E)); ctx.lineTo(ax.X(A.v),ax.Y(E)); ctx.stroke(); ctx.setLineDash([]);
+    const px=ax.X(x*100); ctx.lineWidth=6; ctx.strokeStyle=C.excite; ctx.beginPath(); ctx.moveTo(px,ax.Y(U)); ctx.lineTo(px,ax.Y(E)); ctx.stroke();
+    ctx.strokeStyle=C.signal; ctx.beginPath(); ctx.moveTo(px,ax.Y(0)); ctx.lineTo(px,ax.Y(U)); ctx.stroke(); dot(ctx,px,ax.Y(U),5,C.ink);
+    // bloquinho no topo
+    ctx.fillStyle=C.panel; ctx.strokeStyle=C.ink; ctx.lineWidth=1.5; ctx.fillRect(px-9,4,18,16); ctx.strokeRect(px-9,4,18,16);
+    ({ctx,w:W,h:H}=fit(c2)); const t0=Math.max(0,S.t-4);
+    const a2=axes(ctx,W,H,{x0:t0,x1:t0+4,y0:0,y1:ymax,xstep:1,yl:'J',xl:'t (s)'},C);
+    a2.clip(); plotPts(ctx,a2,S.hist.map(p=>[p[0],p[1]]),C.excite,2); plotPts(ctx,a2,S.hist.map(p=>[p[0],p[2]]),C.signal,2);
+    ctx.strokeStyle=C.ink; ctx.setLineDash([5,4]); ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(a2.L,a2.Y(E)); ctx.lineTo(a2.L+a2.W,a2.Y(E)); ctx.stroke(); ctx.setLineDash([]); a2.unclip();
+  }};
+};
+
+/* poço de potencial genérico: pequenas oscilações */
+SIMS.poco=function(el){
+  const {controls,views}=scaffold(el,'Qualquer poço vira MHS para pequenas amplitudes','U(x) ≈ ½U″(x_eq)(x − x_eq)²');
+  const P={
+    pend:{name:'Cosseno: U = 1 − cos x',U:x=>1-Math.cos(x),dU:x=>Math.sin(x),xe:0,k:1,Ec:2,xr:[-3.4,3.4],ym:2.2,left:E=>-Math.acos(1-E)},
+    morse:{name:'Ligação atômica (Morse)',U:x=>(1-Math.exp(-(x-1)))**2,dU:x=>2*(1-Math.exp(-(x-1)))*Math.exp(-(x-1)),xe:1,k:2,Ec:1,xr:[0.2,6],ym:1.3,left:E=>1-Math.log(1+Math.sqrt(E))},
+    duplo:{name:'Poço duplo: U = (x² − 1)²',U:x=>(x*x-1)**2,dU:x=>4*x*(x*x-1),xe:1,k:8,Ec:1,xr:[-1.8,1.8],ym:1.4,left:E=>Math.sqrt(Math.max(0,1-Math.sqrt(E)))}
+  };
+  const S={st:[0,0],t:0,hist:[],T:NaN};
+  const sel=selectCtl(controls,{label:'Potencial',value:'pend',options:Object.entries(P).map(([k,v])=>[k,v.name]),on:()=>reset()});
+  const e=slider(controls,{label:'Energia (fração da barreira)',min:0.01,max:0.95,step:0.01,value:0.1,fmt:v=>fmt(v*100,0)+' %',on:()=>reset()});
+  const ro=readouts(controls,[['Th','T harmônico'],['T','T real'],['r','razão']]);
+  function reset(){ const p=P[sel.v], E=e.v*p.Ec; S.st=[p.left(E),0]; S.t=0; S.hist=[];
+    // período por integração: do retorno esquerdo até o direito (v volta a zero) = T/2
+    const s=[p.left(E),0]; let t=0; const h=0.002; let moving=false;
+    while(t<200){ rk4(s,(tt,q)=>[q[1],-p.dU(q[0])],0,h); t+=h; if(s[1]>1e-6) moving=true; if(moving&&s[1]<=0) break; }
+    S.T=2*t; }
+  reset();
+  const v2=row(views,'views two'); const c1=canvas(v2,'','Potencial e aproximação parabólica'); const c2=canvas(v2,'','x(t): real e harmônico');
+  legend(views,[['--signal','real'],['--excite','aproximação harmônica']]);
+  return {canvases:[c1,c2],frame(dt,C){
+    const p=P[sel.v], E=e.v*p.Ec, Th=TAU/Math.sqrt(p.k);
+    ro.Th.textContent=fmt(Th,3); ro.T.textContent=fmt(S.T,3); ro.r.textContent=fmt(S.T/Th,3);
+    if(!reduce){ const n=Math.ceil(dt/0.002); for(let i=0;i<n;i++) rk4(S.st,(t,q)=>[q[1],-p.dU(q[0])],0,dt/n); S.t+=dt; }
+    const xl=p.left(E), Ah=p.xe-xl, xh=p.xe-Ah*Math.cos(Math.sqrt(p.k)*S.t);
+    S.hist.push([S.t,S.st[0],xh]); while(S.hist.length&&S.hist[0][0]<S.t-14) S.hist.shift();
+    let {ctx,w:W,h:H}=fit(c1);
+    const ax=axes(ctx,W,H,{x0:p.xr[0],x1:p.xr[1],y0:0,y1:p.ym,yl:'U',xl:'x'},C);
+    ax.clip(); plotFn(ctx,ax,p.U,p.xr[0],p.xr[1],C.signal,2.4); plotFn(ctx,ax,x=>0.5*p.k*(x-p.xe)**2,p.xr[0],p.xr[1],C.excite,1.6,[5,4]); ax.unclip();
+    ctx.strokeStyle=C.ink; ctx.lineWidth=1.3; ctx.setLineDash([4,3]); ctx.beginPath(); ctx.moveTo(ax.L,ax.Y(E)); ctx.lineTo(ax.L+ax.W,ax.Y(E)); ctx.stroke(); ctx.setLineDash([]);
+    dot(ctx,ax.X(S.st[0]),ax.Y(p.U(S.st[0])),7,C.signal);
+    ({ctx,w:W,h:H}=fit(c2)); const t0=Math.max(0,S.t-14); const lo=Math.min(xl,2*p.xe-xl)-0.15*Ah, hi=p.xe+(p.xe-lo);
+    const allx=S.hist.map(q=>q[1]); const top=Math.max(hi,...allx)+0.05, bot=Math.min(lo,...allx)-0.05;
+    const a2=axes(ctx,W,H,{x0:t0,x1:t0+14,y0:bot,y1:top,xstep:2,yl:'x',xl:'t'},C);
+    a2.clip(); plotPts(ctx,a2,S.hist.map(q=>[q[0],q[2]]),C.excite,1.6); plotPts(ctx,a2,S.hist.map(q=>[q[0],q[1]]),C.signal,2.3); a2.unclip();
+  }};
+};
+
+/* ================= laço ================= */
+let last=performance.now();
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000); last=now; 
+  for(const s of running){ if(active&&!active.contains(s.el)) continue; if(!s.canvases.some(visible)) continue; const C=palette(s.el); try{ s.frame(dt,C); }catch(err){ console.error(err); } }
+  requestAnimationFrame(frame);
+}
+showTab(location.hash.slice(1)); window.scrollTo(0,0); window.addEventListener('load',()=>window.scrollTo(0,0));
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
