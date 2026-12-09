@@ -23,3 +23,29 @@
 <div class="resp"><p>(a) 2,25 Hz (b) ≈ 67 mm (c) ≈ 5,3 mm</p></div><!--/resp-->
 <div class="sol"><p>(a) \(\omega_0 = \sqrt{200} = 14{,}1\) rad/s, \(f_n = 2{,}25\) Hz.</p><p>(b) \(r = 1\): \(TR = \sqrt{1 + 0{,}0036}/0{,}06 = 16{,}7\); \(X = 67\) mm.</p><p>(c) \(f_n\) dobra, \(r = 0{,}5\): \(M = 1/\sqrt{0{,}5625 + 0{,}0009} = 1{,}33\), \(TR = 1{,}33\); \(X = 5{,}3\) mm.</p></div><!--/sol-->
 </article>
+
+<article class="ex" data-fonte="livro" data-ref="Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.14" data-nivel="3" data-ctx="pêndulos acoplados">
+<div class="enun"><p>Enunciado e figuras no livro: Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.14.</p></div><!--/enun-->
+<div class="resp"><p>\(x_{1,2} \approx 1{,}13\operatorname{sen}(4{,}43t) \mp 0{,}34\operatorname{sen}(14{,}8t)\) cm</p></div><!--/resp-->
+<div class="sol"><p>Modos: em fase, \(\omega_1 = \sqrt{g/l} = 4{,}43\) rad/s; em oposição, \(\omega_2 = \sqrt{g/l + 2k/m} = 14{,}8\) rad/s.</p><p>As coordenadas \((x_1 \pm x_2)/2\) oscilam independentemente, cada uma com metade da velocidade inicial: \(x_{1,2} = \frac{v}{2}\left[\frac{\operatorname{sen}\omega_1t}{\omega_1} \mp \frac{\operatorname{sen}\omega_2t}{\omega_2}\right]\). É o desafio do Lab 15.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="livro" data-ref="Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.15" data-nivel="3" data-ctx="duas massas, três molas">
+<div class="enun"><p>Enunciado e figuras no livro: Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.15.</p></div><!--/enun-->
+<div class="resp"><p>\(x_{1,2} = \dfrac v2\left[\dfrac{\operatorname{sen}\omega_1t}{\omega_1} \mp \dfrac{\operatorname{sen}\omega_2t}{\omega_2}\right]\), \(\omega_1 = \sqrt{k/m}\), \(\omega_2 = \sqrt{(k + 2K)/m}\)</p></div><!--/resp-->
+<div class="sol"><p>Somando as equações, \(x_1 + x_2\) não sente a mola central (\(\omega_1\)); subtraindo, \(x_2 - x_1\) sente \(k + 2K\) (\(\omega_2\)). Condições iniciais: deslocamentos nulos, \(\dot x_1 + \dot x_2 = \dot x_2 - \dot x_1 = v\).</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="livro" data-ref="Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.16" data-nivel="3" data-ctx="pêndulos acoplados forçados · absorvedor">
+<div class="enun"><p>Enunciado e figuras no livro: Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.16.</p></div><!--/enun-->
+<div class="resp"><p>\(x_{1,2} = \dfrac{F_0}{2m}\left[\dfrac{1}{\omega_1^2 - \omega^2} \mp \dfrac{1}{\omega_2^2 - \omega^2}\right]\cos\omega t\); ressonâncias em \(\omega_1\) e \(\omega_2\); a partícula 2 (a forçada) fica parada em \(\omega^2 = g/l + k/m\)</p></div><!--/resp-->
+<div class="sol"><p>Nas coordenadas \(x_1 + x_2\) e \(x_2 - x_1\), cada uma é um oscilador forçado por \(F\), com \(\omega_1^2 = g/l\) e \(\omega_2^2 = g/l + 2k/m\).</p><p>Em \(\omega^2 = (\omega_1^2 + \omega_2^2)/2\), os dois termos de \(x_2\) se cancelam (antirressonância): o pêndulo 1 vibra e “absorve” a força, e o 2 não se move. É o princípio do amortecedor de massa sintonizado, uma das estratégias do projeto.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="livro" data-ref="Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.17" data-nivel="3" data-ctx="molécula de CO₂">
+<div class="enun"><p>Enunciado e figuras no livro: Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.17.</p></div><!--/enun-->
+<div class="resp"><p>\(\omega_a = \sqrt{k/M}\) (simétrico, carbono parado); \(\omega_b = \sqrt{k(1/M + 2/m)}\) (antissimétrico); \(\omega_b/\omega_a = \sqrt{1 + 2M/m} \approx 1{,}91\)</p></div><!--/resp-->
+<div class="sol"><p>(a) \(M\ddot x_1 = k(x_2 - x_1)\), \(m\ddot x_2 = -k(x_2 - x_1) + k(x_3 - x_2)\), \(M\ddot x_3 = -k(x_3 - x_2)\); somando, \(M\ddot x_1 + m\ddot x_2 + M\ddot x_3 = 0\).</p><p>(b) \(\ddot\xi = -\frac kM\xi + \frac km(\eta - \xi)\), \(\ddot\eta = -\frac kM\eta - \frac km(\eta - \xi)\).</p><p>(c) \(\xi = \eta\): os oxigênios se afastam simetricamente, carbono parado, \(\omega_a\). \(\xi = -\eta\): oxigênios juntos para um lado, carbono para o outro, \(\omega_b\). (d) \(\sqrt{1 + 32/12} = 1{,}91\) (o valor medido é cerca de 1,79).</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="livro" data-ref="Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.18" data-nivel="3" data-ctx="duas massas em série · coordenadas normais">
+<div class="enun"><p>Enunciado e figuras no livro: Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.18.</p></div><!--/enun-->
+<div class="resp"><p>\(\omega_{1,2}^2 = \dfrac{3 \mp \sqrt5}{2}\dfrac km\), ou seja, \(\omega_1 \approx 0{,}618\sqrt{k/m}\) e \(\omega_2 \approx 1{,}618\sqrt{k/m}\); \(q_1 = 0{,}618z_1 + z_2\), \(q_2 = z_2 - 1{,}618z_1\)</p></div><!--/resp-->
+<div class="sol"><p>(a) \(m\ddot z_1 = -2kz_1 + kz_2\), \(m\ddot z_2 = k z_1 - kz_2\) (o peso só muda os equilíbrios).</p><p>(b) Exigir \(m\ddot q = -m\omega^2q\) com \(\lambda = m\omega^2/k\): \(-2\alpha + \beta = -\lambda\alpha\) e \(\alpha - \beta = -\lambda\beta\), que dão \(\lambda^2 - 3\lambda + 1 = 0\) e \(\alpha/\beta = 1 - \lambda\). Aparece a razão áurea: \(\sqrt{\lambda_{1,2}} = (\sqrt5 \mp 1)/2\). É um “prédio de dois andares” vertical, com dois modos, como no projeto.</p></div><!--/sol-->
+</article>

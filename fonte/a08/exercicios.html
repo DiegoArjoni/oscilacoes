@@ -28,3 +28,14 @@
 <div class="resp"><p>(a) cerca de 26 s (b) porque a amplitude medida só é a do regime permanente depois que o transitório decai, o que leva alguns 1/γ</p></div><!--/resp-->
 <div class="sol"><p>(a) O transitório decai como \(e^{-\gamma t}\) com γ = 0,15 s⁻¹: \(e^{-0{,}15t} = 0{,}02 \Rightarrow t = \ln 50/0{,}15 = 26\) s.</p><p>(b) Sistemas pouco amortecidos demoram muito a entrar em regime; medir antes mistura a oscilação livre com a forçada e produz batimento no registro.</p></div><!--/sol-->
 </article>
+
+<article class="ex" data-fonte="livro" data-ref="Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.10" data-nivel="2" data-ctx="ressonância de amplitude e de velocidade">
+<div class="enun"><p>Enunciado e figuras no livro: Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.10.</p></div><!--/enun-->
+<div class="resp"><p>Com γ do curso (\(b/2m\)): (a) \(\omega_R = \sqrt{\omega_0^2 - 2\gamma^2}\), \(A_{máx} = \dfrac{F_0}{2m\gamma\sqrt{\omega_0^2 - \gamma^2}}\) (b) \(\omega = \omega_0\), \((\omega A)_{máx} = F_0/b\)</p></div><!--/resp-->
+<div class="sol"><p>(a) \(A = (F_0/m)/\sqrt{(\omega_0^2 - \omega^2)^2 + 4\gamma^2\omega^2}\); minimizar o radicando em \(\omega^2\): \(\omega^2 = \omega_0^2 - 2\gamma^2\). Substituindo, o radicando vale \(4\gamma^2(\omega_0^2 - \gamma^2)\).</p><p>(b) \(\omega A = (F_0/m)/\sqrt{(\omega_0^2/\omega - \omega)^2 + 4\gamma^2}\), máximo exatamente em \(\omega_0\), com valor \(F_0/(2m\gamma) = F_0/b\).</p><p class="note">Notação: o livro escreve \(\ddot x + \gamma\dot x + \omega_0^2x = 0\), ou seja, o γ do livro é \(b/m\), o dobro do γ do curso (\(b/2m\)).</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="livro" data-ref="Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.13" data-nivel="2" data-ctx="potência absorvida">
+<div class="enun"><p>Enunciado e figuras no livro: Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.13.</p></div><!--/enun-->
+<div class="resp"><p>\(\bar P = \tfrac12F_0\,\omega\,b = \dfrac{F_0^2\,c\,\omega^2}{2[(k - m\omega^2)^2 + c^2\omega^2]}\), com \(c\) o coeficiente de amortecimento</p></div><!--/resp-->
+<div class="sol"><p>\(P = F\dot x = F_0\cos\omega t\,(-a\omega\operatorname{sen}\omega t + b\omega\cos\omega t)\). Na média, \(\overline{\cos\cdot\operatorname{sen}} = 0\) e \(\overline{\cos^2} = 1/2\): \(\bar P = F_0b\omega/2\).</p><p>Da solução estacionária, \(b = F_0c\omega/[(k - m\omega^2)^2 + c^2\omega^2]\). O máximo de \(\bar P\) é em \(\omega_0\): a força entrega mais energia quando está em fase com a velocidade.</p></div><!--/sol-->
+</article>

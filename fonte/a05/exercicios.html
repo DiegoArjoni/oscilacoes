@@ -48,3 +48,14 @@
 <div class="resp"><p>(a) 0,500 J e cerca de 0,510 J (b) cresce a cada passo, embora devesse ser constante (c) usar a velocidade nova para atualizar a posição (Euler semi-implícito) ou um método de ordem maior</p></div><!--/resp-->
 <div class="sol"><p>Passo 1: \(a_0 = -10\); \(x_1 = 0{,}10\); \(v_1 = -0{,}10\). Passo 2: \(a_1 = -10\); \(x_2 = 0{,}10 - 0{,}001 = 0{,}099\); \(v_2 = -0{,}20\).</p><p>(a) \(E_0 = \tfrac12 \times 100 \times 0{,}01 = 0{,}500\) J; \(E_2 = \tfrac12(0{,}20)^2 + \tfrac12 \times 100 \times 0{,}099^2 = 0{,}020 + 0{,}490 = 0{,}510\) J.</p><p>(b) O método “cria” cerca de 1 % de energia a cada dois passos e o oscilador cresce sem limite. (c) Com o semi-implícito a energia oscila em torno do valor correto sem crescer.</p></div><!--/sol-->
 </article>
+
+<article class="ex" data-fonte="livro" data-ref="Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.3" data-nivel="1" data-ctx="decremento logarítmico">
+<div class="enun"><p>Enunciado e figuras no livro: Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.3.</p></div><!--/enun-->
+<div class="resp"><p>(a) \(\delta = \dfrac{b}{2m}\tau\) (= γτ do curso; = γτ/2 com o γ do livro) (b) \(n = \ln 2/\delta\)</p></div><!--/resp-->
+<div class="sol"><p>A envoltória é \(e^{-\gamma t}\) (γ do curso): entre máximos separados de τ, \(r = e^{\gamma\tau}\). Meia amplitude: \(e^{-\gamma n\tau} = 1/2\Rightarrow n = \ln2/\delta\).</p><p class="note">Notação: o livro escreve \(\ddot x + \gamma\dot x + \omega_0^2x = 0\), ou seja, o γ do livro é \(b/m\), o dobro do γ do curso (\(b/2m\)).</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="livro" data-ref="Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.12" data-nivel="2" data-ctx="atrito seco">
+<div class="enun"><p>Enunciado e figuras no livro: Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.12.</p></div><!--/enun-->
+<div class="resp"><p>Meios ciclos de 0,314 s; a amplitude cai 4,9 cm a cada meio ciclo (24,5 → 19,6 → 14,7 → 9,8 → 4,9 cm); o bloco para em \(x = 0\) em \(t = \pi/2 \approx 1{,}57\) s</p></div><!--/resp-->
+<div class="sol"><p>Com \(g = 9{,}8\) m/s²: atrito \(\mu mg = 2{,}45\) N, desloca o “centro” de cada meio ciclo de \(d = \mu mg/k = 2{,}45\) cm, para o lado oposto ao movimento. Cada meio ciclo é um MHS com \(\omega_0 = 10\) rad/s em torno de \(\pm d\), e a amplitude cai \(2d = 4{,}9\) cm.</p><p>Depois de 5 meios ciclos o bloco chega a \(x = 0\) parado; como \(k|x| \le \mu mg\), não sai mais. A envoltória é <b>linear</b>, não exponencial: é assim que se reconhece atrito seco num registro (aula 5).</p></div><!--/sol-->
+</article>

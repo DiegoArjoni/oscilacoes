@@ -28,3 +28,19 @@
 <div class="resp"><p>Começa próxima da deflexão estática, cresce muito perto de 3 Hz (ressonância) e depois cai, ficando bem menor que a estática em 10 Hz, com a massa em oposição de fase.</p></div><!--/resp-->
 <div class="sol"><p>Com \(M = 1/|1 - r^2|\): em \(r = 0{,}17\), \(M \approx 1{,}03\); em \(r \to 1\), \(M\) dispara; em \(r = 3{,}3\), \(M \approx 0{,}10\). A mudança de fase acontece ao passar pela ressonância.</p></div><!--/sol-->
 </article>
+
+<article class="ex" data-fonte="livro" data-ref="Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.7" data-nivel="2" data-ctx="forçado sem amortecimento">
+<div class="enun"><p>Enunciado e figuras no livro: Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.7.</p></div><!--/enun-->
+<div class="resp"><p>\(x = \dfrac{F_0}{m(\omega_0^2 - \omega^2)}\left[\operatorname{sen}\omega t - \dfrac{\omega}{\omega_0}\operatorname{sen}\omega_0t\right]\)</p></div><!--/resp-->
+<div class="sol"><p>Particular: \(x_p = \dfrac{F_0/m}{\omega_0^2 - \omega^2}\operatorname{sen}\omega t\). Com \(x(0) = 0\), a homogênea só tem seno; \(\dot x(0) = 0\) fixa sua amplitude em \(-(\omega/\omega_0)\) vezes a da particular. Perto de \(\omega_0\), a soma dá batimentos (aula 7).</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="livro" data-ref="Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.8" data-nivel="2" data-ctx="força exponencial">
+<div class="enun"><p>Enunciado e figuras no livro: Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.8.</p></div><!--/enun-->
+<div class="resp"><p>\(x = \dfrac{F_0}{m(\omega_0^2 + \beta^2)}\left[e^{-\beta t} - \cos\omega_0t + \dfrac{\beta}{\omega_0}\operatorname{sen}\omega_0t\right]\)</p></div><!--/resp-->
+<div class="sol"><p>Tente \(x_p = De^{-\beta t}\): \(D(\beta^2 + \omega_0^2) = F_0/m\). Some \(C_1\cos\omega_0t + C_2\operatorname{sen}\omega_0t\) e imponha \(x(0) = 0\), \(\dot x(0) = 0\). Para β grande (força curta), recai no impulso da aula 11.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="livro" data-ref="Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.11" data-nivel="3" data-ctx="excitação pela extremidade da mola">
+<div class="enun"><p>Enunciado e figuras no livro: Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.11.</p></div><!--/enun-->
+<div class="resp"><p>(a) \(z \approx 6{,}64\operatorname{sen}(2\pi t) - 3{,}30\operatorname{sen}(12{,}65t)\) cm (b) \(F \approx 4{,}9 + 1{,}31\operatorname{sen}(2\pi t) - 2{,}64\operatorname{sen}(12{,}65t)\) N</p></div><!--/resp-->
+<div class="sol"><p>Com a ponta em \(z_A = 0{,}05\operatorname{sen}(2\pi t)\) (mesmo sentido de \(z\)): \(m\ddot z = -k(z - z_A)\), excitação pela base sem amortecimento. \(\omega_0 = \sqrt{160} = 12{,}65\) rad/s, \(\Omega = 2\pi\).</p><p>Particular: \(z_p = 0{,}05\,\omega_0^2/(\omega_0^2 - \Omega^2) = 0{,}0664\) m em fase; a homogênea \(-0{,}0664(\Omega/\omega_0)\operatorname{sen}\omega_0t\) zera a velocidade inicial.</p><p>(b) \(F = mg + k(z - z_A)\): \(80(0{,}0664 - 0{,}05) = 1{,}31\) N e \(80 \times 0{,}0330 = 2{,}64\) N.</p></div><!--/sol-->
+</article>

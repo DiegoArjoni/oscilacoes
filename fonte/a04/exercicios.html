@@ -33,3 +33,34 @@
 <div class="resp"><p>(a) x = 0,050(1 + 10t)e^(−10t) m; t ≈ 0,66 s (b) t ≈ 0,92 s (c) o crítico</p></div><!--/resp-->
 <div class="sol"><p>(a) \(\omega_0 = 10\) rad/s, \(x = [x_0 + \omega_0 x_0 t]e^{-\omega_0 t} = 0{,}050(1 + 10t)e^{-10t}\). Com \(u = 10t\): \((1 + u)e^{-u} = 0{,}01 \Rightarrow u \approx 6{,}64\) (por tentativas ou numericamente), \(t \approx 0{,}66\) s.</p><p>(b) \(\gamma = \zeta\omega_0 = 5\) s⁻¹; \(e^{-5t} = 0{,}01 \Rightarrow t = \ln 100/5 = 0{,}92\) s.</p><p>(c) O crítico, embora a envoltória seja uma estimativa conservadora do subamortecido.</p></div><!--/sol-->
 </article>
+
+<article class="ex" data-fonte="livro" data-ref="Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.1" data-nivel="2" data-ctx="verificação das soluções">
+<div class="enun"><p>Enunciado e figuras no livro: Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.1.</p></div><!--/enun-->
+<div class="resp"><p>verificação por substituição (ver resolução)</p></div><!--/resp-->
+<div class="sol"><p>Na notação do curso, crítico: \(x = (C_1 + C_2t)e^{-\omega_0t}\). Derivando, \(\dot x = [C_2 - \omega_0(C_1 + C_2t)]e^{-\omega_0t}\) e \(\ddot x = [-2\omega_0C_2 + \omega_0^2(C_1 + C_2t)]e^{-\omega_0t}\). Substituindo em \(\ddot x + 2\omega_0\dot x + \omega_0^2x\), os termos se cancelam.</p><p>Subamortecido: \(x = Ce^{-\gamma t}\operatorname{sen}(\omega_dt + \theta_0)\) satisfaz a equação porque \(\omega_d^2 = \omega_0^2 - \gamma^2\); em \(t = 0\), \(x = C\operatorname{sen}\theta_0 = x_0\) e \(\dot x = C(\omega_d\cos\theta_0 - \gamma\operatorname{sen}\theta_0) = v_0\), que são as relações da aula 4 para \(C\) e \(\theta_0\).</p><p class="note">Notação: o livro escreve \(\ddot x + \gamma\dot x + \omega_0^2x = 0\), ou seja, o γ do livro é \(b/m\), o dobro do γ do curso (\(b/2m\)).</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="livro" data-ref="Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.2" data-nivel="2" data-ctx="amortecimento crítico">
+<div class="enun"><p>Enunciado e figuras no livro: Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.2.</p></div><!--/enun-->
+<div class="resp"><p>\(x = 5t\,e^{-t}\) (m)</p></div><!--/resp-->
+<div class="sol"><p>A potência dissipada é \(bv^2 = 4 \cdot \tfrac12 mv^2\Rightarrow b/m = 2\) s⁻¹, ou seja, γ do curso \(= b/2m = 1\) s⁻¹. Crítico: \(\omega_0 = \gamma = 1\) s⁻¹.</p><p>\(x = (x_0 + (v_0 + \omega_0x_0)t)e^{-\omega_0t} = 5t\,e^{-t}\). O dado “\(Q = 10\)” do enunciado não é compatível com amortecimento crítico (que tem \(Q = 1/2\)) e não é necessário.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="livro" data-ref="Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.4" data-nivel="2" data-ctx="amortecimento crítico · impulso">
+<div class="enun"><p>Enunciado e figuras no livro: Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.4.</p></div><!--/enun-->
+<div class="resp"><p>(a) \(v_0 = 10\) m/s (b) \(x = (2 + 12t)e^{-t}\) (m)</p></div><!--/resp-->
+<div class="sol"><p>\(x = v_0te^{-\omega_0t}\): máximo em \(t = 1/\omega_0 = 1\) s, logo \(\omega_0 = 1\) s⁻¹, e \(x_{máx} = v_0/(\omega_0e) = 3{,}68\Rightarrow v_0 = 3{,}68e = 10{,}0\) m/s.</p><p>(b) \(x = [x_0 + (v_0 + \omega_0x_0)t]e^{-\omega_0t} = (2 + 12t)e^{-t}\).</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="livro" data-ref="Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.5" data-nivel="1" data-ctx="só atrito viscoso">
+<div class="enun"><p>Enunciado e figuras no livro: Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.5.</p></div><!--/enun-->
+<div class="resp"><p>\(z = z_0 + \dfrac{mv_0}{\rho}\left(1 - e^{-\rho t/m}\right)\)</p></div><!--/resp-->
+<div class="sol"><p>\(m\dot v = -\rho v\Rightarrow v = v_0e^{-\rho t/m}\); integrando, a partícula para depois de percorrer \(mv_0/\rho\). É o caso “sem mola” da equação da aula 4.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="livro" data-ref="Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.6" data-nivel="2" data-ctx="velocidade terminal">
+<div class="enun"><p>Enunciado e figuras no livro: Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.6.</p></div><!--/enun-->
+<div class="resp"><p>\(z = z_0 + v_tt + \dfrac{m}{\rho}(v_0 - v_t)\left(1 - e^{-\rho t/m}\right)\), com \(v_t = mg/\rho\)</p></div><!--/resp-->
+<div class="sol"><p>\(m\dot v = mg - \rho v\). Solução particular constante: \(v_t = mg/\rho\) (peso equilibrado pelo atrito). Geral: \(v = v_t + (v_0 - v_t)e^{-\rho t/m}\); integre.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="livro" data-ref="Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.9" data-nivel="3" data-ctx="bloco num fluido viscoso">
+<div class="enun"><p>Enunciado e figuras no livro: Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 4.9.</p></div><!--/enun-->
+<div class="resp"><p>\(z \approx 2{,}156 + 0{,}0100\,e^{-0{,}125t}\operatorname{sen}(2{,}233t + 1{,}515)\) (m)</p></div><!--/resp-->
+<div class="sol"><p>\(m = 8\) kg; empuxo \(= 1250 \times 10^{-3} \times 9{,}81 = 12{,}3\) N. Equilíbrio: \(k(z_e - 0{,}5) = 78{,}5 - 12{,}3\Rightarrow z_e = 2{,}156\) m.</p><p>\(\omega_0 = \sqrt{40/8} = 2{,}236\) rad/s; \(\gamma = b/2m = 0{,}125\) s⁻¹ (ζ = 0,056); \(\omega_d = 2{,}233\) rad/s.</p><p>\(x_0 = 0{,}01\), \(v_0 = 0\): \(C = 0{,}01\sqrt{1 + (\gamma/\omega_d)^2} = 0{,}0100\) m; \(\operatorname{tg}\theta_0 = \omega_dx_0/(\gamma x_0) = 17{,}9\), \(\theta_0 = 1{,}515\) rad.</p></div><!--/sol-->
+</article>
