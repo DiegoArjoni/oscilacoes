@@ -1,0 +1,107 @@
+<header class="ah">
+  <h1>Oscilações amortecidas: identificação dos parâmetros</h1>
+  <p class="lead">Na prática, raramente se conhece \(b\) de antemão: mede-se o movimento e deduz-se o amortecimento. Nesta aula vemos como tirar ζ, γ e ω₀ de um registro de vibração livre, como a energia se perde ciclo a ciclo e como resolver a equação do movimento no computador quando a solução analítica não basta.</p>
+  <ul class="goals">
+    <li>Calcular o decremento logarítmico a partir dos picos de um registro.</li>
+    <li>Obter ζ, γ, ω_d e ω₀ de uma medição de vibração livre.</li>
+    <li>Relacionar o decaimento da amplitude com a energia dissipada por ciclo.</li>
+    <li>Montar e verificar uma solução numérica passo a passo da equação do movimento.</li>
+  </ul>
+</header>
+
+<section class="blk">
+  <h2><small>1 · Do registro ao modelo</small>O que um ensaio de vibração livre mostra</h2>
+  <p>Desloca-se o sistema e solta-se. Um sensor registra \(x(t)\). No regime subamortecido, os picos sucessivos ficam sobre a envoltória \(Ce^{-\gamma t}\) e estão separados por um pseudoperíodo \(T_d\):</p>
+  <figure><!--fig:envoltoria--><figcaption>Picos sucessivos \(x_1, x_2, x_3, \dots\) sobre a envoltória exponencial.</figcaption></figure>
+  <p>Do registro saem duas grandezas: o pseudoperíodo \(T_d\) (dá \(\omega_d\)) e a taxa com que os picos diminuem (dá γ). Com as duas, o modelo fica completo.</p>
+</section>
+
+<section class="blk">
+  <h2><small>2 · Decremento logarítmico</small>A razão entre picos é constante</h2>
+  <p>Dois picos separados por um pseudoperíodo estão na razão \(x_n/x_{n+1} = e^{\gamma T_d}\). O logaritmo dessa razão é o <b>decremento logarítmico</b>:</p>
+  <div class="formula key">\[\delta = \ln\frac{x_n}{x_{n+1}} = \gamma T_d = \frac{2\pi\zeta}{\sqrt{1 - \zeta^2}} \qquad\Rightarrow\qquad \zeta = \frac{\delta}{\sqrt{4\pi^2 + \delta^2}} \approx \frac{\delta}{2\pi}\]</div>
+  <p>Medir um pico só e o seguinte é sensível a ruído. É melhor usar picos separados por \(N\) ciclos:</p>
+  <div class="formula">\[\delta = \frac{1}{N}\ln\frac{x_0}{x_N}\]</div>
+  <p class="note">Atenção: meça os picos a partir da posição de equilíbrio (o “zero” do registro), não do zero do sensor. Um deslocamento constante no sinal (offset) distorce as razões.</p>
+</section>
+
+<section class="blk">
+  <h2><small>3 · Ajuste da envoltória</small>Uma reta no gráfico de ln A</h2>
+  <p>Como \(A(t) = Ce^{-\gamma t}\), o logaritmo dos picos cai linearmente com o tempo:</p>
+  <div class="formula key">\[\ln A = \ln C - \gamma\,t\]</div>
+  <p>Em vez de usar dois picos, faz-se a regressão linear de \(\ln A\) contra \(t\) com todos eles: o coeficiente angular é \(-\gamma\). Com \(\omega_d = 2\pi/T_d\), vêm \(\omega_0 = \sqrt{\omega_d^2 + \gamma^2}\), \(\zeta = \gamma/\omega_0\) e, conhecida a massa, \(k = m\omega_0^2\) e \(b = 2m\gamma\).</p>
+  <div class="sim" data-sim="retroanalise"></div>
+  <p class="note">No simulador, um registro “medido” com ruído é gerado; ajuste os parâmetros do modelo até que a curva cubra os pontos. É o mesmo raciocínio do laboratório desta semana.</p>
+</section>
+
+<section class="blk">
+  <h2><small>4 · Energia</small>Quanto se perde a cada ciclo</h2>
+  <p>A energia mecânica é proporcional ao quadrado da amplitude. Derivando \(E = \tfrac12 mv^2 + \tfrac12 kx^2\) e usando a equação do movimento:</p>
+  <div class="formula">\[\frac{dE}{dt} = -b\,v^2 \le 0\]</div>
+  <p>A potência dissipada é sempre negativa: o amortecedor só retira energia. Para ζ pequeno, a cada ciclo:</p>
+  <div class="formula key">\[A_n = A_0\,e^{-n\gamma T_d}, \qquad E_n = E_0\,e^{-2n\gamma T_d}, \qquad \frac{\Delta E}{E}\Big|_{\text{ciclo}} = 1 - e^{-2\delta} \approx 4\pi\zeta\]</div>
+  <p>Uma estrutura com ζ = 2 % perde cerca de 22 % da energia por ciclo e leva uns 5,5 ciclos para reduzir a amplitude à metade.</p>
+</section>
+
+<section class="blk">
+  <h2><small>5 · Solução numérica</small>Resolvendo a equação passo a passo</h2>
+  <p>Quando a força é complicada (um registro de sismo, atrito seco, uma mola não linear), não há fórmula fechada. A saída é avançar no tempo em passos pequenos \(\Delta t\), usando a própria equação para calcular a aceleração em cada instante:</p>
+  <div class="formula key">\[a_i = \frac{F(t_i) - b\,v_i - k\,x_i}{m}, \qquad v_{i+1} = v_i + a_i\,\Delta t, \qquad x_{i+1} = x_i + v_{i+1}\,\Delta t\]</div>
+  <p>Esse é o <b>método de Euler semi-implícito</b>: a posição é atualizada já com a velocidade nova. A versão “ingênua” (posição com a velocidade antiga) acumula energia artificialmente e o oscilador cresce em vez de decair. Métodos de ordem mais alta, como Runge-Kutta de 4ª ordem, usam várias estimativas da aceleração dentro do passo e são muito mais precisos.</p>
+  <ol>
+    <li>Defina \(m\), \(b\), \(k\), a força \(F(t)\), as condições iniciais e o passo \(\Delta t\).</li>
+    <li>Escolha \(\Delta t\) pequeno frente ao período: um vigésimo de \(T\) ou menos.</li>
+    <li>Repita o passo acima até o tempo final, guardando \(t\), \(x\) e \(v\).</li>
+    <li><b>Verifique</b>: compare com a solução analítica num caso conhecido e reduza \(\Delta t\) à metade; o resultado não deve mudar.</li>
+  </ol>
+  <div class="callout"><b class="t">Programação</b><p>O algoritmo cabe em poucas linhas em qualquer linguagem de programação ou numa planilha (uma linha por passo). Nos laboratórios e no projeto, a solução numérica é comparada com a medição.</p></div>
+</section>
+
+<section class="blk">
+  <h2><small>6 · Exemplos resolvidos</small>Identificando parâmetros</h2>
+  <div class="exgrid">
+    <article class="ex"><div class="k"><b>Exemplo 1</b><span>leitura de registro</span></div>
+      <figure><!--fig:ex_mha_graf--></figure>
+      <p>O registro é de um bloco de 0,80 kg em vibração livre. Os picos marcados valem 5,00; 3,29; 2,16; 1,42 e 0,93 cm, a cada 1,20 s. Determine δ, ζ, γ, ω₀, \(k\) e \(b\).</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>\(\delta = \frac14\ln(5{,}00/0{,}93) = 0{,}42\). \(\zeta = 0{,}42/\sqrt{4\pi^2 + 0{,}42^2} = 0{,}067\).</p>
+        <p>\(\gamma = \delta/T_d = 0{,}35\) s⁻¹; \(\omega_d = 2\pi/1{,}20 = 5{,}24\) rad/s; \(\omega_0 = \sqrt{\omega_d^2 + \gamma^2} = 5{,}25\) rad/s.</p>
+        <p>\(k = m\omega_0^2 = 22\) N/m; \(b = 2m\gamma = 0{,}56\) kg/s.</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 2</b><span>amplitude e tempo</span></div>
+      <p>Um objeto de 0,100 kg preso a uma mola de 30 N/m tem amplitude inicial de 0,250 m, que cai para 0,120 m após 4,0 s. Determine γ e \(b\).</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>\(0{,}120 = 0{,}250\,e^{-4\gamma} \Rightarrow \gamma = \ln(0{,}250/0{,}120)/4{,}0 = 0{,}183\) s⁻¹; \(b = 2m\gamma = 0{,}0367\) kg/s.</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 3</b><span>dois passos de solução numérica</span></div>
+      <p>Com \(m = 1{,}0\) kg, \(b = 2{,}0\) kg/s, \(k = 100\) N/m, \(x_0 = 0{,}10\) m, \(v_0 = 0\) e \(\Delta t = 0{,}010\) s, dê dois passos do Euler semi-implícito e compare \(x\) com a solução exata em \(t = 0{,}020\) s.</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>Passo 1: \(a_0 = -100 \times 0{,}10 = -10\) m/s², \(v_1 = -0{,}10\) m/s, \(x_1 = 0{,}10 - 0{,}10 \times 0{,}01 = 0{,}0990\) m.</p>
+        <p>Passo 2: \(a_1 = -2{,}0(-0{,}10) - 100(0{,}0990) = -9{,}70\) m/s², \(v_2 = -0{,}197\) m/s, \(x_2 = 0{,}0990 - 0{,}00197 = 0{,}0970\) m.</p>
+        <p>Exata: \(x = 0{,}1005\,e^{-t}\operatorname{sen}(9{,}95t + 1{,}471)\), que em 0,020 s dá 0,0980 m. O erro de 1 % some ao reduzir \(\Delta t\): o passo usado é só 1/63 do período.</p>
+      </div></details></article>
+  </div>
+</section>
+
+<section class="blk">
+  <h2><small>7 · Resumo</small>Formulário da aula</h2>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Item</th><th>Expressão</th></tr>
+    <tr><td>Decremento logarítmico</td><td>\(\delta = \ln(x_n/x_{n+1}) = \frac1N\ln(x_0/x_N) = \gamma T_d\)</td></tr>
+    <tr><td>Fator de amortecimento</td><td>\(\zeta = \delta/\sqrt{4\pi^2 + \delta^2} \approx \delta/2\pi\)</td></tr>
+    <tr><td>Envoltória</td><td>\(\ln A = \ln C - \gamma t\)</td></tr>
+    <tr><td>Frequências</td><td>\(\omega_d = 2\pi/T_d\), \(\omega_0 = \sqrt{\omega_d^2 + \gamma^2}\)</td></tr>
+    <tr><td>Energia</td><td>\(dE/dt = -bv^2\); \(E_n = E_0e^{-2n\gamma T_d}\); \(\Delta E/E \approx 4\pi\zeta\) por ciclo</td></tr>
+    <tr><td>Euler semi-implícito</td><td>\(a_i = (F_i - bv_i - kx_i)/m\), \(v_{i+1} = v_i + a_i\Delta t\), \(x_{i+1} = x_i + v_{i+1}\Delta t\)</td></tr>
+  </table></div>
+</section>
+
+<section class="blk">
+  <h2><small>8 · Para estudar</small>Bibliografia e materiais</h2>
+  <ul class="bib">
+    <li>HALLIDAY, D.; RESNICK, R.; WALKER, J. <em>Fundamentos de Física</em>, v. 2. 12. ed. LTC, 2023. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 15: MHS amortecido, energia e amplitude decrescentes.</span></li>
+    <li>GRILLO, N. L. <em>Introdução ao estudo de vibrações mecânicas</em>. Blucher, 2021. <span class="badge">Minha Biblioteca</span><span class="where">Decremento logarítmico e determinação experimental do amortecimento.</span></li>
+    <li>CHAPRA, S. C.; CANALE, R. P. <em>Métodos numéricos para engenharia</em>. AMGH, 2016. <span class="badge">Minha Biblioteca</span><span class="where">Equações diferenciais ordinárias: métodos de Euler e de Runge-Kutta; sistemas de equações.</span></li>
+    <li>NUSSENZVEIG, H. M. <em>Curso de Física Básica</em>, v. 2. Blucher, 2014. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 4: oscilações amortecidas, energia e fator de qualidade.</span></li>
+  </ul>
+</section>

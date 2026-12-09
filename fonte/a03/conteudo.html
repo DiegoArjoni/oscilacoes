@@ -1,11 +1,12 @@
 <header class="ah">
-  <h1>Energia no movimento harmônico simples</h1>
+  <h1>Energia e frequência natural de estruturas e máquinas</h1>
   <p class="lead">Sem atrito, o oscilador não perde nem ganha energia: ela só troca de forma, de potencial para cinética e de volta. Olhar o MHS pela energia dá atalhos para calcular amplitude e velocidade, e um método para achar a frequência natural de sistemas mais complicados.</p>
   <ul class="goals">
     <li>Mostrar que a energia mecânica do MHS é constante e vale ½kA².</li>
     <li>Ler e desenhar os gráficos de K e U em função da posição e do tempo.</li>
     <li>Usar a conservação da energia para obter amplitude, velocidade e pontos de retorno.</li>
     <li>Aplicar o método da energia para achar ω₀ e reconhecer pequenas oscilações em qualquer poço de potencial.</li>
+    <li>Calcular rigidez equivalente e estimar a frequência natural de estruturas e máquinas.</li>
   </ul>
 </header>
 
@@ -88,7 +89,37 @@
 </section>
 
 <section class="blk">
-  <h2><small>9 · Exemplos resolvidos</small>Energia na prática</h2>
+  <h2><small>9 · Rigidez equivalente</small>Toda estrutura elástica é uma mola</h2>
+  <p>Para estimar a frequência natural de uma estrutura ou máquina, reduzimos o sistema a uma massa e uma <b>rigidez equivalente</b> \(k_{eq}\): a força necessária para deslocar a massa de uma unidade na direção do movimento.</p>
+  <figure><!--fig:molas_sp--><figcaption>Em paralelo as molas deformam o mesmo e somam forças; em série transmitem a mesma força e somam deformações.</figcaption></figure>
+  <div class="formula key">\[\text{paralelo: } k_{eq} = k_1 + k_2 \qquad \text{série: } \frac{1}{k_{eq}} = \frac{1}{k_1} + \frac{1}{k_2}\]</div>
+  <p>Elementos estruturais também têm rigidez. Para uma força aplicada no ponto onde está a massa, com \(E\) o módulo de elasticidade e \(I\) o momento de inércia da seção:</p>
+  <figure><!--fig:estruturas--><figcaption>Três modelos clássicos de um grau de liberdade.</figcaption></figure>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Elemento</th><th>Rigidez no ponto da massa</th></tr>
+    <tr><td>Viga em balanço, massa na ponta</td><td>\(k = 3EI/L^3\)</td></tr>
+    <tr><td>Viga biapoiada, massa no meio do vão</td><td>\(k = 48EI/L^3\)</td></tr>
+    <tr><td>Coluna engastada nas duas pontas (laje rígida), deslocamento lateral</td><td>\(k = 12EI/h^3\) por coluna</td></tr>
+    <tr><td>Coluna engastada só na base (topo livre para girar)</td><td>\(k = 3EI/h^3\) por coluna</td></tr>
+    <tr><td>Barra axial (tração ou compressão)</td><td>\(k = EA/L\)</td></tr>
+  </table></div>
+  <div class="sim" data-sim="molas" data-fig="molas_sp" data-cap="Associação de molas"></div>
+</section>
+
+<section class="blk">
+  <h2><small>10 · Estruturas e máquinas</small>Estimando a frequência natural</h2>
+  <p>Com \(k_{eq}\) e a massa que se move, \(f_n = \frac{1}{2\pi}\sqrt{k_{eq}/m}\). Três atalhos úteis em engenharia:</p>
+  <ul>
+    <li><b>Deflexão estática.</b> Da aula 2, \(\omega_0 = \sqrt{g/\delta}\). Com \(\delta\) em milímetros, \(f_n \approx 15{,}8/\sqrt{\delta}\) Hz. Uma laje que cede 5 mm sob o peso próprio tem \(f_n \approx 7\) Hz.</li>
+    <li><b>Massa efetiva.</b> Quando o elemento elástico tem massa relevante, parte dela entra no modelo: um terço da massa de uma mola (aula 3, método da energia) ou cerca de 24 % da massa de uma viga em balanço.</li>
+    <li><b>Associação.</b> Pilares de um pavimento trabalham em paralelo; uma máquina sobre coxins apoiados numa viga flexível tem coxins e viga em série.</li>
+  </ul>
+  <div class="sim" data-sim="portico" data-fig="estruturas" data-cap="Pórtico de um pavimento"></div>
+  <div class="callout"><b class="t">Por que isso importa</b><p>A frequência natural é o número que se compara com as frequências de excitação: passos humanos (cerca de 2 Hz), rotação de máquinas, vento, sismos (de 1 a 10 Hz, aproximadamente). Ficar longe delas é a primeira decisão de projeto, e é o ponto de partida do projeto semestral.</p></div>
+</section>
+
+<section class="blk">
+  <h2><small>11 · Exemplos resolvidos</small>Energia na prática</h2>
   <div class="exgrid">
     <article class="ex"><div class="k"><b>Exemplo 1</b><span>energia e velocidade</span></div>
       <p>Um corpo de 0,500 kg preso a uma mola de 450 N/m executa MHS com amplitude de 0,040 m. Calcule (a) a velocidade máxima; (b) a velocidade em \(x = 0{,}015\) m; (c) a aceleração máxima; (d) a aceleração em \(x = 0{,}015\) m; (e) a energia mecânica total.</p>
@@ -129,7 +160,7 @@
 </section>
 
 <section class="blk">
-  <h2><small>10 · Resumo</small>Formulário da aula</h2>
+  <h2><small>12 · Resumo</small>Formulário da aula</h2>
   <div class="tablewrap"><table class="t">
     <tr><th>Item</th><th>Expressão</th></tr>
     <tr><td>Conservação</td><td>\(\Delta K + \Delta U = 0\)</td></tr>
@@ -141,12 +172,15 @@
     <tr><td>Mola vertical</td><td>\(U_{el} + U_g = \tfrac12 ky^2 + \text{cte}\), \(y\) a partir do equilíbrio</td></tr>
     <tr><td>Método da energia</td><td>\(E = \tfrac12 m_{eq}\dot x^2 + \tfrac12 k_{eq}x^2 \Rightarrow \omega_0 = \sqrt{k_{eq}/m_{eq}}\)</td></tr>
     <tr><td>Pequenas oscilações</td><td>\(k_{ef} = U''(x_{eq})\)</td></tr>
+    <tr><td>Molas em paralelo / série</td><td>\(k_{eq} = k_1 + k_2\) / \(1/k_{eq} = 1/k_1 + 1/k_2\)</td></tr>
+    <tr><td>Balanço · biapoiada · pórtico</td><td>\(3EI/L^3\) · \(48EI/L^3\) · \(12EI/h^3\) por coluna</td></tr>
+    <tr><td>Deflexão estática</td><td>\(f_n \approx 15{,}8/\sqrt{\delta\,[\text{mm}]}\) Hz</td></tr>
   </table></div>
   <div class="callout"><b class="t">No laboratório</b><p>Com o sensor de movimento (ou vídeo), calcule K e U ponto a ponto a partir de x(t) e v(t) e verifique se a soma fica constante. A diferença entre o período medido e \(2\pi\sqrt{M/k}\) pode ser explicada, em parte, pela massa da mola (\(M + m_{mola}/3\)).</p></div>
 </section>
 
 <section class="blk">
-  <h2><small>11 · Para estudar</small>Bibliografia e materiais</h2>
+  <h2><small>13 · Para estudar</small>Bibliografia e materiais</h2>
   <h3>Capítulos dos livros</h3>
   <ul class="bib">
     <li>HALLIDAY, D.; RESNICK, R.; WALKER, J. <em>Fundamentos de Física</em>, v. 2. 12. ed. LTC, 2023. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 15, Oscilações: seção 15.2 (energia do movimento harmônico simples).</span></li>
@@ -154,7 +188,8 @@
     <li>TIPLER, P. A.; MOSCA, G. <em>Física para Cientistas e Engenheiros</em>, v. 1. 6. ed. LTC, 2009. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 14, Oscilações: energia no movimento harmônico simples; oscilações em torno do mínimo de um potencial.</span></li>
     <li>SERWAY, R. A.; JEWETT, J. W. <em>Física para Cientistas e Engenheiros</em>, v. 2. Cengage, 2018. <span class="badge">Minha Biblioteca</span><span class="where">Capítulo Movimento oscilatório: energia do oscilador harmônico simples.</span></li>
     <li>YOUNG, H. D.; FREEDMAN, R. A. <em>Física II</em>. 14. ed. Pearson. <span class="badge off">fonte da lista</span><span class="where">Cap. 13, Movimento periódico: seções 13.3 (energia no MHS) e 13.4 (aplicações, mola vertical).</span></li>
-    <li>INMAN, D. J. <em>Vibrações Mecânicas</em>. LTC, 2018. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 1: método da energia e efeito da massa da mola.</span></li>
+    <li>INMAN, D. J. <em>Vibrações Mecânicas</em>. LTC, 2018. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 1: método da energia, efeito da massa da mola e rigidez de elementos (molas, vigas, barras).</span></li>
+    <li>BRASIL, R. M. L. R. F.; SILVA, M. A. <em>Introdução à dinâmica das estruturas</em>. Blucher, 2015. <span class="badge">Minha Biblioteca</span><span class="where">Sistemas de um grau de liberdade: rigidez de pórticos e frequência natural de estruturas.</span></li>
   </ul>
   <!--web--><h3>Vídeos, textos e simulações</h3>
   <div class="media">

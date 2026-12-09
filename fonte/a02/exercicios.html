@@ -1,0 +1,76 @@
+<article class="ex" data-fonte="novo" data-nivel="1" data-ctx="estruturas">
+<div class="enun"><p>Um acelerômetro no topo de um edifício registra 12 ciclos completos de oscilação em 30 s após uma rajada de vento. Modelando o prédio como um oscilador de um grau de liberdade com massa efetiva de \(2{,}0 \times 10^6\) kg, determine (a) a frequência natural, (b) a frequência angular e (c) a rigidez lateral equivalente.</p></div><!--/enun-->
+<div class="resp"><p>(a) 0,40 Hz (b) 2,51 rad/s (c) 1,26 × 10⁷ N/m</p></div><!--/resp-->
+<div class="sol"><p>\(f = 12/30 = 0{,}40\) Hz; \(\omega_0 = 2\pi f = 2{,}51\) rad/s; \(k = m\omega_0^2 = 2{,}0 \times 10^6 \times 2{,}51^2 = 1{,}26 \times 10^7\) N/m.</p>
+<p class="note">Uma regra empírica de projeto estima a frequência fundamental de edifícios em cerca de 10/N Hz, com N o número de andares; 0,40 Hz corresponde a uns 25 andares.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="1" data-ctx="máquinas">
+<div class="enun"><p>Um compressor de 400 kg é apoiado sobre coxins de borracha que cedem 2,5 mm quando ele é instalado. Estime (a) a frequência natural vertical do conjunto e (b) a rigidez total dos coxins. (c) Se o motor gira a 1 750 rpm, a rotação está perto da frequência natural?</p></div><!--/enun-->
+<div class="resp"><p>(a) 9,97 Hz (b) 1,57 × 10⁶ N/m (c) não: 1 750 rpm = 29,2 Hz, cerca de 3 vezes fₙ</p></div><!--/resp-->
+<div class="sol"><p>\(\omega_0 = \sqrt{g/\delta} = \sqrt{9{,}81/0{,}0025} = 62{,}6\) rad/s, \(f = 9{,}97\) Hz. \(k = mg/\delta = 400 \times 9{,}81/0{,}0025 = 1{,}57 \times 10^6\) N/m.</p>
+<p>A rotação \(1750/60 = 29{,}2\) Hz fica bem acima de \(f_n\). Esse afastamento é o que se busca no isolamento de vibrações, assunto da aula de oscilações forçadas.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="1" data-ctx="veículos">
+<div class="enun"><p>Quando quatro pessoas, somando 300 kg, entram num carro de 1 200 kg, a carroceria baixa 3,0 cm. Modelando a suspensão como uma única mola vertical, determine (a) a rigidez equivalente; (b) a frequência natural vertical com o carro vazio e (c) carregado.</p></div><!--/enun-->
+<div class="resp"><p>(a) 9,81 × 10⁴ N/m (b) 1,44 Hz (c) 1,29 Hz</p></div><!--/resp-->
+<div class="sol"><p>(a) \(k = \Delta F/\Delta x = 300 \times 9{,}81/0{,}030 = 9{,}81 \times 10^4\) N/m.</p>
+<p>(b) \(f = \frac{1}{2\pi}\sqrt{k/m} = \frac{1}{2\pi}\sqrt{98\,100/1200} = 1{,}44\) Hz. (c) Com 1 500 kg: 1,29 Hz. Suspensões de carros de passeio costumam ficar entre 1 e 1,5 Hz, faixa considerada confortável.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="2" data-ctx="condições iniciais">
+<div class="enun"><p>Um bloco de 0,50 kg preso a uma mola de 200 N/m, sobre superfície sem atrito, está em \(x_0 = -3{,}0\) cm em \(t = 0\), movendo-se com \(v_0 = -40\) cm/s. (a) Determine \(\omega_0\), \(A\) e \(\theta_0\). (b) Escreva \(x(t)\). (c) Qual seria o erro de quem usasse direto o arctg da calculadora?</p></div><!--/enun-->
+<div class="resp"><p>(a) ω₀ = 20 rad/s; A = 3,61 cm; θ₀ = −2,16 rad (ou 4,12 rad) (b) x = 3,61 sen(20t − 2,16) cm (c) obteria 0,983 rad, que dá x₀ = +3 cm</p></div><!--/resp-->
+<div class="sol"><p>\(\omega_0 = \sqrt{200/0{,}50} = 20\) rad/s; \(v_0/\omega_0 = -2{,}0\) cm; \(A = \sqrt{3{,}0^2 + 2{,}0^2} = 3{,}61\) cm.</p>
+<p>\(\operatorname{sen}\theta_0 = x_0/A \lt 0\) e \(\cos\theta_0 = v_0/(A\omega_0) \lt 0\): terceiro quadrante. \(\operatorname{arctg}(20 \times (-3)/(-40)) = \operatorname{arctg}(1{,}5) = 0{,}983\) rad está no primeiro quadrante; o correto é \(0{,}983 - \pi = -2{,}16\) rad.</p>
+<p>Verificação: \(3{,}61\operatorname{sen}(-2{,}16) = -3{,}0\) cm e \(3{,}61 \times 20\cos(-2{,}16) = -40\) cm/s.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="2" data-ctx="instrumentação">
+<div class="enun"><p>Em órbita não se pode usar balança comum. Astronautas medem a própria massa sentando numa cadeira de 10,0 kg presa a molas de rigidez total 600 N/m e cronometrando a oscilação. Se o período medido é 2,10 s, (a) qual é a massa do astronauta? (b) Um erro de 1 % no período produz que erro na massa?</p></div><!--/enun-->
+<div class="resp"><p>(a) 57,0 kg (b) cerca de 2 %</p></div><!--/resp-->
+<div class="sol"><p>(a) \(m_{total} = kT^2/(4\pi^2) = 600 \times 2{,}10^2/39{,}48 = 67{,}0\) kg; descontando a cadeira, 57,0 kg.</p>
+<p>(b) \(m \propto T^2\), então \(\Delta m/m \approx 2\,\Delta T/T = 2\) %. Por isso se medem vários ciclos.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="2" data-ctx="processos industriais">
+<div class="enun"><p>Uma peneira vibratória oscila verticalmente em MHS com amplitude de 3,0 mm. Os grãos sobre ela deixam de acompanhar a tela (“descolam”) quando a aceleração para baixo da tela supera \(g\). Qual é a maior frequência em que os grãos ainda ficam apoiados o tempo todo?</p></div><!--/enun-->
+<div class="resp"><p>9,1 Hz</p></div><!--/resp-->
+<div class="sol"><p>O grão só é puxado para baixo pelo peso, então a tela não pode acelerar para baixo mais que \(g\): \(A\omega_0^2 \le g\). \(\omega_0 \le \sqrt{9{,}81/0{,}0030} = 57{,}2\) rad/s, ou \(f \le 9{,}1\) Hz. Acima disso os grãos saltam, o que em peneiramento é justamente o efeito desejado.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="3" data-ctx="naval e offshore">
+<div class="enun"><figure><!--fig:boia--></figure><p>Uma boia cilíndrica vertical, de seção \(S\) e massa \(m\), flutua em água de densidade \(\rho\) com altura submersa \(h\) no equilíbrio. (a) Mostre que, ao afundá-la de \(y\) além do equilíbrio, a força resultante é \(-\rho g S\,y\). (b) Mostre que a frequência natural vertical é \(\omega_0 = \sqrt{g/h}\). (c) Calcule o período para \(h = 0{,}50\) m. Despreze a massa de água arrastada.</p></div><!--/enun-->
+<div class="resp"><p>(a) empuxo extra ρgSy (b) ω₀ = √(ρgS/m) = √(g/h) (c) 1,42 s</p></div><!--/resp-->
+<div class="sol"><p>(a) No equilíbrio, \(\rho g S h = mg\). Afundando \(y\), o empuxo cresce \(\rho g S y\), e a resultante é \(-\rho g S\,y\): uma “mola” de rigidez \(k = \rho g S\).</p>
+<p>(b) \(\omega_0 = \sqrt{k/m} = \sqrt{\rho g S/m}\); como \(m = \rho S h\), \(\omega_0 = \sqrt{g/h}\), a mesma forma da mola vertical com \(\delta = h\).</p>
+<p>(c) \(T = 2\pi\sqrt{0{,}50/9{,}81} = 1{,}42\) s.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="livro" data-ref="Young &amp; Freedman, Física II, 14ª ed. · 13.7">
+<div class="enun"><p>Enunciado e figuras no livro: Young &amp; Freedman, Física II, 14ª ed. · 13.7.</p></div><!--/enun-->
+<div class="resp"><p>(a) 0,80 s (b) 1,25 Hz (c) 7,85 rad/s (d) 3,0 cm (e) 148 N/m</p></div><!--/resp-->
+<div class="sol"><p>Lidos do gráfico: \(T = 0{,}80\) s e \(A = 3{,}0\) cm. \(\omega_0 = 2\pi/0{,}80 = 7{,}85\) rad/s e \(k = m\omega_0^2 = 2{,}40 \times 7{,}85^2 = 148\) N/m.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="livro" data-ref="Young &amp; Freedman, Física II, 14ª ed. · 13.13">
+<div class="enun"><p>Enunciado e figuras no livro: Young &amp; Freedman, Física II, 14ª ed. · 13.13.</p></div><!--/enun-->
+<div class="resp"><p>(a) 0,980 m (b) θ₀ = π rad (no livro, com cosseno: φ₀ = π/2) (c) x = −0,980 sen(12,2 t) m</p></div><!--/resp-->
+<div class="sol"><p>\(\omega_0 = \sqrt{300/2{,}00} = 12{,}2\) rad/s. Com \(x_0 = 0\): \(A = |v_0|/\omega_0 = 12{,}0/12{,}2 = 0{,}980\) m.</p>
+<p>\(\operatorname{sen}\theta_0 = 0\) e \(\cos\theta_0 = v_0/(A\omega_0) = -1\), logo \(\theta_0 = \pi\): \(x = 0{,}980\operatorname{sen}(12{,}2t + \pi) = -0{,}980\operatorname{sen}(12{,}2t)\) m.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="livro" data-ref="Young &amp; Freedman, Física II, 14ª ed. · 13.15">
+<div class="enun"><p>Enunciado e figuras no livro: Young &amp; Freedman, Física II, 14ª ed. · 13.15.</p></div><!--/enun-->
+<div class="resp"><p>(a) −2,71 m/s² (b) x = 1,46 sen(15,7t + 2,29) cm; v = 22,9 cos(15,7t + 2,29) cm/s; a = −359 sen(15,7t + 2,29) cm/s²</p></div><!--/resp-->
+<div class="sol"><p>\(\omega_0 = 15{,}7\) rad/s; \(a(0) = -\omega_0^2 x_0 = -2{,}71\) m/s². \(A = \sqrt{1{,}1^2 + (15/15{,}7)^2} = 1{,}46\) cm.</p>
+<p>\(\operatorname{sen}\theta_0 = +\), \(\cos\theta_0 = -\): segundo quadrante. A calculadora dá \(\operatorname{arctg}(15{,}7 \times 1{,}1 / (-15)) = -0{,}856\); somando \(\pi\): \(\theta_0 = 2{,}29\) rad. No livro, com cosseno, \(\phi_0 = \theta_0 - \pi/2 = 0{,}715\) rad. Compare com o Exemplo 5 da aula, onde \(v_0 \gt 0\).</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="livro" data-ref="Young &amp; Freedman, Física II, 14ª ed. · 13.19">
+<div class="enun"><p>Enunciado e figuras no livro: Young &amp; Freedman, Física II, 14ª ed. · 13.19.</p></div><!--/enun-->
+<div class="resp"><p>(a) 0,253 kg (b) 1,21 cm (c) 3,03 N</p></div><!--/resp-->
+<div class="sol"><p>Do gráfico: \(T = 0{,}20\) s e \(a_{máx} = 12{,}0\) m/s². \(\omega_0 = 2\pi/T = 31{,}4\) rad/s; \(m = k/\omega_0^2 = 250/31{,}4^2 = 0{,}253\) kg; \(A = a_{máx}/\omega_0^2 = 1{,}21\) cm; \(F_{máx} = kA = 3{,}03\) N.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="livro" data-ref="Young &amp; Freedman, Física II, 14ª ed. · 13.21">
+<div class="enun"><p>Enunciado e figuras no livro: Young &amp; Freedman, Física II, 14ª ed. · 13.21.</p></div><!--/enun-->
+<div class="resp"><p>(a) 1,51 s (b) 26,0 N/m (c) 30,8 cm/s (d) 1,92 N (e) −1,25 cm; −30,3 cm/s; +0,216 m/s² (f) +0,324 N</p></div><!--/resp-->
+<div class="sol"><p>Na convenção seno: \(x = 7{,}40\operatorname{sen}(4{,}16t - 0{,}849)\) cm. \(T = 2\pi/4{,}16\); \(k = m\omega_0^2\); \(v_{máx} = A\omega_0\); \(F_{máx} = kA\). Em \(t = 1\) s, \(4{,}16 - 0{,}849 = 3{,}31\) rad: \(x = 7{,}40\operatorname{sen}3{,}31 = -1{,}25\) cm, \(v = 30{,}8\cos 3{,}31 = -30{,}3\) cm/s, \(a = -\omega_0^2 x = 0{,}216\) m/s², \(F = -kx = 0{,}324\) N.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="livro" data-ref="Young &amp; Freedman, Física II, 14ª ed. · 13.89">
+<div class="enun"><p>Enunciado e figuras no livro: Young &amp; Freedman, Física II, 14ª ed. · 13.89.</p></div><!--/enun-->
+<div class="resp"><p>(a) 1,60 s (b) 0,625 Hz (c) 3,93 rad/s (d) 5,1 cm (e) 79 cm/s² (f) 4,9 kg; instantes: onde v = 0 no gráfico</p></div><!--/resp-->
+<div class="sol"><p>\(A = v_{máx}/\omega_0\) com \(v_{máx} \approx 20\) cm/s lido no gráfico; \(a_{máx} = A\omega_0^2\); \(m = k/\omega_0^2 = 75/3{,}93^2 = 4{,}9\) kg. Os extremos (e a aceleração máxima) acontecem quando \(v = 0\), separados de \(T/2 = 0{,}80\) s.</p>
+<p class="note fix">A lista antiga dá os instantes 0,4 s, 1,2 s e 1,8 s; com \(T = 1{,}6\) s, o terceiro deveria ser 2,0 s. Vale conferir no gráfico do livro.</p></div><!--/sol-->
+</article>

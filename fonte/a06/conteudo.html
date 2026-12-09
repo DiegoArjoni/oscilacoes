@@ -1,0 +1,66 @@
+<header class="ah">
+  <h1>Exercícios de MHS e oscilações amortecidas</h1>
+  <p class="lead">Aula de exercícios para fechar a primeira etapa e preparar a P1. O foco é juntar as peças: modelar o sistema, achar a rigidez e a massa, decidir o regime de amortecimento, usar as condições iniciais e conferir o resultado.</p>
+  <ul class="goals">
+    <li>Escolher o modelo certo para cada situação (MHS, energia, rigidez equivalente, amortecimento).</li>
+    <li>Resolver problemas que combinam frequência natural, condições iniciais e decaimento.</li>
+    <li>Conferir respostas por unidades, ordem de grandeza e casos-limite.</li>
+  </ul>
+</header>
+
+<section class="blk">
+  <h2><small>1 · Formulário</small>Tudo da etapa em uma tabela</h2>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Tema</th><th>Expressões</th></tr>
+    <tr><td>MHS</td><td>\(x = A\operatorname{sen}(\omega_0 t + \theta_0)\), \(\omega_0 = \sqrt{k/m}\), \(T = 2\pi/\omega_0\), \(f = 1/T\)</td></tr>
+    <tr><td>Condições iniciais</td><td>\(A = \sqrt{x_0^2 + (v_0/\omega_0)^2}\), \(\operatorname{tg}\theta_0 = \omega_0 x_0/v_0\)</td></tr>
+    <tr><td>Máximos</td><td>\(v_{máx} = A\omega_0\), \(a_{máx} = A\omega_0^2\)</td></tr>
+    <tr><td>Energia</td><td>\(E = \tfrac12 kA^2\), \(v = \pm\omega_0\sqrt{A^2 - x^2}\)</td></tr>
+    <tr><td>Mola vertical</td><td>\(k\delta = mg\), \(\omega_0 = \sqrt{g/\delta}\)</td></tr>
+    <tr><td>Rigidez equivalente</td><td>paralelo \(k_1 + k_2\); série \(1/k = 1/k_1 + 1/k_2\); balanço \(3EI/L^3\); biapoiada \(48EI/L^3\); coluna \(12EI/h^3\)</td></tr>
+    <tr><td>Amortecimento</td><td>\(\gamma = b/2m\), \(\zeta = \gamma/\omega_0 = b/(2\sqrt{km})\), \(\omega_d = \omega_0\sqrt{1 - \zeta^2}\)</td></tr>
+    <tr><td>Subamortecido</td><td>\(x = Ce^{-\gamma t}\operatorname{sen}(\omega_d t + \theta_0)\), \(C = \sqrt{x_0^2 + ((v_0 + \gamma x_0)/\omega_d)^2}\), \(\operatorname{tg}\theta_0 = \omega_d x_0/(v_0 + \gamma x_0)\)</td></tr>
+    <tr><td>Identificação</td><td>\(\delta = \frac1N\ln(x_0/x_N)\), \(\zeta = \delta/\sqrt{4\pi^2 + \delta^2}\), \(E_n = E_0e^{-2n\gamma T_d}\)</td></tr>
+  </table></div>
+</section>
+
+<section class="blk">
+  <h2><small>2 · Roteiro</small>Como atacar um problema de oscilação</h2>
+  <ol class="steps">
+    <li><b>Modele.</b> Qual é a massa que se move? Qual é a “mola” (rigidez equivalente)? Há amortecimento?</li>
+    <li><b>Calcule os parâmetros.</b> \(\omega_0\), e, se houver amortecimento, γ e ζ. Decida o regime antes de escrever qualquer solução.</li>
+    <li><b>Use as condições iniciais</b> para achar amplitude e fase, ou a energia para achar a amplitude.</li>
+    <li><b>Responda o que foi pedido</b> com unidade e número de algarismos coerente com os dados.</li>
+    <li><b>Confira:</b> unidades, ordem de grandeza (frequências de estruturas costumam ficar entre 0,1 e 20 Hz), casos-limite (com b = 0 deve recair no MHS).</li>
+  </ol>
+</section>
+
+<section class="blk">
+  <h2><small>3 · Erros comuns</small>O que mais custa pontos</h2>
+  <ul>
+    <li>Confundir \(f\) (Hz) com \(\omega\) (rad/s): falta ou sobra um \(2\pi\).</li>
+    <li>Calculadora em graus ao usar \(\operatorname{sen}(\omega t + \theta_0)\) com \(\theta_0\) em radianos.</li>
+    <li>Fase no quadrante errado: confira os sinais de \(\operatorname{sen}\theta_0\) e \(\cos\theta_0\).</li>
+    <li>Usar \(\omega_0\) onde o pedido é \(\omega_d\), ou o contrário.</li>
+    <li>Na mola vertical, medir o deslocamento a partir do comprimento natural em vez do equilíbrio.</li>
+    <li>Molas em série tratadas como em paralelo.</li>
+  </ul>
+</section>
+
+<section class="blk">
+  <h2><small>4 · Exemplo integrador</small>Do ensaio ao modelo completo</h2>
+  <div class="exgrid">
+    <article class="ex"><div class="k"><b>Exemplo</b><span>máquina sobre coxins</span></div>
+      <p>Uma máquina de 250 kg é instalada sobre coxins elásticos, que cedem 4,0 mm. Depois de uma pancada, a amplitude de vibração vertical cai de 2,0 mm para 1,0 mm em 6 ciclos. Determine \(f_n\), \(k\), ζ e \(b\) dos coxins.</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>\(\omega_0 = \sqrt{g/\delta} = \sqrt{9{,}81/0{,}0040} = 49{,}5\) rad/s, \(f_n = 7{,}9\) Hz; \(k = mg/\delta = 6{,}13 \times 10^5\) N/m.</p>
+        <p>\(\delta_{log} = \frac16\ln 2 = 0{,}116\); \(\zeta = 0{,}116/2\pi \approx 0{,}018\).</p>
+        <p>\(b = 2\zeta\sqrt{km} = 2 \times 0{,}018 \times \sqrt{6{,}13 \times 10^5 \times 250} = 4{,}6 \times 10^2\) N·s/m.</p>
+      </div></details></article>
+  </div>
+</section>
+
+<section class="blk">
+  <h2><small>5 · Para estudar</small>Revisão da etapa</h2>
+  <p>Releia os resumos das aulas 2 a 5 e refaça os exercícios marcados como intermediário e desafio. Os livros da bibliografia básica (Halliday, cap. 15; Nussenzveig, caps. 3 e 4; Serway, Movimento oscilatório) têm listas no fim de cada capítulo.</p>
+</section>

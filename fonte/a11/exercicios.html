@@ -1,0 +1,25 @@
+<article class="ex" data-fonte="novo" data-nivel="1" data-ctx="carga súbita">
+<div class="enun"><p>Uma caixa de 300 kg é largada de uma só vez (sem velocidade, mas sem ser baixada aos poucos) sobre uma plataforma que, sob esse peso aplicado devagar, cederia 4,0 mm. Desprezando o amortecimento, qual é a deflexão máxima? E a frequência da oscilação que se segue?</p></div><!--/enun-->
+<div class="resp"><p>8,0 mm; ≈ 7,9 Hz</p></div><!--/resp-->
+<div class="sol"><p>Carga súbita: \(x_{máx} = 2F_0/k = 2 \times 4{,}0 = 8{,}0\) mm. \(f_n = 15{,}8/\sqrt{4{,}0} = 7{,}9\) Hz, oscilando em torno de 4,0 mm.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="1" data-ctx="impulso">
+<div class="enun"><p>Uma bola de 60 g atinge, a 20 m/s, a ponta de uma placa de massa equivalente 1,5 kg e rigidez 6,0 kN/m, e volta a 15 m/s. O contato dura 3 ms. (a) Qual é o impulso? (b) Vale a aproximação de impulso? (c) Qual é o deslocamento máximo da placa?</p></div><!--/enun-->
+<div class="resp"><p>(a) 2,1 N·s (b) sim, t_d/T₀ ≈ 0,04 (c) ≈ 22 mm</p></div><!--/resp-->
+<div class="sol"><p>(a) \(I = 0{,}060 \times (20 + 15) = 2{,}1\) N·s. (b) \(\omega_0 = \sqrt{6000/1{,}5} = 63{,}2\) rad/s, \(T_0 = 99\) ms: \(t_d/T_0 = 0{,}03\). (c) \(x_{máx} = I/(m\omega_0) = 2{,}1/(1{,}5 \times 63{,}2) = 22\) mm.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="2" data-ctx="ensaio de impacto">
+<div class="enun"><p>Num ensaio de impacto numa passarela, o registro mostra 15 ciclos em 6,0 s, e a amplitude cai de 4,2 mm/s² para 1,6 mm/s² nesses 15 ciclos. A massa modal estimada é 8,0 t. Determine \(f_d\), ζ e a rigidez modal.</p></div><!--/enun-->
+<div class="resp"><p>f_d = 2,5 Hz; ζ ≈ 0,010; k ≈ 2,0 × 10⁶ N/m</p></div><!--/resp-->
+<div class="sol"><p>\(f_d = 15/6{,}0 = 2{,}5\) Hz. \(\delta = \frac{1}{15}\ln(4{,}2/1{,}6) = 0{,}0643\), \(\zeta = 0{,}0102\).</p><p>\(k = m(2\pi f)^2 = 8000 \times (15{,}7)^2 = 1{,}97 \times 10^6\) N/m. Com 2,5 Hz e ζ de 1 %, a passarela é sensível a pedestres (passos perto de 2 Hz e seus harmônicos).</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="2" data-ctx="pulso retangular">
+<div class="enun"><p>Um sistema com \(T_0 = 0{,}50\) s e \(k = 4{,}0 \times 10^4\) N/m recebe um pulso retangular de 800 N. Calcule o deslocamento máximo para \(t_d = 0{,}05\) s e para \(t_d = 0{,}40\) s.</p></div><!--/enun-->
+<div class="resp"><p>0,05 s: 12 mm · 0,40 s: 40 mm</p></div><!--/resp-->
+<div class="sol"><p>\(F_0/k = 20\) mm. \(t_d/T_0 = 0{,}1\): \(2 \times 20 \times \operatorname{sen}(0{,}1\pi) = 12{,}4\) mm. \(t_d/T_0 = 0{,}8 \ge 0{,}5\): \(2F_0/k = 40\) mm.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="3" data-ctx="ensaio · escolha do martelo">
+<div class="enun"><p>Um golpe de duração \(t_d\) excita bem frequências até cerca de \(1/t_d\). (a) Para medir modos de até 200 Hz numa peça mecânica, qual deve ser a duração máxima do golpe? (b) Por que, para medir só o modo fundamental de 3 Hz de uma estrutura, uma ponta de borracha macia pode ser melhor que uma de aço?</p></div><!--/enun-->
+<div class="resp"><p>(a) ≈ 5 ms (b) o pulso mais longo concentra a energia nas frequências baixas e não excita modos altos que poluiriam o registro</p></div><!--/resp-->
+<div class="sol"><p>(a) \(t_d \lesssim 1/200 = 5\) ms. (b) Ponta dura dá pulso curto e espalha energia por uma faixa larga; ponta macia alonga o pulso (dezenas de ms) e deixa o registro dominado pelo modo de interesse, mais fácil de analisar.</p></div><!--/sol-->
+</article>

@@ -1,0 +1,57 @@
+<header class="ah">
+  <h1>Exercícios de oscilações forçadas</h1>
+  <p class="lead">Aula de exercícios sobre resposta forçada. A pergunta que atravessa todos os problemas é a mesma: onde está a frequência da excitação em relação à frequência natural, e quanto amortecimento existe?</p>
+  <ul class="goals">
+    <li>Calcular amplitude e fase em regime permanente, com e sem amortecimento.</li>
+    <li>Escolher rigidez ou amortecimento para manter a resposta dentro de um limite.</li>
+    <li>Extrair ζ de medições de pico, de largura de banda ou de fase.</li>
+  </ul>
+</header>
+
+<section class="blk">
+  <h2><small>1 · Formulário</small>Resposta forçada em uma tabela</h2>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Tema</th><th>Expressões</th></tr>
+    <tr><td>Equação</td><td>\(m\ddot x + b\dot x + kx = F_0\operatorname{sen}(\omega_F t)\)</td></tr>
+    <tr><td>Permanente</td><td>\(x_p = A\operatorname{sen}(\omega_F t - \varphi)\), \(A = (F_0/k)\,M\)</td></tr>
+    <tr><td>Amplificação</td><td>\(M = 1/\sqrt{(1 - r^2)^2 + (2\zeta r)^2}\); sem amortecimento \(M = 1/|1 - r^2|\)</td></tr>
+    <tr><td>Fase</td><td>\(\operatorname{tg}\varphi = 2\zeta r/(1 - r^2)\), \(0 \le \varphi \le \pi\)</td></tr>
+    <tr><td>Ressonância</td><td>\(\omega_R = \omega_0\sqrt{1 - 2\zeta^2}\), \(M_{máx} \approx 1/2\zeta\)</td></tr>
+    <tr><td>Largura de banda</td><td>\(\zeta \approx (f_2 - f_1)/2f_0\), \(Q = 1/2\zeta\)</td></tr>
+    <tr><td>Batimento</td><td>\(T_{bat} = 2\pi/|\omega_0 - \omega_F|\)</td></tr>
+  </table></div>
+</section>
+
+<section class="blk">
+  <h2><small>2 · Roteiro</small>Resolvendo um problema de resposta forçada</h2>
+  <ol class="steps">
+    <li>Identifique \(m\), \(k\), \(b\) e a força: amplitude \(F_0\) e frequência \(\omega_F\) (converta rpm e Hz para rad/s).</li>
+    <li>Calcule \(\omega_0\), ζ e \(r = \omega_F/\omega_0\). Onde está \(r\): abaixo, perto ou acima de 1?</li>
+    <li>Calcule \(F_0/k\) e o fator de amplificação; a amplitude é o produto.</li>
+    <li>Calcule a fase com o quadrante certo.</li>
+    <li>Em problemas de projeto, inverta: do limite de amplitude tire o \(M\) admissível e daí a faixa de \(r\) ou o ζ necessário.</li>
+  </ol>
+</section>
+
+<section class="blk">
+  <h2><small>3 · Erros comuns</small>O que mais custa pontos</h2>
+  <ul>
+    <li>Usar \(\omega_F\) em Hz ou em rpm na fórmula.</li>
+    <li>Esquecer que acima da ressonância a fase passa de 90°.</li>
+    <li>Querer “enrijecer” um sistema que opera acima da ressonância: isso aproxima \(\omega_0\) da excitação.</li>
+    <li>Confundir \(\omega_R\) (pico da amplitude) com \(\omega_0\) (fase de 90°) quando ζ não é pequeno.</li>
+  </ul>
+</section>
+
+<section class="blk">
+  <h2><small>4 · Exemplo integrador</small>Escolhendo os apoios de uma máquina</h2>
+  <div class="exgrid">
+    <article class="ex"><div class="k"><b>Exemplo</b><span>projeto de apoio</span></div>
+      <p>Um equipamento de 200 kg opera a 30 Hz e gera uma força harmônica. Quer-se que a amplitude dinâmica seja no máximo 25 % da deflexão estática que essa força causaria. Desprezando o amortecimento, qual é a maior rigidez admissível dos apoios?</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>Acima da ressonância, \(M = 1/(r^2 - 1) \le 0{,}25 \Rightarrow r^2 \ge 5\), \(r \ge 2{,}24\).</p>
+        <p>\(f_n \le 30/2{,}24 = 13{,}4\) Hz; \(k \le m(2\pi f_n)^2 = 200 \times (2\pi \times 13{,}4)^2 = 1{,}42 \times 10^6\) N/m.</p>
+        <p>Apoios mais macios que isso funcionam; mais rígidos aproximam a ressonância.</p>
+      </div></details></article>
+  </div>
+</section>

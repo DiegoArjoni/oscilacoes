@@ -1,0 +1,30 @@
+<article class="ex" data-fonte="novo" data-nivel="1" data-ctx="máquinas">
+<div class="enun"><p>Uma máquina de 120 kg está sobre apoios de rigidez total \(4{,}8 \times 10^5\) N/m e ζ = 0,05. Ela gera uma força harmônica de 600 N a 1 200 rpm. Determine \(r\), a amplitude em regime permanente e a fase.</p></div><!--/enun-->
+<div class="resp"><p>r = 1,99; A = 0,42 mm; φ = 176°</p></div><!--/resp-->
+<div class="sol"><p>\(\omega_0 = \sqrt{4{,}8 \times 10^5/120} = 63{,}2\) rad/s; \(\omega_F = 125{,}7\) rad/s; \(r = 1{,}99\).</p><p>\(M = 1/\sqrt{(1 - 3{,}95)^2 + (0{,}199)^2} = 0{,}338\); \(A = (600/4{,}8 \times 10^5) \times 0{,}338 = 0{,}42\) mm.</p><p>\(\operatorname{tg}\varphi = 0{,}199/(-2{,}95)\): φ = 176°.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="2" data-ctx="identificação pela fase">
+<div class="enun"><p>Num ensaio com \(r = 0{,}80\), mede-se um atraso de 20° entre a força e o deslocamento. Estime ζ.</p></div><!--/enun-->
+<div class="resp"><p>ζ ≈ 0,082</p></div><!--/resp-->
+<div class="sol"><p>\(\operatorname{tg}\varphi = 2\zeta r/(1 - r^2) \Rightarrow \zeta = \operatorname{tg}20° \times (1 - 0{,}64)/(2 \times 0{,}80) = 0{,}082\).</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="2" data-ctx="faixa de operação">
+<div class="enun"><p>Um sistema tem \(f_n = 8{,}0\) Hz e ζ = 0,05. Para quais frequências de excitação a amplitude supera 3 vezes a deflexão estática?</p></div><!--/enun-->
+<div class="resp"><p>aproximadamente entre 6,6 Hz e 9,2 Hz</p></div><!--/resp-->
+<div class="sol"><p>\(M = 3 \Rightarrow (1 - r^2)^2 + 0{,}01r^2 = 1/9\). Com \(u = r^2\): \(u^2 - 1{,}99u + 0{,}889 = 0 \Rightarrow u = 0{,}677\) ou \(1{,}313\); \(r = 0{,}823\) ou \(1{,}146\), ou seja, de 6,6 Hz a 9,2 Hz.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="2" data-ctx="pisos e pessoas">
+<div class="enun"><p>Uma laje de academia tem \(f_n = 6{,}0\) Hz e ζ = 0,03. Uma aula de ginástica com saltos gera força harmônica a 2,0 Hz com 3º harmônico a 6,0 Hz. (a) Calcule o fator de amplificação para cada componente. (b) Qual componente preocupa mais, mesmo que sua amplitude de força seja 10 vezes menor que a do 1º harmônico?</p></div><!--/enun-->
+<div class="resp"><p>(a) 2 Hz: M = 1,12; 6 Hz: M = 16,7 (b) a de 6 Hz: mesmo com 1/10 da força, responde cerca de 1,5 vez mais</p></div><!--/resp-->
+<div class="sol"><p>(a) \(r = 1/3\): \(M = 1/\sqrt{(1 - 0{,}111)^2 + 0{,}0004} = 1{,}12\). \(r = 1\): \(M = 1/(2 \times 0{,}03) = 16{,}7\).</p><p>(b) Resposta relativa: \(0{,}1 \times 16{,}7 = 1{,}67\) contra \(1 \times 1{,}12\). Por isso normas de pisos exigem frequências naturais acima dos harmônicos relevantes.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="3" data-ctx="força transmitida (preparação)">
+<div class="enun"><p>Para um sistema de massa \(m\) com \(F_0\operatorname{sen}(\omega_F t)\), a força que a mola e o amortecedor transmitem à base é \(F_T = kx + b\dot x\). Mostre que, em regime permanente, a amplitude da força transmitida é \(F_T = F_0 M\sqrt{1 + (2\zeta r)^2}\). Calcule \(F_T/F_0\) para ζ = 0,1 em \(r = 1\) e em \(r = 3\).</p></div><!--/enun-->
+<div class="resp"><p>r = 1: 5,10 · r = 3: 0,146</p></div><!--/resp-->
+<div class="sol"><p>Com \(x = A\operatorname{sen}(\omega_F t - \varphi)\): \(kx + b\dot x = A[k\operatorname{sen}(\cdot) + b\omega_F\cos(\cdot)]\), de amplitude \(A\sqrt{k^2 + b^2\omega_F^2} = A k\sqrt{1 + (2\zeta r)^2}\). Com \(A = (F_0/k)M\) sai o resultado.</p><p>\(r = 1\): \(5{,}0 \times \sqrt{1{,}04} = 5{,}10\). \(r = 3\): \(M = 1/\sqrt{64 + 0{,}36} = 0{,}125\); \(0{,}125 \times \sqrt{1{,}36} = 0{,}146\). É a <b>transmissibilidade</b>, tema da aula 10.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="1" data-ctx="conceitual">
+<div class="enun"><p>Verdadeiro ou falso? Justifique. (a) Na ressonância, a força externa e a velocidade estão em fase. (b) Aumentar o amortecimento reduz a resposta em qualquer frequência. (c) Muito acima da ressonância, a amplitude não depende do amortecimento.</p></div><!--/enun-->
+<div class="resp"><p>(a) V (b) F (c) V, aproximadamente</p></div><!--/resp-->
+<div class="sol"><p>(a) Com φ = 90°, o deslocamento atrasa 90° e a velocidade fica em fase com a força: a potência entregue é máxima. (b) Longe da ressonância o efeito é pequeno, e na transmissibilidade acima de \(r = \sqrt2\) mais amortecimento piora o isolamento (aula 10). (c) Para \(r \gg 1\), \(M \approx 1/r^2\), independente de ζ.</p></div><!--/sol-->
+</article>

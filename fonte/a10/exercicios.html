@@ -1,0 +1,30 @@
+<article class="ex" data-fonte="novo" data-nivel="1" data-ctx="isolamento">
+<div class="enun"><p>Um compressor que gira a 1 200 rpm é apoiado em coxins que cedem 5,0 mm sob seu peso; ζ ≈ 0,05. Calcule \(f_n\), a transmissibilidade e a eficiência de isolamento.</p></div><!--/enun-->
+<div class="resp"><p>f_n = 7,0 Hz; TR = 0,15; eficiência ≈ 85 %</p></div><!--/resp-->
+<div class="sol"><p>\(f_n = \frac{1}{2\pi}\sqrt{9{,}81/0{,}0050} = 7{,}05\) Hz; \(r = 20/7{,}05 = 2{,}84\).</p><p>\(TR = \sqrt{1 + 0{,}284^2}/\sqrt{(1 - 8{,}05)^2 + 0{,}284^2} = 0{,}147\); eficiência \(1 - TR = 85\) %.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="1" data-ctx="conceitual">
+<div class="enun"><p>Uma máquina opera a 40 Hz sobre apoios com \(f_n = 10\) Hz. Um técnico propõe trocar os apoios por outros com mais amortecimento, “para segurar a vibração”. A força transmitida ao piso aumenta ou diminui? E durante a partida?</p></div><!--/enun-->
+<div class="resp"><p>Em operação (r = 4) aumenta; na partida, ao cruzar a ressonância, diminui.</p></div><!--/resp-->
+<div class="sol"><p>Com \(r = 4 \gt \sqrt2\), o termo \(2\zeta r\) no numerador da transmissibilidade cresce com ζ e piora o isolamento. Perto de \(r = 1\), mais ζ reduz o pico. A solução usual é amortecimento moderado ou batentes que só atuam na partida.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="2" data-ctx="eletrodomésticos">
+<div class="enun"><p>Uma máquina de lavar tem massa suspensa de 50 kg sobre suspensão de \(5{,}0 \times 10^4\) N/m e ζ = 0,10. Na centrifugação, 0,50 kg de roupa fica a 25 cm do eixo. (a) Calcule a amplitude a 1 000 rpm. (b) Calcule a amplitude se a rotação parasse na ressonância. (c) Explique por que a máquina “anda” ao começar a centrifugar e depois se acalma.</p></div><!--/enun-->
+<div class="resp"><p>(a) 2,7 mm (b) 12,5 mm (c) na subida a rotação cruza f_n ≈ 5 Hz (300 rpm); depois, em alta rotação, a resposta cai</p></div><!--/resp-->
+<div class="sol"><p>\(\omega_0 = \sqrt{5 \times 10^4/50} = 31{,}6\) rad/s (5,0 Hz); \(m_0e = 0{,}125\) kg·m.</p><p>(a) \(\omega = 104{,}7\) rad/s, \(r = 3{,}31\): \(r^2M = 10{,}96/9{,}98 = 1{,}10\), \(X = 1{,}10 \times 0{,}125/50 = 2{,}7\) mm.</p><p>(b) \(X = (m_0e/M)/2\zeta = 0{,}0025/0{,}2 = 12{,}5\) mm.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="2" data-ctx="isolamento sísmico">
+<div class="enun"><p>Um sismo de projeto é aproximado por movimento harmônico do solo a 2,0 Hz. Compare a amplitude do topo, relativa à do solo, para (a) um edifício de base fixa com \(f_n = 3{,}0\) Hz e ζ = 0,05 e (b) o mesmo edifício sobre isoladores de base, com \(f_n = 0{,}50\) Hz e ζ = 0,15.</p></div><!--/enun-->
+<div class="resp"><p>(a) X/X_b ≈ 1,8 (b) X/X_b ≈ 0,10</p></div><!--/resp-->
+<div class="sol"><p>(a) \(r = 0{,}667\): \(M = 1/\sqrt{(1 - 0{,}444)^2 + 0{,}0667^2} = 1{,}79\); \(TR = 1{,}79\sqrt{1{,}0044} = 1{,}79\).</p><p>(b) \(r = 4\): \(TR = \sqrt{1 + 1{,}2^2}/\sqrt{(1 - 16)^2 + 1{,}2^2} = 0{,}104\). O isolador leva a estrutura para \(r \gt \sqrt2\); em troca, os isoladores sofrem grandes deslocamentos.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="2" data-ctx="desbalanceamento">
+<div class="enun"><p>Um ventilador de 80 kg com desbalanceamento de 4,0 g·m está sobre apoios de \(k = 3{,}2 \times 10^5\) N/m, ζ = 0,05. (a) Em que rotação ocorre a ressonância? (b) Qual é a amplitude nessa rotação? (c) E a 3 000 rpm?</p></div><!--/enun-->
+<div class="resp"><p>(a) ≈ 604 rpm (b) 0,50 mm (c) ≈ 0,052 mm</p></div><!--/resp-->
+<div class="sol"><p>(a) \(\omega_0 = \sqrt{3{,}2 \times 10^5/80} = 63{,}2\) rad/s = 604 rpm.</p><p>(b) \(X = (m_0e/M)/2\zeta = (0{,}0040/80)/0{,}10 = 0{,}50\) mm.</p><p>(c) \(\omega = 314\) rad/s, \(r = 4{,}97\): \(r^2M = 24{,}7/23{,}7 = 1{,}04\); \(X = 1{,}04 \times 0{,}0040/80 = 0{,}052\) mm.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="3" data-ctx="excitação pela base">
+<div class="enun"><p>Um instrumento sensível de 20 kg fica num laboratório cujo piso vibra a 25 Hz com amplitude de 20 µm. O instrumento admite no máximo 2 µm. (a) Desprezando o amortecimento, qual é a maior frequência natural da montagem? (b) Que rigidez total os isoladores devem ter? (c) Que deflexão estática isso representa?</p></div><!--/enun-->
+<div class="resp"><p>(a) 7,5 Hz (b) ≤ 4,5 × 10⁴ N/m (c) ≥ 4,4 mm</p></div><!--/resp-->
+<div class="sol"><p>(a) \(TR = 1/(r^2 - 1) \le 0{,}1 \Rightarrow r \ge 3{,}32\): \(f_n \le 25/3{,}32 = 7{,}5\) Hz.</p><p>(b) \(k \le 20 \times (2\pi \times 7{,}54)^2 = 4{,}5 \times 10^4\) N/m. (c) \(\delta = mg/k \ge 196/4{,}5 \times 10^4 = 4{,}4\) mm.</p></div><!--/sol-->
+</article>

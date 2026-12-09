@@ -1,0 +1,78 @@
+<header class="ah">
+  <h1>Exercícios integradores</h1>
+  <p class="lead">Problemas reais não vêm com o nome do capítulo. Nesta aula, cada exercício junta várias ideias do semestre: medir um sistema, montar o modelo de um grau de liberdade, prever a resposta e propor uma mudança de projeto. É o mesmo caminho que as equipes percorrem no projeto do Kit Mola.</p>
+  <ul class="goals">
+    <li>Reconhecer, num enunciado, qual modelo e qual resposta são pedidos.</li>
+    <li>Encadear identificação (ensaio), modelo e previsão.</li>
+    <li>Comparar alternativas de projeto: rigidez, massa, amortecimento, isolamento.</li>
+  </ul>
+</header>
+
+<section class="blk">
+  <h2><small>1 · Roteiro</small>Como atacar um problema de vibração</h2>
+  <ol class="steps">
+    <li><b>Modelo.</b> O que é a massa? O que é a mola? Há amortecimento? Escreva \(m\), \(k\), \(b\) (ou ζ).</li>
+    <li><b>Frequência natural.</b> \(\omega_0 = \sqrt{k/m}\), ou pela deflexão estática, ou por um ensaio (período, decremento).</li>
+    <li><b>Tipo de excitação.</b> Condições iniciais (livre), força harmônica, desbalanceamento, movimento da base, impulso ou pulso.</li>
+    <li><b>Razão de frequências.</b> \(r = \omega/\omega_0\). Abaixo de 1, rigidez manda; perto de 1, amortecimento manda; acima de \(\sqrt2\), massa manda e há isolamento.</li>
+    <li><b>Resposta.</b> Escolha a curva certa: \(M\), \(r^2M\) ou \(TR\). Confira unidades e ordem de grandeza.</li>
+    <li><b>Projeto.</b> Se a resposta é grande demais, mude \(k\), \(m\), ζ ou afaste a excitação, e recalcule.</li>
+  </ol>
+</section>
+
+<section class="blk">
+  <h2><small>2 · Qual curva usar</small>Mapa das respostas</h2>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Situação</th><th>Grandeza</th><th>Expressão</th></tr>
+    <tr><td>Força \(F_0\operatorname{sen}\omega t\) na massa</td><td>deslocamento</td><td>\(X = (F_0/k)\,M\)</td></tr>
+    <tr><td>Força na massa</td><td>força no apoio</td><td>\(F_T = F_0\,TR\)</td></tr>
+    <tr><td>Desbalanceamento \(m_0e\)</td><td>deslocamento</td><td>\(X = (m_0e/M_{tot})\,r^2M\)</td></tr>
+    <tr><td>Base \(X_b\operatorname{sen}\omega t\)</td><td>deslocamento absoluto</td><td>\(X = X_b\,TR\)</td></tr>
+    <tr><td>Base</td><td>deformação (relativo)</td><td>\(Z = X_b\,r^2M\); força na coluna \(kZ\)</td></tr>
+    <tr><td>Impulso \(I\)</td><td>pico</td><td>\(x_{máx} \approx I/(m\omega_0)\)</td></tr>
+    <tr><td>Carga súbita</td><td>pico</td><td>\(2F_0/k\)</td></tr>
+  </table></div>
+</section>
+
+<section class="blk">
+  <h2><small>3 · Exemplo integrador</small>Caixa d’água elevada sob sismo</h2>
+  <article class="ex"><div class="k"><b>Exemplo 1</b><span>identificação, resposta e reforço</span></div>
+    <p>Uma caixa d’água cheia de 20 t está no topo de uma torre com rigidez lateral de \(8{,}0 \times 10^5\) N/m; ζ = 0,03. Um sismo de projeto é modelado como movimento harmônico do solo de 15 mm a 1,2 Hz. (a) Calcule \(f_n\). (b) Calcule o deslocamento do reservatório, a deformação da torre e a força nas colunas. (c) Um reforço quadruplica a rigidez. Recalcule.</p>
+    <details class="exsol"><summary>Ver solução</summary><div class="sol">
+      <p>(a) \(\omega_0 = \sqrt{8{,}0 \times 10^5/2{,}0 \times 10^4} = 6{,}32\) rad/s, \(f_n = 1{,}01\) Hz.</p>
+      <p>(b) \(r = 1{,}19\): \(M = 2{,}35\), \(TR = 2{,}35\); \(X = 35\) mm; \(Z = X_b r^2M = 50\) mm; \(F = kZ = 40\) kN.</p>
+      <p>(c) \(f_n = 2{,}01\) Hz, \(r = 0{,}60\): \(TR = 1{,}55\) (\(X = 23\) mm); \(Z = 8{,}3\) mm; \(F = 3{,}2 \times 10^6 \times 0{,}0083 = 26\) kN.</p>
+      <p>O reforço tirou a torre da faixa do sismo: a deformação caiu seis vezes e a força nas colunas caiu, mesmo com a torre quatro vezes mais rígida. Atenção: se o sismo tivesse energia em 2 Hz, o reforço pioraria. Por isso o projeto olha uma <b>faixa</b> de frequências.</p>
+    </div></details></article>
+</section>
+
+<section class="blk">
+  <h2><small>4 · Exemplo integrador</small>Do ensaio à previsão</h2>
+  <article class="ex"><div class="k"><b>Exemplo 2</b><span>ensaio de impacto → resposta forçada</span></div>
+    <p>Uma placa de massa efetiva 40 kg recebe uma martelada. O registro mostra 12 ciclos em 1,5 s, e a amplitude cai a um quarto nesses 12 ciclos. Uma bomba vai aplicar na placa uma força harmônica de 20 N. Estime \(k\), ζ, o deslocamento estático equivalente e a amplitude se a bomba girar exatamente na frequência natural.</p>
+    <details class="exsol"><summary>Ver solução</summary><div class="sol">
+      <p>\(f_d = 8{,}0\) Hz; \(\delta = \ln 4/12 = 0{,}116\); \(\zeta = 0{,}018\).</p>
+      <p>\(k = m(2\pi f)^2 = 40 \times 50{,}3^2 = 1{,}0 \times 10^5\) N/m; \(F_0/k = 0{,}20\) mm.</p>
+      <p>Na ressonância: \(X \approx (F_0/k)/2\zeta = 0{,}20 \times 27 = 5{,}4\) mm. Uma amplificação de 27 vezes: a bomba não deve operar perto de 8 Hz (480 rpm).</p>
+    </div></details></article>
+</section>
+
+<section class="blk">
+  <h2><small>5 · Erros comuns</small>O que mais aparece nas provas</h2>
+  <ul>
+    <li>Usar \(f\) onde a fórmula pede ω (e vice-versa). Confira se a resposta muda por um fator \(2\pi\).</li>
+    <li>Usar \(M\) quando a excitação é por desbalanceamento (\(r^2M\)) ou pela base (\(TR\)).</li>
+    <li>Esquecer que, acima de \(r = \sqrt2\), mais amortecimento aumenta a transmissibilidade.</li>
+    <li>Confundir a velocidade de propagação da onda com a velocidade transversal dos pontos da corda.</li>
+    <li>Aplicar a aproximação de impulso a pulsos que duram mais que \(T_0/4\).</li>
+  </ul>
+</section>
+
+<section class="blk">
+  <h2><small>6 · Para estudar</small>Bibliografia</h2>
+  <ul class="bib">
+    <li>GRILLO, N. L. <em>Introdução ao estudo de vibrações mecânicas</em>. Blucher, 2021. <span class="badge">Minha Biblioteca</span><span class="where">Exercícios resolvidos de vibração livre e forçada com um grau de liberdade.</span></li>
+    <li>BRASIL, R. M. L. R. F.; SILVA, M. A. <em>Introdução à dinâmica das estruturas</em>. Blucher, 2015. <span class="badge">Minha Biblioteca</span><span class="where">Aplicações a estruturas: excitação pela base e cargas dinâmicas.</span></li>
+    <li>YOUNG, H. D.; FREEDMAN, R. A. <em>Física II</em>. Pearson. <span class="badge">Biblioteca</span><span class="where">Caps. 14 e 15: problemas de oscilações e ondas.</span></li>
+  </ul>
+</section>

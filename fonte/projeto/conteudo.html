@@ -1,0 +1,116 @@
+<header class="ah">
+  <h1>Projeto semestral: estrutura sismorresistente no Kit Mola</h1>
+  <p class="lead">Cada equipe recebe a mesma estrutura de referência, montada com o Kit Mola. Sobre a mesa vibratória do laboratório, ela balança perigosamente quando a base se move nas frequências de um “sismo de projeto”. A missão é medir, modelar e modificar a estrutura para que ela resista, usando a física do semestre para decidir o que mudar.</p>
+  <ul class="goals">
+    <li>Identificar experimentalmente frequência natural e amortecimento de uma estrutura.</li>
+    <li>Construir e validar um modelo de um grau de liberdade com excitação pela base.</li>
+    <li>Projetar, implementar e verificar uma solução de estabilização.</li>
+    <li>Comunicar e defender um projeto de engenharia.</li>
+  </ul>
+</header>
+
+<section class="blk">
+  <h2><small>1 · O problema</small>Por que estruturas caem em terremotos</h2>
+  <p>O solo, num sismo, se move com uma mistura de frequências. Se a frequência natural da estrutura cai dentro dessa faixa, a resposta é amplificada por um fator da ordem de \(1/2\zeta\): com 2&nbsp;% de amortecimento, 25 vezes. Não é a força do sismo que derruba o prédio, é a <b>ressonância</b>.</p>
+  <figure><!--fig:predio--><figcaption>Pórtico de dois pavimentos sobre a mesa vibratória. Diagonais e um amortecedor de massa sintonizado são duas das estratégias possíveis.</figcaption></figure>
+  <p>Modelo usado em todo o projeto (aula 10):</p>
+  <div class="formula key">\[\frac{X}{X_b} = TR(r,\zeta) = \frac{\sqrt{1 + (2\zeta r)^2}}{\sqrt{(1 - r^2)^2 + (2\zeta r)^2}}, \qquad r = \frac{f}{f_n}\]</div>
+</section>
+
+<section class="blk" id="referencia">
+  <h2><small>2 · Estrutura de referência</small>Ficha técnica</h2>
+  <p>Todas as equipes partem da mesma estrutura. Montem exatamente como na ficha e fotografem.</p>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Item</th><th>Especificação</th></tr>
+    <tr><td>Tipo</td><td>Pórtico espacial de 2 pavimentos, planta quadrada</td></tr>
+    <tr><td>Colunas</td><td>4 por pavimento, barras do Kit Mola de mesmo comprimento, ligadas por nós nas extremidades</td></tr>
+    <tr><td>Pavimentos</td><td>Barras de borda formando o quadro do piso; massa de cada pavimento conforme definida pelo professor (massores presos no centro)</td></tr>
+    <tr><td>Base</td><td>Apoios do kit fixados a uma placa que é presa ao carrinho da mesa vibratória</td></tr>
+    <tr><td>Contraventamento</td><td>Nenhum (a estrutura de referência é propositalmente flexível)</td></tr>
+    <tr><td>Deslocamento máximo admissível do topo</td><td>definido na semana 4, para não danificar o kit</td></tr>
+  </table></div>
+  <div class="callout"><b class="t">Ficha a ser completada em aula</b><p>Comprimento das barras, massa dos pavimentos e frequência natural esperada são fixados pelo professor no lançamento, depois de testar o kit disponível. As equipes anotam os valores na entrega E1.</p></div>
+</section>
+
+<section class="blk">
+  <h2><small>3 · Sismo de projeto</small>A excitação e o critério</h2>
+  <p>O sismo de projeto é um movimento harmônico da base, produzido pela mesa vibratória (carrinho no trilho movido por motor e manivela):</p>
+  <div class="formula">\[x_b(t) = X_b\operatorname{sen}(2\pi f t), \qquad X_b = \text{raio da manivela}, \qquad f \in [f_{mín},\, f_{máx}]\]</div>
+  <ul>
+    <li><b>Faixa do sismo:</b> proposta inicial de 1,5 a 4,0 Hz, ajustada na semana 4 para que a estrutura de referência caia dentro dela.</li>
+    <li><b>Critério de aceitação:</b> em toda a faixa, \(X/X_b \le 2{,}0\) no topo; e, na frequência mais crítica da estrutura de referência, 60 s de ensaio sem nenhuma peça soltar.</li>
+  </ul>
+  <figure><!--fig:mesa--><figcaption>Mesa vibratória: a rotação do motor, ajustada pela fonte, define a frequência; a manivela define a amplitude da base.</figcaption></figure>
+</section>
+
+<section class="blk">
+  <h2><small>4 · Regras</small>O que pode e o que não pode</h2>
+  <ul>
+    <li>Altura, planta e massas dos pavimentos da estrutura de referência não mudam.</li>
+    <li>Só peças do Kit Mola e materiais simples aprovados pelo professor na entrega E3 (elásticos, esponja, fita, massores, linha).</li>
+    <li>Massa adicionada: no máximo 20 % da massa total dos pavimentos.</li>
+    <li>Nada pode ligar a estrutura a pontos fora do carrinho.</li>
+    <li>Toda escolha deve ser justificada com o modelo: “testamos até dar certo” não basta.</li>
+  </ul>
+</section>
+
+<section class="blk">
+  <h2><small>5 · Estratégias</small>Caminhos possíveis</h2>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Estratégia</th><th>O que muda no modelo</th><th>Cuidado</th></tr>
+    <tr><td>Contraventamento (diagonais)</td><td>aumenta \(k\), \(f_n\) sai pela direita da faixa</td><td>se a faixa for larga, pode não sair; ligações precisam aguentar</td></tr>
+    <tr><td>Redistribuir ou reduzir massa</td><td>muda \(m\) e \(f_n\)</td><td>massas dos pavimentos são fixas pelas regras</td></tr>
+    <tr><td>Amortecimento (atrito, elástico, esponja)</td><td>aumenta ζ, reduz o pico (≈ 1/2ζ)</td><td>precisa de ζ alto para chegar a \(TR \le 2\)</td></tr>
+    <tr><td>Amortecedor de massa sintonizado (AMS)</td><td>sistema de 2 graus de liberdade; divide o pico em dois menores</td><td>sintonia: \(f_{AMS} \approx f_n\); massa 5 a 10 % da estrutura</td></tr>
+    <tr><td>Isolamento de base</td><td>\(f_n\) cai para a esquerda da faixa (\(r \gt \sqrt2\))</td><td>grandes deslocamentos na base; precisa de batentes</td></tr>
+  </table></div>
+</section>
+
+<section class="blk">
+  <h2><small>6 · Etapas</small>Cronograma e entregas</h2>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Semana</th><th>Laboratório</th><th>Entrega</th></tr>
+    <tr><td>4</td><td><a href="lab04.html">Lançamento</a>: montagem da referência, primeira \(f_n\)</td><td>E1 até a semana 5: ficha preenchida, fotos, papéis e plano</td></tr>
+    <tr><td>7</td><td><a href="lab07.html">Modelo de um grau de liberdade</a>: \(k\), \(m_{ef}\), ζ, simulação</td><td>E2 até a semana 9: modelo, curva prevista, estratégia escolhida</td></tr>
+    <tr><td>10</td><td><a href="lab10.html">Ensaio na mesa vibratória</a>: transmissibilidade medida</td><td>E3 até a semana 12: curva medida × modelo, projeto detalhado da solução</td></tr>
+    <tr><td>13</td><td><a href="lab13.html">Estabilização e ensaio final</a></td><td>E4 até a semana 14: relatório técnico final</td></tr>
+    <tr><td>14</td><td><a href="lab14.html">Apresentação e arguição</a></td><td>apresentação, demonstração, arguição, avaliação por pares</td></tr>
+  </table></div>
+  <p>Nas semanas sem laboratório de projeto, as equipes avançam no modelo numérico e no relatório fora do horário de aula.</p>
+</section>
+
+<section class="blk">
+  <h2><small>7 · Relatório técnico</small>Estrutura do relatório final (E4)</h2>
+  <ol class="steps">
+    <li><b>Resumo</b> (até 150 palavras): problema, solução, resultado numérico principal.</li>
+    <li><b>Estrutura de referência e sismo de projeto</b>: ficha, fotos, critério.</li>
+    <li><b>Identificação</b>: métodos e resultados para \(k\), \(m_{ef}\), \(f_n\) e ζ, com incertezas.</li>
+    <li><b>Modelo</b>: equação, hipóteses, implementação numérica e validação na mesa.</li>
+    <li><b>Projeto da solução</b>: alternativas consideradas e por que a escolhida, com previsões do modelo.</li>
+    <li><b>Verificação</b>: ensaio final, curvas antes × depois × modelo, critério atendido ou não.</li>
+    <li><b>Conclusões e limitações</b>.</li>
+    <li><b>Anexos</b>: dados brutos e código ou planilha.</li>
+  </ol>
+</section>
+
+<section class="blk" id="avaliacao">
+  <h2><small>8 · Avaliação</small>Como o projeto (T3) é avaliado</h2>
+  <div class="tablewrap"><table class="t rubric">
+    <tr><th>Componente</th><th>O que se avalia</th><th>Peso</th></tr>
+    <tr><td>Entregas E1 a E3</td><td>Pontualidade, qualidade das medidas e do modelo em cada etapa</td><td>30 %</td></tr>
+    <tr><td>Relatório técnico (E4)</td><td>Clareza, rigor, coerência entre dados, modelo e decisão</td><td>25 %</td></tr>
+    <tr><td>Desempenho no ensaio</td><td>Critério de aceitação e coerência com o previsto</td><td>15 %</td></tr>
+    <tr><td>Apresentação</td><td>Organização, tempo, qualidade dos gráficos</td><td>10 %</td></tr>
+    <tr><td>Arguição</td><td>Em grupo e individual: domínio do modelo e das escolhas</td><td>20 %</td></tr>
+  </table></div>
+  <p>A nota individual combina a nota da equipe com a arguição individual e a avaliação por pares. Uma estrutura que não passa no critério, mas cujo relatório explica bem o porquê com o modelo, ainda pode ter boa nota.</p>
+</section>
+
+<section class="blk">
+  <h2><small>9 · Para estudar</small>Referências do projeto</h2>
+  <ul class="bib">
+    <li>BRASIL, R. M. L. R. F.; SILVA, M. A. <em>Introdução à dinâmica das estruturas</em>. Blucher, 2015. <span class="badge">Minha Biblioteca</span><span class="where">Excitação pela base, amortecedores de massa sintonizados, aplicações sísmicas.</span></li>
+    <li>GRILLO, N. L. <em>Introdução ao estudo de vibrações mecânicas</em>. Blucher, 2021. <span class="badge">Minha Biblioteca</span><span class="where">Isolamento e absorvedores dinâmicos de vibração.</span></li>
+    <li>Aulas <a href="aula03.html">3</a>, <a href="aula05.html">5</a>, <a href="aula10.html">10</a>, <a href="aula11.html">11</a> e <a href="aula13.html">13</a> deste curso.</li>
+  </ul>
+</section>

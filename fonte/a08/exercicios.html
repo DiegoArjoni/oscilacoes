@@ -1,0 +1,30 @@
+<article class="ex" data-fonte="novo" data-nivel="1" data-ctx="fator de amplificação">
+<div class="enun"><p>Um sistema tem ζ = 0,10. Calcule o fator de amplificação e a fase para \(r = 0{,}5\), \(r = 1\) e \(r = 2\).</p></div><!--/enun-->
+<div class="resp"><p>r = 0,5: M = 1,32, φ = 7,6° · r = 1: M = 5,0, φ = 90° · r = 2: M = 0,33, φ = 172°</p></div><!--/resp-->
+<div class="sol"><p>\(r = 0{,}5\): \(M = 1/\sqrt{0{,}5625 + 0{,}01} = 1{,}32\); \(\operatorname{tg}\varphi = 0{,}1/0{,}75\), φ = 7,6°.</p><p>\(r = 1\): \(M = 1/(2 \times 0{,}1) = 5{,}0\); φ = 90°.</p><p>\(r = 2\): \(M = 1/\sqrt{9 + 0{,}16} = 0{,}33\); \(\operatorname{tg}\varphi = 0{,}4/(-3)\), φ = 180° − 7,6° = 172°.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="lista" data-ref="Lista T05 · Física II" data-nivel="2">
+<div class="enun"><p>Um corpo de 20,0 kg começa a se mover sob as forças \(F(x) = -120{,}0x\), \(F(v) = -36{,}0v\) e \(F(t) = 45{,}0\cos t\) (SI). (a) Mostre que o transitório é subamortecido. (b) Descreva o movimento em regime permanente.</p></div><!--/enun-->
+<div class="resp"><p>(a) γ = 0,900 s⁻¹ &lt; ω₀ = 2,45 rad/s (b) x_p = 0,423 cos(t − 0,346) m</p></div><!--/resp-->
+<div class="sol"><p>(a) \(\omega_0 = \sqrt{120/20} = 2{,}45\) rad/s; \(\gamma = 36/40 = 0{,}900\) s⁻¹ &lt; ω₀.</p><p>(b) \(A = (45/20)/\sqrt{(6 - 1)^2 + 4 \times 0{,}81 \times 1} = 0{,}423\) m; \(\operatorname{tg}\varphi = 1{,}8/5 \Rightarrow \varphi = 0{,}346\) rad. Como a força é um cosseno, a resposta também é: \(x_p = 0{,}423\cos(t - 0{,}346)\) m.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="lista" data-ref="Lista T05 · Física II (Sears &amp; Zemansky 13.63)" data-nivel="1">
+<div class="enun"><p>Uma força senoidal é aplicada a um oscilador amortecido de constante \(k\) e massa \(m\). Com constante de amortecimento \(b_1\), a amplitude é \(A_1\) quando a frequência da força é \(\sqrt{k/m}\). Em termos de \(A_1\), qual é a amplitude, na mesma frequência e com a mesma força, quando a constante de amortecimento for (a) \(3b_1\)? (b) \(b_1/2\)?</p></div><!--/enun-->
+<div class="resp"><p>(a) A₁/3 (b) 2A₁</p></div><!--/resp-->
+<div class="sol"><p>Em \(\omega_F = \omega_0\), \(A = (F_0/m)/(2\gamma\omega_0) = F_0/(b\,\omega_0)\): a amplitude é inversamente proporcional a \(b\).</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="2" data-ctx="projeto de amortecimento">
+<div class="enun"><p>Uma plataforma de ensaio pode operar em ressonância por alguns segundos. A amplitude na ressonância não pode passar de 5 vezes a deflexão estática. (a) Qual é o menor ζ aceitável? (b) Com esse ζ, quanto a frequência de ressonância difere de \(\omega_0\)?</p></div><!--/enun-->
+<div class="resp"><p>(a) ζ ≈ 0,10 (b) ω_R ≈ 0,99 ω₀, cerca de 1 % abaixo</p></div><!--/resp-->
+<div class="sol"><p>(a) \(1/(2\zeta\sqrt{1 - \zeta^2}) = 5 \Rightarrow \zeta = 0{,}1005\); a aproximação \(1/2\zeta = 5\) dá o mesmo.</p><p>(b) \(\omega_R/\omega_0 = \sqrt{1 - 2 \times 0{,}1^2} = 0{,}990\).</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="2" data-ctx="laboratório">
+<div class="enun"><p>Numa varredura de frequência, a amplitude máxima de 8,0 mm ocorre em 12,0 Hz e cai para 5,7 mm em 11,7 Hz e em 12,3 Hz. Estime (a) ζ e (b) \(Q\). (c) Se a força de excitação tem amplitude de 1,6 N, qual é a rigidez do sistema?</p></div><!--/enun-->
+<div class="resp"><p>(a) ζ ≈ 0,025 (b) Q ≈ 20 (c) k ≈ 4,0 × 10³ N/m</p></div><!--/resp-->
+<div class="sol"><p>5,7/8,0 = 0,71 ≈ \(1/\sqrt2\): são os pontos de meia potência. (a) \(\zeta = (12{,}3 - 11{,}7)/(2 \times 12{,}0) = 0{,}025\). (b) \(Q = 1/2\zeta = 20\).</p><p>(c) Na ressonância \(A = (F_0/k)/2\zeta \Rightarrow k = F_0/(2\zeta A) = 1{,}6/(0{,}05 \times 0{,}0080) = 4{,}0 \times 10^3\) N/m.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="3" data-ctx="transitório">
+<div class="enun"><p>No exemplo 1 da aula (10 kg, 100 N/m, \(b = 3{,}0\) kg/s), a máquina liga já em \(\omega_F = 4{,}5\) rad/s. (a) Quanto tempo leva para o transitório cair a menos de 2 % do valor inicial? (b) Por que, em ensaios de varredura, é preciso esperar em cada frequência antes de medir?</p></div><!--/enun-->
+<div class="resp"><p>(a) cerca de 26 s (b) porque a amplitude medida só é a do regime permanente depois que o transitório decai, o que leva alguns 1/γ</p></div><!--/resp-->
+<div class="sol"><p>(a) O transitório decai como \(e^{-\gamma t}\) com γ = 0,15 s⁻¹: \(e^{-0{,}15t} = 0{,}02 \Rightarrow t = \ln 50/0{,}15 = 26\) s.</p><p>(b) Sistemas pouco amortecidos demoram muito a entrar em regime; medir antes mistura a oscilação livre com a forçada e produz batimento no registro.</p></div><!--/sol-->
+</article>

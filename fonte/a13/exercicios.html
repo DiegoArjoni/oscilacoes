@@ -1,0 +1,25 @@
+<article class="ex" data-fonte="novo" data-nivel="2" data-ctx="máquina sobre laje">
+<div class="enun"><p>Um motor de 1 450 rpm, com desbalanceamento de 0,010 kg·m, será fixado diretamente numa laje cuja massa modal é 2 000 kg, com \(f_n = 25\) Hz e ζ = 0,02. (a) Calcule \(r\), a amplitude da laje e a força que o motor aplica. (b) O motor (150 kg) é montado sobre coxins que dão \(f_n = 6{,}0\) Hz ao conjunto motor-coxins, com ζ = 0,05. Que força passa agora para a laje?</p></div><!--/enun-->
+<div class="resp"><p>(a) r = 0,97; X ≈ 61 µm; F₀ ≈ 231 N (b) TR ≈ 0,071; F_T ≈ 16 N</p></div><!--/resp-->
+<div class="sol"><p>(a) \(\omega = 151{,}8\) rad/s, \(\omega_0 = 157\) rad/s, \(r = 0{,}967\): \(r^2M = 0{,}935 \times 13{,}1 = 12{,}3\); \(X = 12{,}3 \times 0{,}010/2000 = 61\) µm. \(F_0 = m_0e\omega^2 = 231\) N. A laje está quase em ressonância.</p><p>(b) \(r = 24{,}2/6{,}0 = 4{,}03\): \(TR = \sqrt{1 + 0{,}403^2}/\sqrt{(1 - 16{,}2)^2 + 0{,}403^2} = 0{,}071\); \(F_T = 16\) N, catorze vezes menos que a força aplicada.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="2" data-ctx="veículo · excitação pela base">
+<div class="enun"><p>Um carro (massa suspensa 1 200 kg, suspensão \(4{,}8 \times 10^4\) N/m, ζ = 0,30) passa por uma estrada com ondulações senoidais de 5,0 m de comprimento e 20 mm de amplitude. Calcule a amplitude da carroceria a 18, 36 e 72 km/h. Em que velocidade a viagem é pior?</p></div><!--/enun-->
+<div class="resp"><p>18 km/h: ≈ 39 mm; 36 km/h: ≈ 9,8 mm; 72 km/h: ≈ 3,5 mm; pior perto de 18 km/h (ressonância)</p></div><!--/resp-->
+<div class="sol"><p>\(f_n = \frac{1}{2\pi}\sqrt{40} = 1{,}01\) Hz. A frequência de excitação é \(f = v/\lambda\): 1,0, 2,0 e 4,0 Hz.</p><p>\(r = 0{,}99\): \(TR = 1{,}95\), \(X = 39\) mm. \(r = 1{,}99\): \(TR = 0{,}49\), \(X = 9{,}8\) mm. \(r = 3{,}97\): \(TR = 0{,}17\), \(X = 3{,}5\) mm.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="2" data-ctx="ensaio · massa adicional">
+<div class="enun"><p>Para medir a rigidez de uma plataforma de massa desconhecida, mede-se o período de oscilação livre: 0,80 s. Depois, prende-se 100 kg à plataforma e o período passa a 0,876 s. Determine a massa da plataforma e a rigidez.</p></div><!--/enun-->
+<div class="resp"><p>m ≈ 500 kg; k ≈ 3,1 × 10⁴ N/m</p></div><!--/resp-->
+<div class="sol"><p>\(T^2 = 4\pi^2 m/k\): \((T_2^2 - T_1^2) = 4\pi^2 \Delta m/k \Rightarrow k = 4\pi^2 \times 100/(0{,}876^2 - 0{,}80^2) = 3{,}1 \times 10^4\) N/m.</p><p>\(m = kT_1^2/4\pi^2 = 500\) kg. É o “método da massa adicional”, útil no projeto para estimar \(m\) e \(k\) do Kit Mola.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="2" data-ctx="carga súbita · amortecimento">
+<div class="enun"><p>Uma carga de 6,0 kN é posta de uma vez sobre uma viga com rigidez \(1{,}5 \times 10^6\) N/m e massa modal 600 kg. (a) Qual é a deflexão máxima? (b) Se ζ = 0,05, quantos ciclos até a oscilação cair abaixo de 10 % da inicial, e quanto tempo isso leva?</p></div><!--/enun-->
+<div class="resp"><p>(a) 8,0 mm (b) ≈ 7,3 ciclos, ≈ 0,92 s</p></div><!--/resp-->
+<div class="sol"><p>(a) \(2F_0/k = 2 \times 4{,}0 = 8{,}0\) mm (oscila em torno de 4,0 mm).</p><p>(b) \(\delta = 2\pi\zeta/\sqrt{1 - \zeta^2} = 0{,}315\); \(n = \ln 10/\delta = 7{,}3\) ciclos. \(f_n = \frac{1}{2\pi}\sqrt{2500} = 7{,}96\) Hz, \(t \approx 7{,}3/7{,}96 = 0{,}92\) s.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="3" data-ctx="projeto · escolha de estratégia">
+<div class="enun"><p>Um pórtico modelo do Kit Mola tem \(f_n = 2{,}5\) Hz e ζ = 0,02. O “sismo de projeto” da turma é uma excitação harmônica da base, com amplitude de 5 mm, em qualquer frequência entre 1,5 e 4,0 Hz. Avalie, calculando a maior razão \(X/X_b\) na faixa, as três propostas: (A) contraventar para \(f_n = 6{,}0\) Hz, ζ = 0,02; (B) adicionar amortecimento até ζ = 0,15, sem mudar \(f_n\); (C) isolar a base para \(f_n = 0{,}75\) Hz, ζ = 0,10.</p></div><!--/enun-->
+<div class="resp"><p>Original: ≈ 25 (pico em 2,5 Hz). A: ≈ 1,8 (em 4 Hz). B: ≈ 3,5. C: ≈ 0,36 (em 1,5 Hz). Isolar ou contraventar resolvem; amortecer reduz, mas não basta.</p></div><!--/resp-->
+<div class="sol"><p>A maior resposta ocorre na frequência da faixa mais próxima de \(f_n\).</p><p>Original: \(r = 1\) dentro da faixa, \(TR \approx 1/2\zeta = 25\).</p><p>(A) \(f_n = 6\): pior caso 4,0 Hz, \(r = 0{,}667\), \(TR = 1{,}80\). (B) \(r = 1\) ainda na faixa: \(TR = \sqrt{1 + 0{,}09}/0{,}30 = 3{,}5\). (C) \(f_n = 0{,}75\): pior caso 1,5 Hz, \(r = 2\), \(TR = \sqrt{1{,}16}/\sqrt{9{,}16} = 0{,}36\).</p><p>No modelo, isolar (C) ou contraventar (A) resolvem; amortecer (B) reduz o pico sete vezes, mas ainda amplifica. Na prática, o isolador exige grandes deslocamentos relativos na base, e o contraventamento só funciona se a faixa de excitação não chegar a 6 Hz.</p></div><!--/sol-->
+</article>

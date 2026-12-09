@@ -1,0 +1,103 @@
+<header class="ah">
+  <h1>Ondas mecânicas</h1>
+  <p class="lead">Até aqui cada sistema tinha uma massa e uma mola. Numa corda, num cabo ou numa viga, massa e elasticidade estão espalhadas, e uma perturbação viaja de um ponto a outro. Essa é a onda mecânica. Presa nas duas pontas, a corda só aceita certas frequências: os modos naturais, que são a ponte entre ondas e as vibrações estudadas até agora.</p>
+  <ul class="goals">
+    <li>Descrever uma onda harmônica progressiva: amplitude, comprimento de onda, frequência, velocidade.</li>
+    <li>Calcular a velocidade de uma onda numa corda a partir da tração e da densidade linear.</li>
+    <li>Calcular a potência transportada por uma onda.</li>
+    <li>Explicar a formação de ondas estacionárias e calcular as frequências naturais de uma corda fixa.</li>
+  </ul>
+</header>
+
+<section class="blk">
+  <h2><small>1 · O que é uma onda</small>Perturbação que viaja</h2>
+  <p>Numa onda mecânica, cada pedaço do meio oscila em torno do equilíbrio, mas é a <b>perturbação</b> (e a energia) que se propaga, não a matéria. Na onda <b>transversal</b> (corda) o meio oscila perpendicularmente à propagação; na <b>longitudinal</b> (som, mola “slinky”), na mesma direção.</p>
+  <p>Uma forma \(f(x)\) que se desloca sem deformar com velocidade \(v\) para a direita é descrita por \(y(x,t) = f(x - vt)\); para a esquerda, \(f(x + vt)\).</p>
+</section>
+
+<section class="blk">
+  <h2><small>2 · Onda harmônica</small>Senoide no espaço e no tempo</h2>
+  <div class="formula key">\[y(x,t) = A\operatorname{sen}(kx - \omega t + \theta_0), \qquad k = \frac{2\pi}{\lambda}, \quad \omega = 2\pi f, \quad v = \frac{\omega}{k} = \lambda f\]</div>
+  <figure><!--fig:onda--><figcaption>A mesma onda em dois instantes: a forma se desloca de \(v\,\Delta t\).</figcaption></figure>
+  <p>Fixando \(x\), cada ponto faz um MHS de frequência \(f\): a velocidade transversal \(\partial y/\partial t\) chega a \(\omega A\), que não tem nada a ver com a velocidade de propagação \(v\).</p>
+</section>
+
+<section class="blk">
+  <h2><small>3 · Velocidade na corda</small>Tração contra inércia</h2>
+  <p>Aplicando a segunda lei de Newton a um pedaço curto de corda (tração \(T\), massa por comprimento μ), chega-se à <b>equação de onda</b>:</p>
+  <div class="formula">\[\frac{\partial^2 y}{\partial x^2} = \frac{1}{v^2}\,\frac{\partial^2 y}{\partial t^2}\]</div>
+  <div class="formula key">\[v = \sqrt{\frac{T}{\mu}}\]</div>
+  <p>É a mesma estrutura de \(\omega_0 = \sqrt{k/m}\): rigidez (tração) sobre inércia (densidade). Corda mais esticada ou mais leve, onda mais rápida.</p>
+</section>
+
+<section class="blk">
+  <h2><small>4 · Energia e potência</small>O que a onda transporta</h2>
+  <p>Cada trecho de corda tem energia cinética e potencial (de deformação). Para a onda harmônica, a potência média transportada é:</p>
+  <div class="formula key">\[P_{méd} = \tfrac12\,\mu\,\omega^2 A^2\,v\]</div>
+  <p>A potência cresce com o quadrado da amplitude e da frequência, como a energia do MHS (\(\tfrac12 m\omega^2A^2\)).</p>
+</section>
+
+<section class="blk">
+  <h2><small>5 · Superposição e reflexão</small>Ondas se somam</h2>
+  <p>Como a equação de onda é linear, duas ondas no mesmo meio se somam ponto a ponto: <b>superposição</b>. Ondas de mesma frequência podem se reforçar (interferência construtiva) ou se cancelar (destrutiva), conforme a diferença de fase.</p>
+  <p>Numa extremidade <b>fixa</b>, o pulso volta invertido; numa extremidade <b>livre</b>, volta sem inverter. Numa junção entre duas cordas, parte reflete e parte é transmitida.</p>
+</section>
+
+<section class="blk">
+  <h2><small>6 · Ondas estacionárias</small>Os modos da corda</h2>
+  <p>Uma onda e sua reflexão, de mesma amplitude e sentidos opostos, somam:</p>
+  <div class="formula">\[A\operatorname{sen}(kx - \omega t) + A\operatorname{sen}(kx + \omega t) = 2A\operatorname{sen}(kx)\cos(\omega t)\]</div>
+  <p>A forma \(\operatorname{sen}(kx)\) não viaja: cada ponto oscila com amplitude própria. Há <b>nós</b> (nunca se movem) e <b>ventres</b>. Com as duas pontas fixas, só cabem números inteiros de meios comprimentos de onda:</p>
+  <div class="formula key">\[L = n\,\frac{\lambda_n}{2} \qquad\Rightarrow\qquad f_n = \frac{n\,v}{2L} = \frac{n}{2L}\sqrt{\frac{T}{\mu}}, \quad n = 1, 2, 3, \dots\]</div>
+  <figure><!--fig:modos--><figcaption>Três primeiros modos de uma corda fixa: \(f_1\), \(2f_1\), \(3f_1\).</figcaption></figure>
+  <div class="sim" data-sim="corda"></div>
+  <div class="callout"><b class="t">Da corda ao prédio</b><p>Uma estrutura contínua (corda, viga, prédio alto) tem infinitas frequências naturais, uma por modo. O modelo de um grau de liberdade usado no semestre aproxima o primeiro modo, que costuma dominar a resposta a sismos e vento. Se a excitação estiver perto de um modo superior, ele também pode ressoar.</p></div>
+</section>
+
+<section class="blk">
+  <h2><small>7 · Exemplos resolvidos</small>Cordas e cabos</h2>
+  <div class="exgrid">
+    <article class="ex"><div class="k"><b>Exemplo 1</b><span>corda de violão</span></div>
+      <p>A corda lá de um violão tem comprimento vibrante de 65 cm, densidade linear de 5,2 g/m e frequência fundamental de 110 Hz. Calcule a velocidade da onda e a tração.</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>\(v = 2Lf_1 = 2 \times 0{,}65 \times 110 = 143\) m/s. \(T = \mu v^2 = 5{,}2 \times 10^{-3} \times 143^2 = 106\) N.</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 2</b><span>cabo de uma passarela</span></div>
+      <p>Um cabo de 20 m entre dois apoios tem tração de 2,0 kN e massa de 0,80 kg/m. Quais são as duas primeiras frequências naturais? Pedestres (cerca de 2 Hz) podem excitá-lo?</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>\(v = \sqrt{2000/0{,}80} = 50\) m/s; \(f_1 = 50/40 = 1{,}25\) Hz, \(f_2 = 2{,}5\) Hz.</p>
+        <p>A faixa do passo (1,6 a 2,4 Hz) fica entre os dois modos, perto do segundo: há risco, e vale aumentar a tração ou o amortecimento.</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 3</b><span>potência</span></div>
+      <p>Uma onda de 100 Hz e amplitude 2,0 cm percorre uma corda com μ = 10 g/m a 50 m/s. Escreva \(y(x,t)\) e calcule a potência média.</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>\(\lambda = v/f = 0{,}50\) m, \(k = 4\pi\) rad/m, \(\omega = 200\pi\) rad/s: \(y = 0{,}020\operatorname{sen}(4\pi x - 200\pi t)\) (m).</p>
+        <p>\(P = \tfrac12 \times 0{,}010 \times (628)^2 \times 0{,}020^2 \times 50 = 39\) W.</p>
+      </div></details></article>
+  </div>
+</section>
+
+<section class="blk">
+  <h2><small>8 · Resumo</small>Formulário da aula</h2>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Item</th><th>Expressão</th></tr>
+    <tr><td>Onda harmônica</td><td>\(y = A\operatorname{sen}(kx - \omega t + \theta_0)\), \(k = 2\pi/\lambda\), \(v = \lambda f = \omega/k\)</td></tr>
+    <tr><td>Velocidade na corda</td><td>\(v = \sqrt{T/\mu}\)</td></tr>
+    <tr><td>Potência média</td><td>\(P = \tfrac12\mu\omega^2A^2v\)</td></tr>
+    <tr><td>Estacionária</td><td>\(y = 2A\operatorname{sen}(kx)\cos(\omega t)\); nós a cada \(\lambda/2\)</td></tr>
+    <tr><td>Corda fixa</td><td>\(f_n = nv/2L\), \(\lambda_n = 2L/n\)</td></tr>
+  </table></div>
+</section>
+
+<section class="blk">
+  <h2><small>9 · Para estudar</small>Bibliografia e materiais</h2>
+  <ul class="bib">
+    <li>YOUNG, H. D.; FREEDMAN, R. A. <em>Física II</em> (Sears & Zemansky). Pearson. <span class="badge">Biblioteca</span><span class="where">Cap. 15: ondas mecânicas (tipos, ondas periódicas, velocidade, energia, superposição, ondas estacionárias, modos normais).</span></li>
+    <li>HALLIDAY, D.; RESNICK, R.; WALKER, J. <em>Fundamentos de Física</em>, v. 2. LTC. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 16: ondas I.</span></li>
+    <li>NUSSENZVEIG, H. M. <em>Curso de Física Básica</em>, v. 2. Blucher, 2014. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 5: ondas (equação de onda, corda vibrante, energia, modos).</span></li>
+  </ul>
+  <!--web--><h3>Vídeos</h3>
+  <ul class="bib">
+    <li>Khan Academy — <a href="https://pt.khanacademy.org/science/physics/mechanical-waves-and-sound" target="_blank" rel="noopener">Ondas mecânicas e som</a><span class="where">Introdução a ondas, velocidade e ondas estacionárias.</span></li>
+  </ul><!--/web-->
+</section>

@@ -1,0 +1,98 @@
+<header class="ah">
+  <h1>Excitação impulsiva</h1>
+  <p class="lead">Uma pancada, uma queda, uma explosão, um carro batendo num pilar: forças intensas que duram muito pouco. Se a duração é bem menor que o período natural, só importa o impulso total, e a resposta é uma vibração livre com velocidade inicial. Essa mesma ideia dá o ensaio mais simples para medir frequência natural e amortecimento: bater e ouvir.</p>
+  <ul class="goals">
+    <li>Relacionar impulso e velocidade inicial e escrever a resposta ao impulso.</li>
+    <li>Estimar a resposta máxima a pulsos curtos e longos.</li>
+    <li>Explicar por que uma carga aplicada de repente produz o dobro da deflexão estática.</li>
+    <li>Usar o ensaio de impacto para identificar frequência natural e amortecimento.</li>
+  </ul>
+</header>
+
+<section class="blk">
+  <h2><small>1 · Impulso</small>Uma força curta vira uma velocidade inicial</h2>
+  <p>Se uma força age durante \(t_d\) muito menor que o período natural, a massa quase não se desloca enquanto ela age; só ganha velocidade. Pelo teorema do impulso:</p>
+  <div class="formula key">\[I = \int_0^{t_d} F\,dt = m\,\Delta v \qquad\Rightarrow\qquad x_0 = 0, \quad v_0 = \frac{I}{m}\]</div>
+  <p>Depois do impulso, o sistema oscila livremente. Não importa a forma do pulso (retangular, triangular, meia senoide), só a área sob a curva força × tempo.</p>
+</section>
+
+<section class="blk">
+  <h2><small>2 · Resposta ao impulso</small>Vibração livre com velocidade inicial</h2>
+  <p>Com \(x_0 = 0\) e \(v_0 = I/m\) na solução subamortecida da aula 4:</p>
+  <div class="formula key">\[x(t) = \frac{I}{m\,\omega_d}\,e^{-\gamma t}\operatorname{sen}(\omega_d t), \qquad x_{máx} \approx \frac{I}{m\,\omega_0}\ (\zeta\ \text{pequeno})\]</div>
+  <figure><!--fig:impulso--><figcaption>Resposta a um impulso: começa do zero com velocidade máxima e decai na frequência amortecida.</figcaption></figure>
+  <p>A resposta a um impulso unitário, \(h(t) = e^{-\gamma t}\operatorname{sen}(\omega_d t)/(m\omega_d)\), é uma “impressão digital” do sistema: contém \(\omega_d\), γ e \(m\).</p>
+</section>
+
+<section class="blk">
+  <h2><small>3 · Pulsos de duração finita</small>Curto, longo e carga súbita</h2>
+  <p>Para um pulso retangular de força \(F_0\) e duração \(t_d\), a resposta máxima depende de \(t_d/T_0\):</p>
+  <figure><!--fig:pulso--><figcaption>Resposta máxima a um pulso retangular, sem amortecimento.</figcaption></figure>
+  <ul>
+    <li><b>Pulso curto</b> (\(t_d \ll T_0\)): vale a aproximação de impulso, \(x_{máx} \approx F_0t_d/(m\omega_0)\).</li>
+    <li><b>Pulso longo</b> (\(t_d \ge T_0/2\)): \(x_{máx} = 2F_0/k\).</li>
+  </ul>
+  <div class="formula key">\[\text{carga aplicada de repente e mantida:}\quad x(t) = \frac{F_0}{k}\left[1 - \cos(\omega_0 t)\right], \qquad x_{máx} = 2\,\frac{F_0}{k}\]</div>
+  <p>Uma carga colocada de uma vez, sem velocidade, produz o <b>dobro</b> da deflexão estática. É por isso que normas usam coeficientes de impacto, e que se deve baixar cargas devagar sobre estruturas.</p>
+  <div class="sim" data-sim="impulso" data-fig="pulso" data-cap="Pulso curto e impulso ideal"></div>
+</section>
+
+<section class="blk">
+  <h2><small>4 · Ensaio de impacto</small>Bater para medir</h2>
+  <p>Um golpe curto com um martelo (de borracha, de náilon) excita a estrutura em todas as frequências até cerca de \(1/t_d\). A estrutura “responde” nas suas frequências naturais, e o registro de vibração livre que se segue é analisado como na aula 5:</p>
+  <ol class="steps">
+    <li>Fixe um sensor (acelerômetro, sensor de movimento, celular) no ponto de interesse.</li>
+    <li>Bata uma vez, de forma seca. Golpes duplos estragam o registro.</li>
+    <li>Do registro, meça \(T_d\) (contando vários ciclos) e o decremento logarítmico.</li>
+    <li>Repita algumas vezes e faça a média. Ponta mais macia alonga o pulso e excita só as frequências mais baixas.</li>
+  </ol>
+  <div class="callout"><b class="t">No projeto</b><p>É assim que as equipes medem a frequência natural da estrutura do Kit Mola antes e depois de estabilizá-la.</p></div>
+</section>
+
+<section class="blk">
+  <h2><small>5 · Forças quaisquer</small>Somando impulsos</h2>
+  <p>Qualquer força pode ser vista como uma sequência de impulsos \(F(\tau)\,d\tau\). Somando as respostas de cada um (o sistema é linear) chega-se à integral de Duhamel:</p>
+  <div class="formula">\[x(t) = \int_0^t F(\tau)\,h(t - \tau)\,d\tau\]</div>
+  <p>Para registros reais, como um acelerograma de sismo, a integral é calculada numericamente ou, de forma equivalente, resolve-se a equação do movimento passo a passo (aula 5).</p>
+</section>
+
+<section class="blk">
+  <h2><small>6 · Exemplos resolvidos</small>Pancadas e cargas súbitas</h2>
+  <div class="exgrid">
+    <article class="ex"><div class="k"><b>Exemplo 1</b><span>martelada</span></div>
+      <p>Um martelo aplica a uma massa de 2,0 kg, presa a uma mola de \(2{,}0 \times 10^4\) N/m, um pulso em meia senoide com pico de 200 N e duração de 2,0 ms. Verifique se vale a aproximação de impulso e estime o deslocamento máximo.</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>\(\omega_0 = 100\) rad/s, \(T_0 = 63\) ms: \(t_d/T_0 = 0{,}03\), vale a aproximação.</p>
+        <p>Área da meia senoide: \(I = 200 \times 0{,}002 \times 2/\pi = 0{,}255\) N·s. \(x_{máx} \approx I/(m\omega_0) = 0{,}255/200 = 1{,}3\) mm.</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 2</b><span>duração do pulso</span></div>
+      <p>Um pavimento de 5 t com rigidez lateral de \(2{,}0 \times 10^6\) N/m recebe um empurrão de 1,0 kN. Calcule o deslocamento máximo se a força durar 0,02 s, 0,2 s ou 1,0 s.</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>\(\omega_0 = 20\) rad/s, \(T_0 = 0{,}314\) s; \(F_0/k = 0{,}50\) mm.</p>
+        <p>0,02 s (\(t_d/T_0 = 0{,}064\)): \(2 \times 0{,}50 \times \operatorname{sen}(\pi \times 0{,}064) = 0{,}20\) mm, igual à aproximação de impulso \(F_0t_d/(m\omega_0)\).</p>
+        <p>0,2 s e 1,0 s (\(t_d \ge T_0/2\)): \(2F_0/k = 1{,}0\) mm. Note que a aproximação de impulso daria 2 mm e 10 mm: não vale para pulsos longos.</p>
+      </div></details></article>
+  </div>
+</section>
+
+<section class="blk">
+  <h2><small>7 · Resumo</small>Formulário da aula</h2>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Item</th><th>Expressão</th></tr>
+    <tr><td>Impulso</td><td>\(I = \int F\,dt = m\Delta v\); \(v_0 = I/m\)</td></tr>
+    <tr><td>Resposta ao impulso</td><td>\(x = \dfrac{I}{m\omega_d}e^{-\gamma t}\operatorname{sen}(\omega_d t)\); \(x_{máx} \approx I/(m\omega_0)\)</td></tr>
+    <tr><td>Pulso retangular</td><td>\(x_{máx} = 2(F_0/k)\operatorname{sen}(\pi t_d/T_0)\) se \(t_d \lt T_0/2\); \(2F_0/k\) se \(t_d \ge T_0/2\)</td></tr>
+    <tr><td>Carga súbita</td><td>\(x = (F_0/k)(1 - \cos\omega_0 t)\), \(x_{máx} = 2F_0/k\)</td></tr>
+    <tr><td>Força qualquer</td><td>\(x(t) = \int_0^t F(\tau)h(t - \tau)\,d\tau\), ou solução numérica</td></tr>
+  </table></div>
+</section>
+
+<section class="blk">
+  <h2><small>8 · Para estudar</small>Bibliografia e materiais</h2>
+  <ul class="bib">
+    <li>GRILLO, N. L. <em>Introdução ao estudo de vibrações mecânicas</em>. Blucher, 2021. <span class="badge">Minha Biblioteca</span><span class="where">Resposta a excitações não periódicas: impulso, degrau e pulsos.</span></li>
+    <li>BRASIL, R. M. L. R. F.; SILVA, M. A. <em>Introdução à dinâmica das estruturas</em>. Blucher, 2015. <span class="badge">Minha Biblioteca</span><span class="where">Cargas impulsivas, integral de Duhamel e espectros de resposta.</span></li>
+    <li>SOTELO JUNIOR, J. <em>Introdução às vibrações mecânicas</em>. Blucher, 2006. <span class="badge">Minha Biblioteca</span><span class="where">Excitações transitórias e choque.</span></li>
+    <li>CHAPRA, S. C.; CANALE, R. P. <em>Métodos numéricos para engenharia</em>. AMGH, 2016. <span class="badge">Minha Biblioteca</span><span class="where">Integração numérica e solução de EDOs para forças quaisquer.</span></li>
+  </ul>
+</section>

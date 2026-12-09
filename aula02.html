@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aula 2 · MHS: massa-mola e condições iniciais</title>
-<meta name="claude:search" content="Kit da aula 2 de Oscilações e Ondas Mecânicas sobre movimento harmônico simples: força restauradora, equação do sistema massa-mola, frequência natural, posição, velocidade e aceleração, condições iniciais e mola vertical. Traz conteúdo com simuladores, apostila A4, slides e listas de exercícios com gabarito, como uma apostila interativa de física para engenharia.">
+<meta name="claude:search" content="Kit da aula 2 de Oscilações e Ondas Mecânicas: Equação do MHS, frequência natural, amplitude e fase, mola vertical. Traz conteúdo com simuladores, apostila A4, slides e exercícios com resposta e resolução, como uma apostila interativa de engenharia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -36,6 +36,19 @@ a{color:var(--signal)}
 .idt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
 .idt b{font-family:var(--f-display);font-size:1.18em;line-height:1.15}
 .idt span{color:var(--muted);font-size:.86em}
+.topnav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;font-size:.88em}
+.topnav a{color:var(--muted);text-decoration:none}.topnav a:hover{color:var(--signal)}
+.topnav .home{font-weight:600;color:var(--signal)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+.goto select{font-size:14px;padding:4px 6px;max-width:230px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bar-in.notabs{padding-bottom:12px}
+.chip{display:inline-flex;align-items:center;font-family:var(--f-mono);font-size:.78em;padding:3px 10px;border-radius:999px;border:1px solid currentColor;width:fit-content}
+.chip.good{color:var(--good)}.chip.warn{color:var(--excite)}.chip.crit{color:var(--crit);background:var(--crit-soft)}.chip.info{color:var(--signal)}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:18px;margin-top:10px}
+.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 14px;min-width:min(100%,240px)}
+.pager a small{color:var(--muted);font-size:.78em}.pager a b{font-weight:600}.pager a:hover{border-color:var(--signal)}
+.pager .nx{text-align:right;margin-left:auto}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px 11px;min-height:44px;text-decoration:none;color:var(--muted);font-size:.9em;font-weight:500;border-bottom:3px solid transparent}
@@ -49,14 +62,13 @@ a{color:var(--signal)}
 </head>
 <body>
 <header class="bar"><div class="bar-in">
-  <div class="idt"><b>Oscilações e Ondas Mecânicas · Aula 2</b><span>MHS: sistema massa-mola e condições iniciais</span></div>
-  <nav class="tabs" aria-label="Partes do kit">
-    <a href="#conteudo"><i>1</i>Conteúdo</a>
-    <a href="#apostila"><i>2</i>Apostila A4</a>
-    <a href="#slides"><i>3</i>Slides</a>
-    <a href="#livro"><i>4</i>Exercícios do livro</a>
-    <a href="#novos"><i>5</i>Exercícios novos</a>
-  </nav>
+  <div class="topnav">
+    <a class="home" href="index.html">← Início</a>
+    <nav class="links" aria-label="Navegação do curso"><a href="index.html#semanas">Semanas</a><a href="projeto.html">Projeto</a><a href="exercicios.html">Exercícios</a>
+      <label class="goto"><span class="sr">Ir para</span><select id="goto" aria-label="Ir para outra página do curso"><option value="">Ir para…</option><option value="index.html">Página inicial</option><optgroup label="Teoria"><option value="aula01.html">Aula 1 · Apresentação e movimento periódico</option><option value="aula02.html" selected>Aula 2 · MHS: massa-mola e condições iniciais</option><option value="aula03.html">Aula 3 · Energia e frequência natural de estruturas e máquinas</option><option value="aula04.html">Aula 4 · Oscilações amortecidas</option><option value="aula05.html">Aula 5 · Oscilações amortecidas: identificação dos parâmetros</option><option value="aula06.html">Aula 6 · Exercícios de MHS e oscilações amortecidas</option><option value="aula07.html">Aula 7 · Oscilações forçadas</option><option value="aula08.html">Aula 8 · Oscilações forçadas e ressonância</option><option value="aula09.html">Aula 9 · Exercícios de oscilações forçadas</option><option value="aula10.html">Aula 10 · Transmissibilidade, isolamento e desbalanceamento</option><option value="aula11.html">Aula 11 · Excitação impulsiva</option><option value="aula12.html">Aula 12 · Ondas mecânicas</option><option value="aula13.html">Aula 13 · Exercícios integradores</option><option value="aula14.html">Aula 14 · Revisão para a P2</option><option value="aula15.html">Aula 15 · Exercícios de revisão e dúvidas</option></optgroup><optgroup label="Laboratório"><option value="lab01.html">Lab 1 · Medição de períodos e incertezas</option><option value="lab02.html">Lab 2 · Constante elástica: método estático e dinâmico</option><option value="lab03.html">Lab 3 · Rigidez equivalente e frequência natural de uma estrutura</option><option value="lab04.html">Lab 4 · Projeto: lançamento e definição dos temas</option><option value="lab05.html">Lab 5 · Oscilações amortecidas: medindo o amortecimento</option><option value="lab06.html">Lab 6 · Oscilações amortecidas: comparação e modelo numérico</option><option value="lab07.html">Lab 7 · Projeto: modelo de um grau de liberdade</option><option value="lab08.html">Lab 8 · Oscilador forçado: curva de ressonância</option><option value="lab09.html">Lab 9 · Oscilador forçado: fase e amortecimento</option><option value="lab10.html">Lab 10 · Projeto: ensaio na mesa vibratória</option><option value="lab11.html">Lab 11 · Excitação impulsiva: ensaio de impacto</option><option value="lab12.html">Lab 12 · Ondas estacionárias numa corda</option><option value="lab13.html">Lab 13 · Projeto: estabilização e ensaio final</option><option value="lab14.html">Lab 14 · Projeto: apresentação e arguição</option><option value="lab15.html">Lab 15 · Atividades práticas complementares</option></optgroup><optgroup label="Outros"><option value="projeto.html">Projeto semestral</option><option value="exercicios.html">Todos os exercícios</option></optgroup></select></label></nav>
+  </div>
+  <div class="idt"><b>Aula 2 · MHS: massa-mola e condições iniciais</b><span>Semana 2 · 22 a 27/02 · Movimento harmônico simples</span></div>
+  <nav class="tabs" aria-label="Partes do kit"><a href="#conteudo"><i>1</i>Conteúdo</a><a href="#apostila"><i>2</i>Apostila A4</a><a href="#slides"><i>3</i>Slides</a><a href="#exercicios"><i>4</i>Exercícios</a></nav>
 </div></header>
 
 <style>
@@ -174,6 +186,40 @@ a.btn.primary{background:var(--signal);color:var(--panel);border-color:var(--sig
 .ask{font-size:.93em;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;max-width:90ch;grid-column:1/-1}
 .ask b{color:var(--ink)}
 .print-only{display:none}
+/* exercícios unificados */
+.extools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.extools .grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.extools .lbl{font-size:.8em;color:var(--muted)}
+.exgroup{display:flex;flex-direction:column;gap:12px}
+.exgroup>h2{font-size:1.25em;margin-top:8px}
+.exq{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+.exq .k{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;font-family:var(--f-mono);font-size:.74em;color:var(--muted)}
+.exq .k b{font-family:var(--f-display);font-size:1.3em;color:var(--ink)}
+.exq .src{padding:1px 8px;border-radius:999px;border:1px solid var(--line)}
+.exq .src.novo{color:var(--signal);border-color:var(--signal)}.exq .src.livro{color:var(--excite);border-color:var(--excite)}.exq .src.lista{color:var(--violet);border-color:var(--violet)}
+.exq .lvl{padding:1px 8px;border-radius:999px;border:1px solid currentColor}
+.exq .lvl.l1{color:var(--good)}.exq .lvl.l2{color:var(--signal)}.exq .lvl.l3{color:var(--crit)}
+.exq .enun{display:flex;flex-direction:column;gap:8px}
+.exq .enun ol{list-style:lower-alpha}
+.exq .btns{display:flex;flex-wrap:wrap;gap:8px}
+.exq .btns button{min-height:36px;padding:5px 12px}
+.exq .resp,.exq .sol{display:none;border-left:3px solid var(--signal);padding:6px 0 6px 14px;font-size:.95em}
+.exq .resp{border-left-color:var(--good)}
+.exq .resp b.t,.exq .sol b.t{display:block;font-size:.78em;color:var(--muted);font-family:var(--f-mono);font-weight:500;margin-bottom:2px}
+.exq.show-resp .resp,.exq.show-sol .sol{display:block}
+.exq .sol{display:none;flex-direction:column;gap:8px}.exq.show-sol .sol{display:flex}
+.exq figure{max-width:640px}
+.printmsg{font-size:.85em;color:var(--crit)}
+/* laboratório e projeto */
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta span{font-size:.82em;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 12px}
+.steps{counter-reset:st;list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;max-width:84ch}
+.steps>li{counter-increment:st;position:relative;padding-left:44px}
+.steps>li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--signal);color:var(--panel);font-family:var(--f-mono);font-size:.85em;display:grid;place-items:center}
+.datatable td{min-width:70px;height:30px}
+.rubric td:first-child{font-weight:600;white-space:nowrap}
+@media (max-width:600px){p>.katex,li>.katex,td>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+.checks{list-style:none;padding-left:0}.checks>li{position:relative;padding-left:30px;margin:6px 0}.checks>li::before{content:"";position:absolute;left:0;top:.25em;width:16px;height:16px;border:2px solid var(--signal);border-radius:4px}
 </style>
 <main>
 <section class="tab" id="conteudo"><div class="wrap"><header class="ah">
@@ -320,13 +366,12 @@ a.btn.primary{background:var(--signal);color:var(--panel);border-color:var(--sig
   </div><!--/web-->
   <div class="print-only"><h3>Vídeos e simulações</h3><p>Khan Academy: Introduction to harmonic motion; Harmonic motion part 2 (calculus); Equação do oscilador harmônico simples. Crash Course Physics #16. PhET: Massas e Molas. Links na versão online.</p></div>
 </section>
-</div></section>
+<div class="callout no-print"><b class="t">Prática desta semana</b><p><a href="lab02.html">Lab 2 · Constante elástica: método estático e dinâmico →</a></p></div><nav class="pager" aria-label="Página anterior e seguinte"><a href="aula01.html"><small>← Anterior</small><b>Aula 1 · Apresentação e movimento periódico</b></a><a class="nx" href="aula03.html"><small>Seguinte →</small><b>Aula 3 · Energia e frequência natural de estruturas e máquinas</b></a></nav></div></section>
 <section class="tab" id="apostila">
-  <div class="ap-tools"><p>Versão para impressão em folhas A4 (<span id="apCount">paginando…</span>). Baixe o PDF pronto ou gere um novo pelo navegador (em “Destino”, escolha “Salvar como PDF”; margens: nenhuma).</p>
-    <div class="btnrow"><a class="btn primary" href="pdf/aula02-apostila.pdf" download>Baixar PDF</a><button type="button" id="apPrint">Imprimir / salvar como PDF</button></div>
-    <p id="apMsg" class="note" hidden>O visualizador atual não permite imprimir. Abra a página diretamente no navegador e tente de novo.</p></div>
-  <div class="flow" data-head="Oscilações e Ondas Mecânicas · MHS: sistema massa-mola e condições iniciais" data-foot="Aula 2"><div class="cover-meta"><span>Oscilações e Ondas Mecânicas</span><span>Engenharia Civil · Engenharia Mecânica</span><span>1º semestre de 2027</span><span>Aula 2</span></div>
-<header class="ah">
+  <div class="ap-tools no-print"><p>Versão para impressão em folhas A4 (<span id="apCount">paginando…</span>). Baixe o PDF pronto ou gere um novo pelo navegador (em “Destino”, escolha “Salvar como PDF”; margens: nenhuma).</p>
+  <div class="btnrow"><a class="btn primary" href="pdf/aula02-apostila.pdf" download>Baixar PDF</a><button type="button" id="apPrint">Imprimir / salvar como PDF</button></div>
+  <p id="apMsg" class="note" hidden>O visualizador atual não permite imprimir. Abra a página diretamente no navegador.</p></div>
+  <div class="flow" data-head="Oscilações e Ondas Mecânicas · MHS: massa-mola e condições iniciais" data-foot="Aula 2"><div class="cover-meta"><span>Oscilações e Ondas Mecânicas</span><span>Engenharia Civil · Engenharia Mecânica</span><span>1º semestre de 2027</span><span>Aula 2</span></div><header class="ah">
   <h1>MHS: sistema massa-mola e condições iniciais</h1>
   <p class="lead">Na aula anterior descrevemos o movimento harmônico; agora explicamos por que ele acontece. Partindo da 2ª lei de Newton para uma massa presa a uma mola, chegamos à equação do MHS, à frequência natural e à forma de obter amplitude e fase a partir de como o movimento começou.</p>
   <ul class="goals">
@@ -461,34 +506,12 @@ a.btn.primary{background:var(--signal);color:var(--panel);border-color:var(--sig
   
   <div class="print-only"><h3>Vídeos e simulações</h3><p>Khan Academy: Introduction to harmonic motion; Harmonic motion part 2 (calculus); Equação do oscilador harmônico simples. Crash Course Physics #16. PhET: Massas e Molas. Links na versão online.</p></div>
 </section>
-
-<section class="blk">
-  <h2><small>12 · Exercícios</small>Exercícios propostos</h2>
-  <p>Resolva em ordem; as respostas estão no fim da apostila e as resoluções completas, na versão online.</p>
-  <div class="ex"><div class="k"><b>N1</b><span class="lvl l1">básico</span><span class="ctx">estruturas</span></div><p>Um acelerômetro no topo de um edifício registra 12 ciclos completos de oscilação em 30 s após uma rajada de vento. Modelando o prédio como um oscilador de um grau de liberdade com massa efetiva de <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2,0</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">2{,}0 \times 10^6</annotation></semantics></math></span> kg, determine (a) a frequência natural, (b) a frequência angular e (c) a rigidez lateral equivalente.</p></div>
-<div class="ex"><div class="k"><b>N2</b><span class="lvl l1">básico</span><span class="ctx">máquinas</span></div><p>Um compressor de 400 kg é apoiado sobre coxins de borracha que cedem 2,5 mm quando ele é instalado. Estime (a) a frequência natural vertical do conjunto e (b) a rigidez total dos coxins. (c) Se o motor gira a 1 750 rpm, a rotação está perto da frequência natural?</p></div>
-<div class="ex"><div class="k"><b>N3</b><span class="lvl l1">básico</span><span class="ctx">veículos</span></div><p>Quando quatro pessoas, somando 300 kg, entram num carro de 1 200 kg, a carroceria baixa 3,0 cm. Modelando a suspensão como uma única mola vertical, determine (a) a rigidez equivalente; (b) a frequência natural vertical com o carro vazio e (c) carregado.</p></div>
-<div class="ex"><div class="k"><b>N4</b><span class="lvl l2">intermediário</span><span class="ctx">condições iniciais</span></div><p>Um bloco de 0,50 kg preso a uma mola de 200 N/m, sobre superfície sem atrito, está em <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>3,0</mn></mrow><annotation encoding="application/x-tex">x_0 = -3{,}0</annotation></semantics></math></span> cm em <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math></span>, movendo-se com <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">v_0 = -40</annotation></semantics></math></span> cm/s. (a) Determine <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\omega_0</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> e <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\theta_0</annotation></semantics></math></span>. (b) Escreva <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x(t)</annotation></semantics></math></span>. (c) Qual seria o erro de quem usasse direto o arctg da calculadora?</p></div>
-<div class="ex"><div class="k"><b>N5</b><span class="lvl l2">intermediário</span><span class="ctx">instrumentação</span></div><p>Em órbita não se pode usar balança comum. Astronautas medem a própria massa sentando numa cadeira de 10,0 kg presa a molas de rigidez total 600 N/m e cronometrando a oscilação. Se o período medido é 2,10 s, (a) qual é a massa do astronauta? (b) Um erro de 1 % no período produz que erro na massa?</p></div>
-<div class="ex"><div class="k"><b>N6</b><span class="lvl l2">intermediário</span><span class="ctx">processos industriais</span></div><p>Uma peneira vibratória oscila verticalmente em MHS com amplitude de 3,0 mm. Os grãos sobre ela deixam de acompanhar a tela (“descolam”) quando a aceleração para baixo da tela supera <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span>. Qual é a maior frequência em que os grãos ainda ficam apoiados o tempo todo?</p></div>
-<div class="ex"><div class="k"><b>N7</b><span class="lvl l3">desafio</span><span class="ctx">naval e offshore</span></div><figure><svg viewBox="0 0 520 220" role="img" aria-label="Boia cilíndrica flutuando" class="diag"><defs><marker id="m26" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs><rect class="water" x="20" y="90" width="480" height="120"/><line class="c1 ln" x1="20" y1="90" x2="500" y2="90"/><rect class="blk" x="220" y="30" width="80" height="150" rx="4"/><line class="c4 ln" x1="320" y1="90" x2="320" y2="180" marker-start="url(#m26)" marker-end="url(#m26)"/><text class="an c4" x="328" y="140">h (submerso)</text><text class="an mut" x="40" y="80">superfície da água</text><text class="an mut" x="230" y="24">área da seção S</text></svg></figure><p>Uma boia cilíndrica vertical, de seção <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span> e massa <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span>, flutua em água de densidade <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\rho</annotation></semantics></math></span> com altura submersa <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> no equilíbrio. (a) Mostre que, ao afundá-la de <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span> além do equilíbrio, a força resultante é <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>ρ</mi><mi>g</mi><mi>S</mi><mtext> </mtext><mi>y</mi></mrow><annotation encoding="application/x-tex">-\rho g S\,y</annotation></semantics></math></span>. (b) Mostre que a frequência natural vertical é <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><msqrt><mrow><mi>g</mi><mi mathvariant="normal">/</mi><mi>h</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\omega_0 = \sqrt{g/h}</annotation></semantics></math></span>. (c) Calcule o período para <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0,50</mn></mrow><annotation encoding="application/x-tex">h = 0{,}50</annotation></semantics></math></span> m. Despreze a massa de água arrastada.</p></div>
-</section>
-<section class="blk">
-  <h2><small>13 · Livro-texto</small>Exercícios do livro</h2>
-  <p>Young &amp; Freedman, <i>Física II</i>, 14ª ed., cap. 13: 13.7, 13.13, 13.15, 13.19, 13.21 e 13.89. Os enunciados e as figuras estão no livro; as resoluções, na versão online.</p>
-</section>
-<section class="blk">
-  <h2>Respostas</h2>
-  <h3>Exercícios propostos</h3>
-  <div class="anslist"><p><b>N1</b> (a) 0,40 Hz (b) 2,51 rad/s (c) 1,26 × 10⁷ N/m</p><p><b>N2</b> (a) 9,97 Hz (b) 1,57 × 10⁶ N/m (c) não: 1 750 rpm = 29,2 Hz, cerca de 3 vezes fₙ</p><p><b>N3</b> (a) 9,81 × 10⁴ N/m (b) 1,44 Hz (c) 1,29 Hz</p><p><b>N4</b> (a) ω₀ = 20 rad/s; A = 3,61 cm; θ₀ = −2,16 rad (ou 4,12 rad) (b) x = 3,61 sen(20t − 2,16) cm (c) obteria 0,983 rad, que dá x₀ = +3 cm</p><p><b>N5</b> (a) 57,0 kg (b) cerca de 2 %</p><p><b>N6</b> 9,1 Hz</p><p><b>N7</b> (a) empuxo extra ρgSy (b) ω₀ = √(ρgS/m) = √(g/h) (c) 1,42 s</p></div>
-  <h3>Exercícios do livro</h3>
-  <div class="anslist"><p><b>13.7</b> (a) 0,80 s (b) 1,25 Hz (c) 7,85 rad/s (d) 3,0 cm (e) 148 N/m</p><p><b>13.13</b> (a) 0,980 m (b) θ₀ = π rad (no livro, com cosseno: φ₀ = π/2) (c) x = −0,980 sen(12,2 t) m</p><p><b>13.15</b> (a) −2,71 m/s² (b) x = 1,46 sen(15,7t + 2,29) cm; v = 22,9 cos(15,7t + 2,29) cm/s; a = −359 sen(15,7t + 2,29) cm/s²</p><p><b>13.19</b> (a) 0,253 kg (b) 1,21 cm (c) 3,03 N</p><p><b>13.21</b> (a) 1,51 s (b) 26,0 N/m (c) 30,8 cm/s (d) 1,92 N (e) −1,25 cm; −30,3 cm/s; +0,216 m/s² (f) +0,324 N</p><p><b>13.89</b> (a) 1,60 s (b) 0,625 Hz (c) 3,93 rad/s (d) 5,1 cm (e) 79 cm/s² (f) 4,9 kg; instantes: onde v = 0 no gráfico</p></div>
-</section>
-</div>
+<section class="blk"><h2><small>Exercícios</small>Lista da aula</h2><p>Respostas no fim da apostila; resoluções na versão online.</p><div class="ex"><div class="k"><b>2.1</b></div><p>Um acelerômetro no topo de um edifício registra 12 ciclos completos de oscilação em 30 s após uma rajada de vento. Modelando o prédio como um oscilador de um grau de liberdade com massa efetiva de <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2,0</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">2{,}0 \times 10^6</annotation></semantics></math></span> kg, determine (a) a frequência natural, (b) a frequência angular e (c) a rigidez lateral equivalente.</p></div><div class="ex"><div class="k"><b>2.2</b></div><p>Um compressor de 400 kg é apoiado sobre coxins de borracha que cedem 2,5 mm quando ele é instalado. Estime (a) a frequência natural vertical do conjunto e (b) a rigidez total dos coxins. (c) Se o motor gira a 1 750 rpm, a rotação está perto da frequência natural?</p></div><div class="ex"><div class="k"><b>2.3</b></div><p>Quando quatro pessoas, somando 300 kg, entram num carro de 1 200 kg, a carroceria baixa 3,0 cm. Modelando a suspensão como uma única mola vertical, determine (a) a rigidez equivalente; (b) a frequência natural vertical com o carro vazio e (c) carregado.</p></div><div class="ex"><div class="k"><b>2.4</b></div><p>Um bloco de 0,50 kg preso a uma mola de 200 N/m, sobre superfície sem atrito, está em <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>3,0</mn></mrow><annotation encoding="application/x-tex">x_0 = -3{,}0</annotation></semantics></math></span> cm em <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math></span>, movendo-se com <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">v_0 = -40</annotation></semantics></math></span> cm/s. (a) Determine <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\omega_0</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> e <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\theta_0</annotation></semantics></math></span>. (b) Escreva <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x(t)</annotation></semantics></math></span>. (c) Qual seria o erro de quem usasse direto o arctg da calculadora?</p></div><div class="ex"><div class="k"><b>2.5</b></div><p>Em órbita não se pode usar balança comum. Astronautas medem a própria massa sentando numa cadeira de 10,0 kg presa a molas de rigidez total 600 N/m e cronometrando a oscilação. Se o período medido é 2,10 s, (a) qual é a massa do astronauta? (b) Um erro de 1 % no período produz que erro na massa?</p></div><div class="ex"><div class="k"><b>2.6</b></div><p>Uma peneira vibratória oscila verticalmente em MHS com amplitude de 3,0 mm. Os grãos sobre ela deixam de acompanhar a tela (“descolam”) quando a aceleração para baixo da tela supera <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span>. Qual é a maior frequência em que os grãos ainda ficam apoiados o tempo todo?</p></div><div class="ex"><div class="k"><b>2.7</b></div><figure><svg viewBox="0 0 520 220" role="img" aria-label="Boia cilíndrica flutuando" class="diag"><defs><marker id="m26" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs><rect class="water" x="20" y="90" width="480" height="120"/><line class="c1 ln" x1="20" y1="90" x2="500" y2="90"/><rect class="blk" x="220" y="30" width="80" height="150" rx="4"/><line class="c4 ln" x1="320" y1="90" x2="320" y2="180" marker-start="url(#m26)" marker-end="url(#m26)"/><text class="an c4" x="328" y="140">h (submerso)</text><text class="an mut" x="40" y="80">superfície da água</text><text class="an mut" x="230" y="24">área da seção S</text></svg></figure><p>Uma boia cilíndrica vertical, de seção <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span> e massa <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span>, flutua em água de densidade <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\rho</annotation></semantics></math></span> com altura submersa <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> no equilíbrio. (a) Mostre que, ao afundá-la de <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span> além do equilíbrio, a força resultante é <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>ρ</mi><mi>g</mi><mi>S</mi><mtext> </mtext><mi>y</mi></mrow><annotation encoding="application/x-tex">-\rho g S\,y</annotation></semantics></math></span>. (b) Mostre que a frequência natural vertical é <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><msqrt><mrow><mi>g</mi><mi mathvariant="normal">/</mi><mi>h</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\omega_0 = \sqrt{g/h}</annotation></semantics></math></span>. (c) Calcule o período para <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0,50</mn></mrow><annotation encoding="application/x-tex">h = 0{,}50</annotation></semantics></math></span> m. Despreze a massa de água arrastada.</p></div><div class="ex"><div class="k"><b>2.8</b><span>Young &amp;amp; Freedman, Física II, 14ª ed. · 13.7</span></div><p>Enunciado e figuras no livro: <b>Young &amp;amp; Freedman, Física II, 14ª ed. · 13.7</b>.</p></div><div class="ex"><div class="k"><b>2.9</b><span>Young &amp;amp; Freedman, Física II, 14ª ed. · 13.13</span></div><p>Enunciado e figuras no livro: <b>Young &amp;amp; Freedman, Física II, 14ª ed. · 13.13</b>.</p></div><div class="ex"><div class="k"><b>2.10</b><span>Young &amp;amp; Freedman, Física II, 14ª ed. · 13.15</span></div><p>Enunciado e figuras no livro: <b>Young &amp;amp; Freedman, Física II, 14ª ed. · 13.15</b>.</p></div><div class="ex"><div class="k"><b>2.11</b><span>Young &amp;amp; Freedman, Física II, 14ª ed. · 13.19</span></div><p>Enunciado e figuras no livro: <b>Young &amp;amp; Freedman, Física II, 14ª ed. · 13.19</b>.</p></div><div class="ex"><div class="k"><b>2.12</b><span>Young &amp;amp; Freedman, Física II, 14ª ed. · 13.21</span></div><p>Enunciado e figuras no livro: <b>Young &amp;amp; Freedman, Física II, 14ª ed. · 13.21</b>.</p></div><div class="ex"><div class="k"><b>2.13</b><span>Young &amp;amp; Freedman, Física II, 14ª ed. · 13.89</span></div><p>Enunciado e figuras no livro: <b>Young &amp;amp; Freedman, Física II, 14ª ed. · 13.89</b>.</p></div></section>
+<section class="blk"><h2>Respostas</h2><div class="anslist"><p><b>2.1</b> <p>(a) 0,40 Hz (b) 2,51 rad/s (c) 1,26 × 10⁷ N/m</p></p><p><b>2.2</b> <p>(a) 9,97 Hz (b) 1,57 × 10⁶ N/m (c) não: 1 750 rpm = 29,2 Hz, cerca de 3 vezes fₙ</p></p><p><b>2.3</b> <p>(a) 9,81 × 10⁴ N/m (b) 1,44 Hz (c) 1,29 Hz</p></p><p><b>2.4</b> <p>(a) ω₀ = 20 rad/s; A = 3,61 cm; θ₀ = −2,16 rad (ou 4,12 rad) (b) x = 3,61 sen(20t − 2,16) cm (c) obteria 0,983 rad, que dá x₀ = +3 cm</p></p><p><b>2.5</b> <p>(a) 57,0 kg (b) cerca de 2 %</p></p><p><b>2.6</b> <p>9,1 Hz</p></p><p><b>2.7</b> <p>(a) empuxo extra ρgSy (b) ω₀ = √(ρgS/m) = √(g/h) (c) 1,42 s</p></p><p><b>2.8</b> <p>(a) 0,80 s (b) 1,25 Hz (c) 7,85 rad/s (d) 3,0 cm (e) 148 N/m</p></p><p><b>2.9</b> <p>(a) 0,980 m (b) θ₀ = π rad (no livro, com cosseno: φ₀ = π/2) (c) x = −0,980 sen(12,2 t) m</p></p><p><b>2.10</b> <p>(a) −2,71 m/s² (b) x = 1,46 sen(15,7t + 2,29) cm; v = 22,9 cos(15,7t + 2,29) cm/s; a = −359 sen(15,7t + 2,29) cm/s²</p></p><p><b>2.11</b> <p>(a) 0,253 kg (b) 1,21 cm (c) 3,03 N</p></p><p><b>2.12</b> <p>(a) 1,51 s (b) 26,0 N/m (c) 30,8 cm/s (d) 1,92 N (e) −1,25 cm; −30,3 cm/s; +0,216 m/s² (f) +0,324 N</p></p><p><b>2.13</b> <p>(a) 1,60 s (b) 0,625 Hz (c) 3,93 rad/s (d) 5,1 cm (e) 79 cm/s² (f) 4,9 kg; instantes: onde v = 0 no gráfico</p></p></div></section></div>
   <div class="sheets"></div>
 </section>
 <section class="tab" id="slides"><div class="wrap">
-  <div class="deckbar"><p>Use as setas do teclado, os botões ou deslize. “Tela cheia” para projetar.</p><div class="btnrow"><button id="slPrev" aria-label="Slide anterior">← Anterior</button><span class="cnt" id="slCount">1</span><button id="slNext" aria-label="Próximo slide">Próximo →</button><button id="slFull" class="primary">Tela cheia</button></div></div>
+  <div class="deckbar no-print"><p>Setas do teclado, botões ou deslize. “Tela cheia” para projetar.</p><div class="btnrow"><button id="slPrev" aria-label="Slide anterior">← Anterior</button><span class="cnt" id="slCount">1</span><button id="slNext" aria-label="Próximo slide">Próximo →</button><button id="slFull" class="primary">Tela cheia</button></div></div>
   <div class="deckshell"><div class="deck" data-foot="Oscilações e Ondas Mecânicas · Aula 2"><section class="slide title">
   <span class="kick">Oscilações e Ondas Mecânicas · Aula 2</span>
   <h1>MHS: massa-mola e condições iniciais</h1>
@@ -639,123 +662,108 @@ a.btn.primary{background:var(--signal);color:var(--panel);border-color:var(--sig
 </section>
 </div></div>
 </div></section>
-<section class="tab" id="livro"><div class="wrap"><header class="ah">
-  <h1>Exercícios do livro</h1>
-  <p class="lead">Young &amp; Freedman, <i>Física II</i>, 14ª edição, capítulo 13 (Movimento periódico): dinâmica do massa-mola e condições iniciais. Resoluções na convenção <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>A</mi><mi mathvariant="normal">sen</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo>+</mo><msub><mi>θ</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x = A\operatorname{sen}(\omega_0 t + \theta_0)</annotation></semantics></math></span>.</p>
-</header>
-<div class="tablewrap"><table class="t">
-  <tr><th>Exercício</th><th>Tema</th><th>Precisa da figura do livro?</th></tr>
-  <tr><td>13.7</td><td>gráfico x(t) e constante da mola</td><td>sim (E13.7)</td></tr>
-  <tr><td>13.13, 13.15</td><td>condições iniciais e fase</td><td>não</td></tr>
-  <tr><td>13.19, 13.89</td><td>gráficos de a(t) e v(t)</td><td>sim (E13.19, P13.89)</td></tr>
-  <tr><td>13.21</td><td>função horária dada</td><td>não</td></tr>
-</table></div>
-<p class="note">Os exercícios do Halliday (cap. 15) para esta aula serão indicados depois. Os gabaritos do Young que usam cosseno foram convertidos; quando a fase difere da do livro, a equivalência está indicada.</p>
-<div class="exgrid">
-<article class="ex"><div class="k"><b>13.7</b><span>Young 14ª ed. · figura E13.7</span></div>
-<!--enun--><p><b>13.7</b> Enunciado e figuras no livro: Young &amp; Freedman, <i>Física II</i>, 14ª ed., exercício 13.7.</p><!--/enun-->
-<details><summary>Gabarito</summary><div class="sol">
-<p class="ans-short">(a) 0,80 s (b) 1,25 Hz (c) 7,85 rad/s (d) 3,0 cm (e) 148 N/m</p>
-<p>Lidos do gráfico: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>0,80</mn></mrow><annotation encoding="application/x-tex">T = 0{,}80</annotation></semantics></math></span> s e <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>3,0</mn></mrow><annotation encoding="application/x-tex">A = 3{,}0</annotation></semantics></math></span> cm. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn><mi>π</mi><mi mathvariant="normal">/</mi><mn>0,80</mn><mo>=</mo><mn>7,85</mn></mrow><annotation encoding="application/x-tex">\omega_0 = 2\pi/0{,}80 = 7{,}85</annotation></semantics></math></span> rad/s e <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>m</mi><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><mo>=</mo><mn>2,40</mn><mo>×</mo><msup><mn>7,85</mn><mn>2</mn></msup><mo>=</mo><mn>148</mn></mrow><annotation encoding="application/x-tex">k = m\omega_0^2 = 2{,}40 \times 7{,}85^2 = 148</annotation></semantics></math></span> N/m.</p>
-</div></details></article>
-<article class="ex"><div class="k"><b>13.13</b><span>Young 14ª ed.</span></div>
-<!--enun--><p><b>13.13</b> Enunciado e figuras no livro: Young &amp; Freedman, <i>Física II</i>, 14ª ed., exercício 13.13.</p><!--/enun-->
-<details><summary>Gabarito</summary><div class="sol">
-<p class="ans-short">(a) 0,980 m (b) θ₀ = π rad (no livro, com cosseno: φ₀ = π/2) (c) x = −0,980 sen(12,2 t) m</p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><msqrt><mrow><mn>300</mn><mi mathvariant="normal">/</mi><mn>2,00</mn></mrow></msqrt><mo>=</mo><mn>12,2</mn></mrow><annotation encoding="application/x-tex">\omega_0 = \sqrt{300/2{,}00} = 12{,}2</annotation></semantics></math></span> rad/s. Com <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x_0 = 0</annotation></semantics></math></span>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi mathvariant="normal">∣</mi><msub><mi>v</mi><mn>0</mn></msub><mi mathvariant="normal">∣</mi><mi mathvariant="normal">/</mi><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mn>12,0</mn><mi mathvariant="normal">/</mi><mn>12,2</mn><mo>=</mo><mn>0,980</mn></mrow><annotation encoding="application/x-tex">A = |v_0|/\omega_0 = 12{,}0/12{,}2 = 0{,}980</annotation></semantics></math></span> m.</p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">sen</mi><mo>⁡</mo><msub><mi>θ</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\operatorname{sen}\theta_0 = 0</annotation></semantics></math></span> e <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>cos</mi><mo>⁡</mo><msub><mi>θ</mi><mn>0</mn></msub><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>A</mi><msub><mi>ω</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\cos\theta_0 = v_0/(A\omega_0) = -1</annotation></semantics></math></span>, logo <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>0</mn></msub><mo>=</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">\theta_0 = \pi</annotation></semantics></math></span>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0,980</mn><mi mathvariant="normal">sen</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>12,2</mn><mi>t</mi><mo>+</mo><mi>π</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>0,980</mn><mi mathvariant="normal">sen</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>12,2</mn><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x = 0{,}980\operatorname{sen}(12{,}2t + \pi) = -0{,}980\operatorname{sen}(12{,}2t)</annotation></semantics></math></span> m.</p>
-</div></details></article>
-<article class="ex"><div class="k"><b>13.15</b><span>Young 14ª ed.</span></div>
-<!--enun--><p><b>13.15</b> Enunciado e figuras no livro: Young &amp; Freedman, <i>Física II</i>, 14ª ed., exercício 13.15.</p><!--/enun-->
-<details><summary>Gabarito</summary><div class="sol">
-<p class="ans-short">(a) −2,71 m/s² (b) x = 1,46 sen(15,7t + 2,29) cm; v = 22,9 cos(15,7t + 2,29) cm/s; a = −359 sen(15,7t + 2,29) cm/s²</p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mn>15,7</mn></mrow><annotation encoding="application/x-tex">\omega_0 = 15{,}7</annotation></semantics></math></span> rad/s; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>2,71</mn></mrow><annotation encoding="application/x-tex">a(0) = -\omega_0^2 x_0 = -2{,}71</annotation></semantics></math></span> m/s². <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msqrt><mrow><msup><mn>1,1</mn><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>15</mn><mi mathvariant="normal">/</mi><mn>15,7</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>1,46</mn></mrow><annotation encoding="application/x-tex">A = \sqrt{1{,}1^2 + (15/15{,}7)^2} = 1{,}46</annotation></semantics></math></span> cm.</p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">sen</mi><mo>⁡</mo><msub><mi>θ</mi><mn>0</mn></msub><mo>=</mo><mo>+</mo></mrow><annotation encoding="application/x-tex">\operatorname{sen}\theta_0 = +</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>cos</mi><mo>⁡</mo><msub><mi>θ</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo></mrow><annotation encoding="application/x-tex">\cos\theta_0 = -</annotation></semantics></math></span>: segundo quadrante. A calculadora dá <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">arctg</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>15,7</mn><mo>×</mo><mn>1,1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mo>−</mo><mn>15</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>0,856</mn></mrow><annotation encoding="application/x-tex">\operatorname{arctg}(15{,}7 \times 1{,}1 / (-15)) = -0{,}856</annotation></semantics></math></span>; somando <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math></span>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>0</mn></msub><mo>=</mo><mn>2,29</mn></mrow><annotation encoding="application/x-tex">\theta_0 = 2{,}29</annotation></semantics></math></span> rad. No livro, com cosseno, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>0</mn></msub><mo>=</mo><msub><mi>θ</mi><mn>0</mn></msub><mo>−</mo><mi>π</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>0,715</mn></mrow><annotation encoding="application/x-tex">\phi_0 = \theta_0 - \pi/2 = 0{,}715</annotation></semantics></math></span> rad. Compare com o Exemplo 5 da aula, onde <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v_0 \gt 0</annotation></semantics></math></span>.</p>
-</div></details></article>
-<article class="ex"><div class="k"><b>13.19</b><span>Young 14ª ed. · figura E13.19</span></div>
-<!--enun--><p><b>13.19</b> Enunciado e figuras no livro: Young &amp; Freedman, <i>Física II</i>, 14ª ed., exercício 13.19.</p><!--/enun-->
-<details><summary>Gabarito</summary><div class="sol">
-<p class="ans-short">(a) 0,253 kg (b) 1,21 cm (c) 3,03 N</p>
-<p>Do gráfico: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>0,20</mn></mrow><annotation encoding="application/x-tex">T = 0{,}20</annotation></semantics></math></span> s e <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>m</mi><mover accent="true"><mi>a</mi><mo>ˊ</mo></mover><mi>x</mi></mrow></msub><mo>=</mo><mn>12,0</mn></mrow><annotation encoding="application/x-tex">a_{máx} = 12{,}0</annotation></semantics></math></span> m/s². <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn><mi>π</mi><mi mathvariant="normal">/</mi><mi>T</mi><mo>=</mo><mn>31,4</mn></mrow><annotation encoding="application/x-tex">\omega_0 = 2\pi/T = 31{,}4</annotation></semantics></math></span> rad/s; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>k</mi><mi mathvariant="normal">/</mi><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><mo>=</mo><mn>250</mn><mi mathvariant="normal">/</mi><msup><mn>31,4</mn><mn>2</mn></msup><mo>=</mo><mn>0,253</mn></mrow><annotation encoding="application/x-tex">m = k/\omega_0^2 = 250/31{,}4^2 = 0{,}253</annotation></semantics></math></span> kg; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msub><mi>a</mi><mrow><mi>m</mi><mover accent="true"><mi>a</mi><mo>ˊ</mo></mover><mi>x</mi></mrow></msub><mi mathvariant="normal">/</mi><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><mo>=</mo><mn>1,21</mn></mrow><annotation encoding="application/x-tex">A = a_{máx}/\omega_0^2 = 1{,}21</annotation></semantics></math></span> cm; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>m</mi><mover accent="true"><mi>a</mi><mo>ˊ</mo></mover><mi>x</mi></mrow></msub><mo>=</mo><mi>k</mi><mi>A</mi><mo>=</mo><mn>3,03</mn></mrow><annotation encoding="application/x-tex">F_{máx} = kA = 3{,}03</annotation></semantics></math></span> N.</p>
-</div></details></article>
-<article class="ex"><div class="k"><b>13.21</b><span>Young 14ª ed.</span></div>
-<!--enun--><p><b>13.21</b> Enunciado e figuras no livro: Young &amp; Freedman, <i>Física II</i>, 14ª ed., exercício 13.21.</p><!--/enun-->
-<details><summary>Gabarito</summary><div class="sol">
-<p class="ans-short">(a) 1,51 s (b) 26,0 N/m (c) 30,8 cm/s (d) 1,92 N (e) −1,25 cm; −30,3 cm/s; +0,216 m/s² (f) +0,324 N</p>
-<p>Na convenção seno: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>7,40</mn><mi mathvariant="normal">sen</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>4,16</mn><mi>t</mi><mo>−</mo><mn>0,849</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x = 7{,}40\operatorname{sen}(4{,}16t - 0{,}849)</annotation></semantics></math></span> cm. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi mathvariant="normal">/</mi><mn>4,16</mn></mrow><annotation encoding="application/x-tex">T = 2\pi/4{,}16</annotation></semantics></math></span>; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>m</mi><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">k = m\omega_0^2</annotation></semantics></math></span>; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>m</mi><mover accent="true"><mi>a</mi><mo>ˊ</mo></mover><mi>x</mi></mrow></msub><mo>=</mo><mi>A</mi><msub><mi>ω</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">v_{máx} = A\omega_0</annotation></semantics></math></span>; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>m</mi><mover accent="true"><mi>a</mi><mo>ˊ</mo></mover><mi>x</mi></mrow></msub><mo>=</mo><mi>k</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">F_{máx} = kA</annotation></semantics></math></span>. Em <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t = 1</annotation></semantics></math></span> s, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4,16</mn><mo>−</mo><mn>0,849</mn><mo>=</mo><mn>3,31</mn></mrow><annotation encoding="application/x-tex">4{,}16 - 0{,}849 = 3{,}31</annotation></semantics></math></span> rad: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>7,40</mn><mi mathvariant="normal">sen</mi><mo>⁡</mo><mn>3,31</mn><mo>=</mo><mo>−</mo><mn>1,25</mn></mrow><annotation encoding="application/x-tex">x = 7{,}40\operatorname{sen}3{,}31 = -1{,}25</annotation></semantics></math></span> cm, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>30,8</mn><mi>cos</mi><mo>⁡</mo><mn>3,31</mn><mo>=</mo><mo>−</mo><mn>30,3</mn></mrow><annotation encoding="application/x-tex">v = 30{,}8\cos 3{,}31 = -30{,}3</annotation></semantics></math></span> cm/s, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mo>−</mo><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><mi>x</mi><mo>=</mo><mn>0,216</mn></mrow><annotation encoding="application/x-tex">a = -\omega_0^2 x = 0{,}216</annotation></semantics></math></span> m/s², <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mo>−</mo><mi>k</mi><mi>x</mi><mo>=</mo><mn>0,324</mn></mrow><annotation encoding="application/x-tex">F = -kx = 0{,}324</annotation></semantics></math></span> N.</p>
-</div></details></article>
-<article class="ex"><div class="k"><b>13.89</b><span>Young 14ª ed. · figura P13.89</span></div>
-<!--enun--><p><b>13.89</b> Enunciado e figuras no livro: Young &amp; Freedman, <i>Física II</i>, 14ª ed., exercício 13.89.</p><!--/enun-->
-<details><summary>Gabarito</summary><div class="sol">
-<p class="ans-short">(a) 1,60 s (b) 0,625 Hz (c) 3,93 rad/s (d) 5,1 cm (e) 79 cm/s² (f) 4,9 kg; instantes: onde v = 0 no gráfico</p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msub><mi>v</mi><mrow><mi>m</mi><mover accent="true"><mi>a</mi><mo>ˊ</mo></mover><mi>x</mi></mrow></msub><mi mathvariant="normal">/</mi><msub><mi>ω</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">A = v_{máx}/\omega_0</annotation></semantics></math></span> com <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>m</mi><mover accent="true"><mi>a</mi><mo>ˊ</mo></mover><mi>x</mi></mrow></msub><mo>≈</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">v_{máx} \approx 20</annotation></semantics></math></span> cm/s lido no gráfico; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>m</mi><mover accent="true"><mi>a</mi><mo>ˊ</mo></mover><mi>x</mi></mrow></msub><mo>=</mo><mi>A</mi><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">a_{máx} = A\omega_0^2</annotation></semantics></math></span>; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>k</mi><mi mathvariant="normal">/</mi><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><mo>=</mo><mn>75</mn><mi mathvariant="normal">/</mi><msup><mn>3,93</mn><mn>2</mn></msup><mo>=</mo><mn>4,9</mn></mrow><annotation encoding="application/x-tex">m = k/\omega_0^2 = 75/3{,}93^2 = 4{,}9</annotation></semantics></math></span> kg. Os extremos (e a aceleração máxima) acontecem quando <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v = 0</annotation></semantics></math></span>, separados de <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>0,80</mn></mrow><annotation encoding="application/x-tex">T/2 = 0{,}80</annotation></semantics></math></span> s.</p>
-<p class="note fix">A lista antiga dá os instantes 0,4 s, 1,2 s e 1,8 s; com <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>1,6</mn></mrow><annotation encoding="application/x-tex">T = 1{,}6</annotation></semantics></math></span> s, o terceiro deveria ser 2,0 s. Vale conferir no gráfico do livro.</p>
-</div></details></article>
-</div>
-</div></section>
-<section class="tab" id="novos"><div class="wrap"><header class="ah">
-  <h1>Exercícios novos</h1>
-  <p class="lead">Sete exercícios inéditos sobre o massa-mola e condições iniciais, em ordem de dificuldade, com gabarito e resolução. Use <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>9,81</mn></mrow><annotation encoding="application/x-tex">g = 9{,}81</annotation></semantics></math></span> m/s² e a convenção <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>A</mi><mi mathvariant="normal">sen</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo>+</mo><msub><mi>θ</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x = A\operatorname{sen}(\omega_0 t + \theta_0)</annotation></semantics></math></span>.</p>
-</header>
-<div class="exgrid">
-<article class="ex"><div class="k"><b>N1</b><span class="lvl l1">básico</span><span class="ctx">estruturas</span></div>
-<!--enun--><p>Um acelerômetro no topo de um edifício registra 12 ciclos completos de oscilação em 30 s após uma rajada de vento. Modelando o prédio como um oscilador de um grau de liberdade com massa efetiva de <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2,0</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">2{,}0 \times 10^6</annotation></semantics></math></span> kg, determine (a) a frequência natural, (b) a frequência angular e (c) a rigidez lateral equivalente.</p><!--/enun-->
-<details><summary>Gabarito</summary><div class="sol">
-<p class="ans-short">(a) 0,40 Hz (b) 2,51 rad/s (c) 1,26 × 10⁷ N/m</p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>12</mn><mi mathvariant="normal">/</mi><mn>30</mn><mo>=</mo><mn>0,40</mn></mrow><annotation encoding="application/x-tex">f = 12/30 = 0{,}40</annotation></semantics></math></span> Hz; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi><mo>=</mo><mn>2,51</mn></mrow><annotation encoding="application/x-tex">\omega_0 = 2\pi f = 2{,}51</annotation></semantics></math></span> rad/s; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>m</mi><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><mo>=</mo><mn>2,0</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup><mo>×</mo><msup><mn>2,51</mn><mn>2</mn></msup><mo>=</mo><mn>1,26</mn><mo>×</mo><msup><mn>10</mn><mn>7</mn></msup></mrow><annotation encoding="application/x-tex">k = m\omega_0^2 = 2{,}0 \times 10^6 \times 2{,}51^2 = 1{,}26 \times 10^7</annotation></semantics></math></span> N/m.</p>
-<p class="note">Uma regra empírica de projeto estima a frequência fundamental de edifícios em cerca de 10/N Hz, com N o número de andares; 0,40 Hz corresponde a uns 25 andares.</p>
-</div></details></article>
-
-<article class="ex"><div class="k"><b>N2</b><span class="lvl l1">básico</span><span class="ctx">máquinas</span></div>
-<!--enun--><p>Um compressor de 400 kg é apoiado sobre coxins de borracha que cedem 2,5 mm quando ele é instalado. Estime (a) a frequência natural vertical do conjunto e (b) a rigidez total dos coxins. (c) Se o motor gira a 1 750 rpm, a rotação está perto da frequência natural?</p><!--/enun-->
-<details><summary>Gabarito</summary><div class="sol">
-<p class="ans-short">(a) 9,97 Hz (b) 1,57 × 10⁶ N/m (c) não: 1 750 rpm = 29,2 Hz, cerca de 3 vezes fₙ</p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><msqrt><mrow><mi>g</mi><mi mathvariant="normal">/</mi><mi>δ</mi></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>9,81</mn><mi mathvariant="normal">/</mi><mn>0,0025</mn></mrow></msqrt><mo>=</mo><mn>62,6</mn></mrow><annotation encoding="application/x-tex">\omega_0 = \sqrt{g/\delta} = \sqrt{9{,}81/0{,}0025} = 62{,}6</annotation></semantics></math></span> rad/s, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>9,97</mn></mrow><annotation encoding="application/x-tex">f = 9{,}97</annotation></semantics></math></span> Hz. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>m</mi><mi>g</mi><mi mathvariant="normal">/</mi><mi>δ</mi><mo>=</mo><mn>400</mn><mo>×</mo><mn>9,81</mn><mi mathvariant="normal">/</mi><mn>0,0025</mn><mo>=</mo><mn>1,57</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">k = mg/\delta = 400 \times 9{,}81/0{,}0025 = 1{,}57 \times 10^6</annotation></semantics></math></span> N/m.</p>
-<p>A rotação <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1750</mn><mi mathvariant="normal">/</mi><mn>60</mn><mo>=</mo><mn>29,2</mn></mrow><annotation encoding="application/x-tex">1750/60 = 29{,}2</annotation></semantics></math></span> Hz fica bem acima de <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">f_n</annotation></semantics></math></span>. Esse afastamento é o que se busca no isolamento de vibrações, assunto da aula de oscilações forçadas.</p>
-</div></details></article>
-
-<article class="ex"><div class="k"><b>N3</b><span class="lvl l1">básico</span><span class="ctx">veículos</span></div>
-<!--enun--><p>Quando quatro pessoas, somando 300 kg, entram num carro de 1 200 kg, a carroceria baixa 3,0 cm. Modelando a suspensão como uma única mola vertical, determine (a) a rigidez equivalente; (b) a frequência natural vertical com o carro vazio e (c) carregado.</p><!--/enun-->
-<details><summary>Gabarito</summary><div class="sol">
-<p class="ans-short">(a) 9,81 × 10⁴ N/m (b) 1,44 Hz (c) 1,29 Hz</p>
-<p>(a) <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>F</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">Δ</mi><mi>x</mi><mo>=</mo><mn>300</mn><mo>×</mo><mn>9,81</mn><mi mathvariant="normal">/</mi><mn>0,030</mn><mo>=</mo><mn>9,81</mn><mo>×</mo><msup><mn>10</mn><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">k = \Delta F/\Delta x = 300 \times 9{,}81/0{,}030 = 9{,}81 \times 10^4</annotation></semantics></math></span> N/m.</p>
-<p>(b) <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><msqrt><mrow><mi>k</mi><mi mathvariant="normal">/</mi><mi>m</mi></mrow></msqrt><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><msqrt><mrow><mn>98</mn><mtext> </mtext><mn>100</mn><mi mathvariant="normal">/</mi><mn>1200</mn></mrow></msqrt><mo>=</mo><mn>1,44</mn></mrow><annotation encoding="application/x-tex">f = \frac{1}{2\pi}\sqrt{k/m} = \frac{1}{2\pi}\sqrt{98\,100/1200} = 1{,}44</annotation></semantics></math></span> Hz. (c) Com 1 500 kg: 1,29 Hz. Suspensões de carros de passeio costumam ficar entre 1 e 1,5 Hz, faixa considerada confortável.</p>
-</div></details></article>
-
-<article class="ex"><div class="k"><b>N4</b><span class="lvl l2">intermediário</span><span class="ctx">condições iniciais</span></div>
-<!--enun--><p>Um bloco de 0,50 kg preso a uma mola de 200 N/m, sobre superfície sem atrito, está em <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>3,0</mn></mrow><annotation encoding="application/x-tex">x_0 = -3{,}0</annotation></semantics></math></span> cm em <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math></span>, movendo-se com <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">v_0 = -40</annotation></semantics></math></span> cm/s. (a) Determine <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\omega_0</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> e <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\theta_0</annotation></semantics></math></span>. (b) Escreva <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x(t)</annotation></semantics></math></span>. (c) Qual seria o erro de quem usasse direto o arctg da calculadora?</p><!--/enun-->
-<details><summary>Gabarito</summary><div class="sol">
-<p class="ans-short">(a) ω₀ = 20 rad/s; A = 3,61 cm; θ₀ = −2,16 rad (ou 4,12 rad) (b) x = 3,61 sen(20t − 2,16) cm (c) obteria 0,983 rad, que dá x₀ = +3 cm</p>
-<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><msqrt><mrow><mn>200</mn><mi mathvariant="normal">/</mi><mn>0,50</mn></mrow></msqrt><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">\omega_0 = \sqrt{200/0{,}50} = 20</annotation></semantics></math></span> rad/s; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>0</mn></msub><mi mathvariant="normal">/</mi><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>2,0</mn></mrow><annotation encoding="application/x-tex">v_0/\omega_0 = -2{,}0</annotation></semantics></math></span> cm; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msqrt><mrow><msup><mn>3,0</mn><mn>2</mn></msup><mo>+</mo><msup><mn>2,0</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>3,61</mn></mrow><annotation encoding="application/x-tex">A = \sqrt{3{,}0^2 + 2{,}0^2} = 3{,}61</annotation></semantics></math></span> cm.</p>
+<section class="tab" id="exercicios"><div class="wrap"><div class="exintro"><p class="lead">Exercícios da aula 2: 13 questões, do livro-texto, das listas da Física II e inéditas. Clique em “Ver resposta” ou “Ver resolução” em cada uma, ou imprima a lista do jeito que precisar.</p></div><div class="extools no-print"><div class="grp"><span class="lbl">Imprimir:</span><button type="button" data-print="enun">Só enunciados</button><button type="button" data-print="resp">Com respostas</button><button type="button" data-print="full" class="primary">Com respostas e resolução</button></div><span class="printmsg" hidden>Este visualizador não permite imprimir. Abra a página no navegador.</span></div><div class="exgroup"><article class="exq" id="ex-02-1" data-aula="2" data-fonte="novo">
+<div class="k"><b>2.1</b><span class="src novo">Novo</span><span class="lvl l1">básico</span><span>estruturas</span></div>
+<div class="enun"><p>Um acelerômetro no topo de um edifício registra 12 ciclos completos de oscilação em 30 s após uma rajada de vento. Modelando o prédio como um oscilador de um grau de liberdade com massa efetiva de <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2,0</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">2{,}0 \times 10^6</annotation></semantics></math></span> kg, determine (a) a frequência natural, (b) a frequência angular e (c) a rigidez lateral equivalente.</p></div>
+<div class="btns no-print"><button type="button" data-show="resp" aria-pressed="false">Ver resposta</button><button type="button" data-show="sol" aria-pressed="false">Ver resolução</button></div>
+<div class="resp"><b class="t">Resposta</b><p>(a) 0,40 Hz (b) 2,51 rad/s (c) 1,26 × 10⁷ N/m</p></div>
+<div class="sol"><b class="t">Resolução</b><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>12</mn><mi mathvariant="normal">/</mi><mn>30</mn><mo>=</mo><mn>0,40</mn></mrow><annotation encoding="application/x-tex">f = 12/30 = 0{,}40</annotation></semantics></math></span> Hz; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi><mo>=</mo><mn>2,51</mn></mrow><annotation encoding="application/x-tex">\omega_0 = 2\pi f = 2{,}51</annotation></semantics></math></span> rad/s; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>m</mi><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><mo>=</mo><mn>2,0</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup><mo>×</mo><msup><mn>2,51</mn><mn>2</mn></msup><mo>=</mo><mn>1,26</mn><mo>×</mo><msup><mn>10</mn><mn>7</mn></msup></mrow><annotation encoding="application/x-tex">k = m\omega_0^2 = 2{,}0 \times 10^6 \times 2{,}51^2 = 1{,}26 \times 10^7</annotation></semantics></math></span> N/m.</p>
+<p class="note">Uma regra empírica de projeto estima a frequência fundamental de edifícios em cerca de 10/N Hz, com N o número de andares; 0,40 Hz corresponde a uns 25 andares.</p></div>
+</article>
+<article class="exq" id="ex-02-2" data-aula="2" data-fonte="novo">
+<div class="k"><b>2.2</b><span class="src novo">Novo</span><span class="lvl l1">básico</span><span>máquinas</span></div>
+<div class="enun"><p>Um compressor de 400 kg é apoiado sobre coxins de borracha que cedem 2,5 mm quando ele é instalado. Estime (a) a frequência natural vertical do conjunto e (b) a rigidez total dos coxins. (c) Se o motor gira a 1 750 rpm, a rotação está perto da frequência natural?</p></div>
+<div class="btns no-print"><button type="button" data-show="resp" aria-pressed="false">Ver resposta</button><button type="button" data-show="sol" aria-pressed="false">Ver resolução</button></div>
+<div class="resp"><b class="t">Resposta</b><p>(a) 9,97 Hz (b) 1,57 × 10⁶ N/m (c) não: 1 750 rpm = 29,2 Hz, cerca de 3 vezes fₙ</p></div>
+<div class="sol"><b class="t">Resolução</b><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><msqrt><mrow><mi>g</mi><mi mathvariant="normal">/</mi><mi>δ</mi></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>9,81</mn><mi mathvariant="normal">/</mi><mn>0,0025</mn></mrow></msqrt><mo>=</mo><mn>62,6</mn></mrow><annotation encoding="application/x-tex">\omega_0 = \sqrt{g/\delta} = \sqrt{9{,}81/0{,}0025} = 62{,}6</annotation></semantics></math></span> rad/s, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>9,97</mn></mrow><annotation encoding="application/x-tex">f = 9{,}97</annotation></semantics></math></span> Hz. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>m</mi><mi>g</mi><mi mathvariant="normal">/</mi><mi>δ</mi><mo>=</mo><mn>400</mn><mo>×</mo><mn>9,81</mn><mi mathvariant="normal">/</mi><mn>0,0025</mn><mo>=</mo><mn>1,57</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">k = mg/\delta = 400 \times 9{,}81/0{,}0025 = 1{,}57 \times 10^6</annotation></semantics></math></span> N/m.</p>
+<p>A rotação <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1750</mn><mi mathvariant="normal">/</mi><mn>60</mn><mo>=</mo><mn>29,2</mn></mrow><annotation encoding="application/x-tex">1750/60 = 29{,}2</annotation></semantics></math></span> Hz fica bem acima de <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">f_n</annotation></semantics></math></span>. Esse afastamento é o que se busca no isolamento de vibrações, assunto da aula de oscilações forçadas.</p></div>
+</article>
+<article class="exq" id="ex-02-3" data-aula="2" data-fonte="novo">
+<div class="k"><b>2.3</b><span class="src novo">Novo</span><span class="lvl l1">básico</span><span>veículos</span></div>
+<div class="enun"><p>Quando quatro pessoas, somando 300 kg, entram num carro de 1 200 kg, a carroceria baixa 3,0 cm. Modelando a suspensão como uma única mola vertical, determine (a) a rigidez equivalente; (b) a frequência natural vertical com o carro vazio e (c) carregado.</p></div>
+<div class="btns no-print"><button type="button" data-show="resp" aria-pressed="false">Ver resposta</button><button type="button" data-show="sol" aria-pressed="false">Ver resolução</button></div>
+<div class="resp"><b class="t">Resposta</b><p>(a) 9,81 × 10⁴ N/m (b) 1,44 Hz (c) 1,29 Hz</p></div>
+<div class="sol"><b class="t">Resolução</b><p>(a) <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>F</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">Δ</mi><mi>x</mi><mo>=</mo><mn>300</mn><mo>×</mo><mn>9,81</mn><mi mathvariant="normal">/</mi><mn>0,030</mn><mo>=</mo><mn>9,81</mn><mo>×</mo><msup><mn>10</mn><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">k = \Delta F/\Delta x = 300 \times 9{,}81/0{,}030 = 9{,}81 \times 10^4</annotation></semantics></math></span> N/m.</p>
+<p>(b) <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><msqrt><mrow><mi>k</mi><mi mathvariant="normal">/</mi><mi>m</mi></mrow></msqrt><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><msqrt><mrow><mn>98</mn><mtext> </mtext><mn>100</mn><mi mathvariant="normal">/</mi><mn>1200</mn></mrow></msqrt><mo>=</mo><mn>1,44</mn></mrow><annotation encoding="application/x-tex">f = \frac{1}{2\pi}\sqrt{k/m} = \frac{1}{2\pi}\sqrt{98\,100/1200} = 1{,}44</annotation></semantics></math></span> Hz. (c) Com 1 500 kg: 1,29 Hz. Suspensões de carros de passeio costumam ficar entre 1 e 1,5 Hz, faixa considerada confortável.</p></div>
+</article>
+<article class="exq" id="ex-02-4" data-aula="2" data-fonte="novo">
+<div class="k"><b>2.4</b><span class="src novo">Novo</span><span class="lvl l2">intermediário</span><span>condições iniciais</span></div>
+<div class="enun"><p>Um bloco de 0,50 kg preso a uma mola de 200 N/m, sobre superfície sem atrito, está em <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>3,0</mn></mrow><annotation encoding="application/x-tex">x_0 = -3{,}0</annotation></semantics></math></span> cm em <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math></span>, movendo-se com <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">v_0 = -40</annotation></semantics></math></span> cm/s. (a) Determine <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\omega_0</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> e <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\theta_0</annotation></semantics></math></span>. (b) Escreva <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x(t)</annotation></semantics></math></span>. (c) Qual seria o erro de quem usasse direto o arctg da calculadora?</p></div>
+<div class="btns no-print"><button type="button" data-show="resp" aria-pressed="false">Ver resposta</button><button type="button" data-show="sol" aria-pressed="false">Ver resolução</button></div>
+<div class="resp"><b class="t">Resposta</b><p>(a) ω₀ = 20 rad/s; A = 3,61 cm; θ₀ = −2,16 rad (ou 4,12 rad) (b) x = 3,61 sen(20t − 2,16) cm (c) obteria 0,983 rad, que dá x₀ = +3 cm</p></div>
+<div class="sol"><b class="t">Resolução</b><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><msqrt><mrow><mn>200</mn><mi mathvariant="normal">/</mi><mn>0,50</mn></mrow></msqrt><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">\omega_0 = \sqrt{200/0{,}50} = 20</annotation></semantics></math></span> rad/s; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>0</mn></msub><mi mathvariant="normal">/</mi><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>2,0</mn></mrow><annotation encoding="application/x-tex">v_0/\omega_0 = -2{,}0</annotation></semantics></math></span> cm; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msqrt><mrow><msup><mn>3,0</mn><mn>2</mn></msup><mo>+</mo><msup><mn>2,0</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>3,61</mn></mrow><annotation encoding="application/x-tex">A = \sqrt{3{,}0^2 + 2{,}0^2} = 3{,}61</annotation></semantics></math></span> cm.</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">sen</mi><mo>⁡</mo><msub><mi>θ</mi><mn>0</mn></msub><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mi mathvariant="normal">/</mi><mi>A</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\operatorname{sen}\theta_0 = x_0/A \lt 0</annotation></semantics></math></span> e <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>cos</mi><mo>⁡</mo><msub><mi>θ</mi><mn>0</mn></msub><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>A</mi><msub><mi>ω</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\cos\theta_0 = v_0/(A\omega_0) \lt 0</annotation></semantics></math></span>: terceiro quadrante. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">arctg</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>20</mn><mo>×</mo><mo stretchy="false">(</mo><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mo>−</mo><mn>40</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">arctg</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1,5</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0,983</mn></mrow><annotation encoding="application/x-tex">\operatorname{arctg}(20 \times (-3)/(-40)) = \operatorname{arctg}(1{,}5) = 0{,}983</annotation></semantics></math></span> rad está no primeiro quadrante; o correto é <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0,983</mn><mo>−</mo><mi>π</mi><mo>=</mo><mo>−</mo><mn>2,16</mn></mrow><annotation encoding="application/x-tex">0{,}983 - \pi = -2{,}16</annotation></semantics></math></span> rad.</p>
-<p>Verificação: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3,61</mn><mi mathvariant="normal">sen</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo>−</mo><mn>2,16</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>3,0</mn></mrow><annotation encoding="application/x-tex">3{,}61\operatorname{sen}(-2{,}16) = -3{,}0</annotation></semantics></math></span> cm e <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3,61</mn><mo>×</mo><mn>20</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo>−</mo><mn>2,16</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">3{,}61 \times 20\cos(-2{,}16) = -40</annotation></semantics></math></span> cm/s.</p>
-</div></details></article>
-
-<article class="ex"><div class="k"><b>N5</b><span class="lvl l2">intermediário</span><span class="ctx">instrumentação</span></div>
-<!--enun--><p>Em órbita não se pode usar balança comum. Astronautas medem a própria massa sentando numa cadeira de 10,0 kg presa a molas de rigidez total 600 N/m e cronometrando a oscilação. Se o período medido é 2,10 s, (a) qual é a massa do astronauta? (b) Um erro de 1 % no período produz que erro na massa?</p><!--/enun-->
-<details><summary>Gabarito</summary><div class="sol">
-<p class="ans-short">(a) 57,0 kg (b) cerca de 2 %</p>
-<p>(a) <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mi>k</mi><msup><mi>T</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mo>=</mo><mn>600</mn><mo>×</mo><msup><mn>2,10</mn><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>39,48</mn><mo>=</mo><mn>67,0</mn></mrow><annotation encoding="application/x-tex">m_{total} = kT^2/(4\pi^2) = 600 \times 2{,}10^2/39{,}48 = 67{,}0</annotation></semantics></math></span> kg; descontando a cadeira, 57,0 kg.</p>
-<p>(b) <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>∝</mo><msup><mi>T</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">m \propto T^2</annotation></semantics></math></span>, então <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>m</mi><mi mathvariant="normal">/</mi><mi>m</mi><mo>≈</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi><mi mathvariant="normal">/</mi><mi>T</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\Delta m/m \approx 2\,\Delta T/T = 2</annotation></semantics></math></span> %. Por isso se medem vários ciclos.</p>
-</div></details></article>
-
-<article class="ex"><div class="k"><b>N6</b><span class="lvl l2">intermediário</span><span class="ctx">processos industriais</span></div>
-<!--enun--><p>Uma peneira vibratória oscila verticalmente em MHS com amplitude de 3,0 mm. Os grãos sobre ela deixam de acompanhar a tela (“descolam”) quando a aceleração para baixo da tela supera <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span>. Qual é a maior frequência em que os grãos ainda ficam apoiados o tempo todo?</p><!--/enun-->
-<details><summary>Gabarito</summary><div class="sol">
-<p class="ans-short">9,1 Hz</p>
-<p>O grão só é puxado para baixo pelo peso, então a tela não pode acelerar para baixo mais que <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><mo>≤</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">A\omega_0^2 \le g</annotation></semantics></math></span>. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>≤</mo><msqrt><mrow><mn>9,81</mn><mi mathvariant="normal">/</mi><mn>0,0030</mn></mrow></msqrt><mo>=</mo><mn>57,2</mn></mrow><annotation encoding="application/x-tex">\omega_0 \le \sqrt{9{,}81/0{,}0030} = 57{,}2</annotation></semantics></math></span> rad/s, ou <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>≤</mo><mn>9,1</mn></mrow><annotation encoding="application/x-tex">f \le 9{,}1</annotation></semantics></math></span> Hz. Acima disso os grãos saltam, o que em peneiramento é justamente o efeito desejado.</p>
-</div></details></article>
-
-<article class="ex"><div class="k"><b>N7</b><span class="lvl l3">desafio</span><span class="ctx">naval e offshore</span></div>
-<!--enun--><figure><svg viewBox="0 0 520 220" role="img" aria-label="Boia cilíndrica flutuando" class="diag"><defs><marker id="m30" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs><rect class="water" x="20" y="90" width="480" height="120"/><line class="c1 ln" x1="20" y1="90" x2="500" y2="90"/><rect class="blk" x="220" y="30" width="80" height="150" rx="4"/><line class="c4 ln" x1="320" y1="90" x2="320" y2="180" marker-start="url(#m30)" marker-end="url(#m30)"/><text class="an c4" x="328" y="140">h (submerso)</text><text class="an mut" x="40" y="80">superfície da água</text><text class="an mut" x="230" y="24">área da seção S</text></svg></figure><p>Uma boia cilíndrica vertical, de seção <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span> e massa <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span>, flutua em água de densidade <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\rho</annotation></semantics></math></span> com altura submersa <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> no equilíbrio. (a) Mostre que, ao afundá-la de <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span> além do equilíbrio, a força resultante é <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>ρ</mi><mi>g</mi><mi>S</mi><mtext> </mtext><mi>y</mi></mrow><annotation encoding="application/x-tex">-\rho g S\,y</annotation></semantics></math></span>. (b) Mostre que a frequência natural vertical é <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><msqrt><mrow><mi>g</mi><mi mathvariant="normal">/</mi><mi>h</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\omega_0 = \sqrt{g/h}</annotation></semantics></math></span>. (c) Calcule o período para <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0,50</mn></mrow><annotation encoding="application/x-tex">h = 0{,}50</annotation></semantics></math></span> m. Despreze a massa de água arrastada.</p><!--/enun-->
-<details><summary>Gabarito</summary><div class="sol">
-<p class="ans-short">(a) empuxo extra ρgSy (b) ω₀ = √(ρgS/m) = √(g/h) (c) 1,42 s</p>
-<p>(a) No equilíbrio, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mi>g</mi><mi>S</mi><mi>h</mi><mo>=</mo><mi>m</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">\rho g S h = mg</annotation></semantics></math></span>. Afundando <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>, o empuxo cresce <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mi>g</mi><mi>S</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\rho g S y</annotation></semantics></math></span>, e a resultante é <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>ρ</mi><mi>g</mi><mi>S</mi><mtext> </mtext><mi>y</mi></mrow><annotation encoding="application/x-tex">-\rho g S\,y</annotation></semantics></math></span>: uma “mola” de rigidez <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>ρ</mi><mi>g</mi><mi>S</mi></mrow><annotation encoding="application/x-tex">k = \rho g S</annotation></semantics></math></span>.</p>
+<p>Verificação: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3,61</mn><mi mathvariant="normal">sen</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo>−</mo><mn>2,16</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>3,0</mn></mrow><annotation encoding="application/x-tex">3{,}61\operatorname{sen}(-2{,}16) = -3{,}0</annotation></semantics></math></span> cm e <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3,61</mn><mo>×</mo><mn>20</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo>−</mo><mn>2,16</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">3{,}61 \times 20\cos(-2{,}16) = -40</annotation></semantics></math></span> cm/s.</p></div>
+</article>
+<article class="exq" id="ex-02-5" data-aula="2" data-fonte="novo">
+<div class="k"><b>2.5</b><span class="src novo">Novo</span><span class="lvl l2">intermediário</span><span>instrumentação</span></div>
+<div class="enun"><p>Em órbita não se pode usar balança comum. Astronautas medem a própria massa sentando numa cadeira de 10,0 kg presa a molas de rigidez total 600 N/m e cronometrando a oscilação. Se o período medido é 2,10 s, (a) qual é a massa do astronauta? (b) Um erro de 1 % no período produz que erro na massa?</p></div>
+<div class="btns no-print"><button type="button" data-show="resp" aria-pressed="false">Ver resposta</button><button type="button" data-show="sol" aria-pressed="false">Ver resolução</button></div>
+<div class="resp"><b class="t">Resposta</b><p>(a) 57,0 kg (b) cerca de 2 %</p></div>
+<div class="sol"><b class="t">Resolução</b><p>(a) <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mi>k</mi><msup><mi>T</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mo>=</mo><mn>600</mn><mo>×</mo><msup><mn>2,10</mn><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>39,48</mn><mo>=</mo><mn>67,0</mn></mrow><annotation encoding="application/x-tex">m_{total} = kT^2/(4\pi^2) = 600 \times 2{,}10^2/39{,}48 = 67{,}0</annotation></semantics></math></span> kg; descontando a cadeira, 57,0 kg.</p>
+<p>(b) <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>∝</mo><msup><mi>T</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">m \propto T^2</annotation></semantics></math></span>, então <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>m</mi><mi mathvariant="normal">/</mi><mi>m</mi><mo>≈</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi><mi mathvariant="normal">/</mi><mi>T</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\Delta m/m \approx 2\,\Delta T/T = 2</annotation></semantics></math></span> %. Por isso se medem vários ciclos.</p></div>
+</article>
+<article class="exq" id="ex-02-6" data-aula="2" data-fonte="novo">
+<div class="k"><b>2.6</b><span class="src novo">Novo</span><span class="lvl l2">intermediário</span><span>processos industriais</span></div>
+<div class="enun"><p>Uma peneira vibratória oscila verticalmente em MHS com amplitude de 3,0 mm. Os grãos sobre ela deixam de acompanhar a tela (“descolam”) quando a aceleração para baixo da tela supera <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span>. Qual é a maior frequência em que os grãos ainda ficam apoiados o tempo todo?</p></div>
+<div class="btns no-print"><button type="button" data-show="resp" aria-pressed="false">Ver resposta</button><button type="button" data-show="sol" aria-pressed="false">Ver resolução</button></div>
+<div class="resp"><b class="t">Resposta</b><p>9,1 Hz</p></div>
+<div class="sol"><b class="t">Resolução</b><p>O grão só é puxado para baixo pelo peso, então a tela não pode acelerar para baixo mais que <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><mo>≤</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">A\omega_0^2 \le g</annotation></semantics></math></span>. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>≤</mo><msqrt><mrow><mn>9,81</mn><mi mathvariant="normal">/</mi><mn>0,0030</mn></mrow></msqrt><mo>=</mo><mn>57,2</mn></mrow><annotation encoding="application/x-tex">\omega_0 \le \sqrt{9{,}81/0{,}0030} = 57{,}2</annotation></semantics></math></span> rad/s, ou <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>≤</mo><mn>9,1</mn></mrow><annotation encoding="application/x-tex">f \le 9{,}1</annotation></semantics></math></span> Hz. Acima disso os grãos saltam, o que em peneiramento é justamente o efeito desejado.</p></div>
+</article>
+<article class="exq" id="ex-02-7" data-aula="2" data-fonte="novo">
+<div class="k"><b>2.7</b><span class="src novo">Novo</span><span class="lvl l3">desafio</span><span>naval e offshore</span></div>
+<div class="enun"><figure><svg viewBox="0 0 520 220" role="img" aria-label="Boia cilíndrica flutuando" class="diag"><defs><marker id="m30" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs><rect class="water" x="20" y="90" width="480" height="120"/><line class="c1 ln" x1="20" y1="90" x2="500" y2="90"/><rect class="blk" x="220" y="30" width="80" height="150" rx="4"/><line class="c4 ln" x1="320" y1="90" x2="320" y2="180" marker-start="url(#m30)" marker-end="url(#m30)"/><text class="an c4" x="328" y="140">h (submerso)</text><text class="an mut" x="40" y="80">superfície da água</text><text class="an mut" x="230" y="24">área da seção S</text></svg></figure><p>Uma boia cilíndrica vertical, de seção <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span> e massa <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span>, flutua em água de densidade <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\rho</annotation></semantics></math></span> com altura submersa <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> no equilíbrio. (a) Mostre que, ao afundá-la de <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span> além do equilíbrio, a força resultante é <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>ρ</mi><mi>g</mi><mi>S</mi><mtext> </mtext><mi>y</mi></mrow><annotation encoding="application/x-tex">-\rho g S\,y</annotation></semantics></math></span>. (b) Mostre que a frequência natural vertical é <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><msqrt><mrow><mi>g</mi><mi mathvariant="normal">/</mi><mi>h</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\omega_0 = \sqrt{g/h}</annotation></semantics></math></span>. (c) Calcule o período para <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0,50</mn></mrow><annotation encoding="application/x-tex">h = 0{,}50</annotation></semantics></math></span> m. Despreze a massa de água arrastada.</p></div>
+<div class="btns no-print"><button type="button" data-show="resp" aria-pressed="false">Ver resposta</button><button type="button" data-show="sol" aria-pressed="false">Ver resolução</button></div>
+<div class="resp"><b class="t">Resposta</b><p>(a) empuxo extra ρgSy (b) ω₀ = √(ρgS/m) = √(g/h) (c) 1,42 s</p></div>
+<div class="sol"><b class="t">Resolução</b><p>(a) No equilíbrio, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mi>g</mi><mi>S</mi><mi>h</mi><mo>=</mo><mi>m</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">\rho g S h = mg</annotation></semantics></math></span>. Afundando <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>, o empuxo cresce <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mi>g</mi><mi>S</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\rho g S y</annotation></semantics></math></span>, e a resultante é <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>ρ</mi><mi>g</mi><mi>S</mi><mtext> </mtext><mi>y</mi></mrow><annotation encoding="application/x-tex">-\rho g S\,y</annotation></semantics></math></span>: uma “mola” de rigidez <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>ρ</mi><mi>g</mi><mi>S</mi></mrow><annotation encoding="application/x-tex">k = \rho g S</annotation></semantics></math></span>.</p>
 <p>(b) <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><msqrt><mrow><mi>k</mi><mi mathvariant="normal">/</mi><mi>m</mi></mrow></msqrt><mo>=</mo><msqrt><mrow><mi>ρ</mi><mi>g</mi><mi>S</mi><mi mathvariant="normal">/</mi><mi>m</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\omega_0 = \sqrt{k/m} = \sqrt{\rho g S/m}</annotation></semantics></math></span>; como <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>ρ</mi><mi>S</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">m = \rho S h</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><msqrt><mrow><mi>g</mi><mi mathvariant="normal">/</mi><mi>h</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\omega_0 = \sqrt{g/h}</annotation></semantics></math></span>, a mesma forma da mola vertical com <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">\delta = h</annotation></semantics></math></span>.</p>
-<p>(c) <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mrow><mn>0,50</mn><mi mathvariant="normal">/</mi><mn>9,81</mn></mrow></msqrt><mo>=</mo><mn>1,42</mn></mrow><annotation encoding="application/x-tex">T = 2\pi\sqrt{0{,}50/9{,}81} = 1{,}42</annotation></semantics></math></span> s.</p>
-</div></details></article>
-</div>
-</div></section>
+<p>(c) <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mrow><mn>0,50</mn><mi mathvariant="normal">/</mi><mn>9,81</mn></mrow></msqrt><mo>=</mo><mn>1,42</mn></mrow><annotation encoding="application/x-tex">T = 2\pi\sqrt{0{,}50/9{,}81} = 1{,}42</annotation></semantics></math></span> s.</p></div>
+</article>
+<article class="exq" id="ex-02-8" data-aula="2" data-fonte="livro">
+<div class="k"><b>2.8</b><span class="src livro">Young &amp;amp; Freedman, Física II, 14ª ed. · 13.7</span></div>
+<div class="enun"><p>Enunciado e figuras no livro: <b>Young &amp;amp; Freedman, Física II, 14ª ed. · 13.7</b>.</p></div>
+<div class="btns no-print"><button type="button" data-show="resp" aria-pressed="false">Ver resposta</button><button type="button" data-show="sol" aria-pressed="false">Ver resolução</button></div>
+<div class="resp"><b class="t">Resposta</b><p>(a) 0,80 s (b) 1,25 Hz (c) 7,85 rad/s (d) 3,0 cm (e) 148 N/m</p></div>
+<div class="sol"><b class="t">Resolução</b><p>Lidos do gráfico: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>0,80</mn></mrow><annotation encoding="application/x-tex">T = 0{,}80</annotation></semantics></math></span> s e <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>3,0</mn></mrow><annotation encoding="application/x-tex">A = 3{,}0</annotation></semantics></math></span> cm. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn><mi>π</mi><mi mathvariant="normal">/</mi><mn>0,80</mn><mo>=</mo><mn>7,85</mn></mrow><annotation encoding="application/x-tex">\omega_0 = 2\pi/0{,}80 = 7{,}85</annotation></semantics></math></span> rad/s e <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>m</mi><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><mo>=</mo><mn>2,40</mn><mo>×</mo><msup><mn>7,85</mn><mn>2</mn></msup><mo>=</mo><mn>148</mn></mrow><annotation encoding="application/x-tex">k = m\omega_0^2 = 2{,}40 \times 7{,}85^2 = 148</annotation></semantics></math></span> N/m.</p></div>
+</article>
+<article class="exq" id="ex-02-9" data-aula="2" data-fonte="livro">
+<div class="k"><b>2.9</b><span class="src livro">Young &amp;amp; Freedman, Física II, 14ª ed. · 13.13</span></div>
+<div class="enun"><p>Enunciado e figuras no livro: <b>Young &amp;amp; Freedman, Física II, 14ª ed. · 13.13</b>.</p></div>
+<div class="btns no-print"><button type="button" data-show="resp" aria-pressed="false">Ver resposta</button><button type="button" data-show="sol" aria-pressed="false">Ver resolução</button></div>
+<div class="resp"><b class="t">Resposta</b><p>(a) 0,980 m (b) θ₀ = π rad (no livro, com cosseno: φ₀ = π/2) (c) x = −0,980 sen(12,2 t) m</p></div>
+<div class="sol"><b class="t">Resolução</b><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><msqrt><mrow><mn>300</mn><mi mathvariant="normal">/</mi><mn>2,00</mn></mrow></msqrt><mo>=</mo><mn>12,2</mn></mrow><annotation encoding="application/x-tex">\omega_0 = \sqrt{300/2{,}00} = 12{,}2</annotation></semantics></math></span> rad/s. Com <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x_0 = 0</annotation></semantics></math></span>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi mathvariant="normal">∣</mi><msub><mi>v</mi><mn>0</mn></msub><mi mathvariant="normal">∣</mi><mi mathvariant="normal">/</mi><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mn>12,0</mn><mi mathvariant="normal">/</mi><mn>12,2</mn><mo>=</mo><mn>0,980</mn></mrow><annotation encoding="application/x-tex">A = |v_0|/\omega_0 = 12{,}0/12{,}2 = 0{,}980</annotation></semantics></math></span> m.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">sen</mi><mo>⁡</mo><msub><mi>θ</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\operatorname{sen}\theta_0 = 0</annotation></semantics></math></span> e <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>cos</mi><mo>⁡</mo><msub><mi>θ</mi><mn>0</mn></msub><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>A</mi><msub><mi>ω</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\cos\theta_0 = v_0/(A\omega_0) = -1</annotation></semantics></math></span>, logo <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>0</mn></msub><mo>=</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">\theta_0 = \pi</annotation></semantics></math></span>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0,980</mn><mi mathvariant="normal">sen</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>12,2</mn><mi>t</mi><mo>+</mo><mi>π</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>0,980</mn><mi mathvariant="normal">sen</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>12,2</mn><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x = 0{,}980\operatorname{sen}(12{,}2t + \pi) = -0{,}980\operatorname{sen}(12{,}2t)</annotation></semantics></math></span> m.</p></div>
+</article>
+<article class="exq" id="ex-02-10" data-aula="2" data-fonte="livro">
+<div class="k"><b>2.10</b><span class="src livro">Young &amp;amp; Freedman, Física II, 14ª ed. · 13.15</span></div>
+<div class="enun"><p>Enunciado e figuras no livro: <b>Young &amp;amp; Freedman, Física II, 14ª ed. · 13.15</b>.</p></div>
+<div class="btns no-print"><button type="button" data-show="resp" aria-pressed="false">Ver resposta</button><button type="button" data-show="sol" aria-pressed="false">Ver resolução</button></div>
+<div class="resp"><b class="t">Resposta</b><p>(a) −2,71 m/s² (b) x = 1,46 sen(15,7t + 2,29) cm; v = 22,9 cos(15,7t + 2,29) cm/s; a = −359 sen(15,7t + 2,29) cm/s²</p></div>
+<div class="sol"><b class="t">Resolução</b><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mn>15,7</mn></mrow><annotation encoding="application/x-tex">\omega_0 = 15{,}7</annotation></semantics></math></span> rad/s; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>2,71</mn></mrow><annotation encoding="application/x-tex">a(0) = -\omega_0^2 x_0 = -2{,}71</annotation></semantics></math></span> m/s². <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msqrt><mrow><msup><mn>1,1</mn><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>15</mn><mi mathvariant="normal">/</mi><mn>15,7</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>1,46</mn></mrow><annotation encoding="application/x-tex">A = \sqrt{1{,}1^2 + (15/15{,}7)^2} = 1{,}46</annotation></semantics></math></span> cm.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">sen</mi><mo>⁡</mo><msub><mi>θ</mi><mn>0</mn></msub><mo>=</mo><mo>+</mo></mrow><annotation encoding="application/x-tex">\operatorname{sen}\theta_0 = +</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>cos</mi><mo>⁡</mo><msub><mi>θ</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo></mrow><annotation encoding="application/x-tex">\cos\theta_0 = -</annotation></semantics></math></span>: segundo quadrante. A calculadora dá <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">arctg</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>15,7</mn><mo>×</mo><mn>1,1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mo>−</mo><mn>15</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>0,856</mn></mrow><annotation encoding="application/x-tex">\operatorname{arctg}(15{,}7 \times 1{,}1 / (-15)) = -0{,}856</annotation></semantics></math></span>; somando <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math></span>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>0</mn></msub><mo>=</mo><mn>2,29</mn></mrow><annotation encoding="application/x-tex">\theta_0 = 2{,}29</annotation></semantics></math></span> rad. No livro, com cosseno, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>0</mn></msub><mo>=</mo><msub><mi>θ</mi><mn>0</mn></msub><mo>−</mo><mi>π</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>0,715</mn></mrow><annotation encoding="application/x-tex">\phi_0 = \theta_0 - \pi/2 = 0{,}715</annotation></semantics></math></span> rad. Compare com o Exemplo 5 da aula, onde <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v_0 \gt 0</annotation></semantics></math></span>.</p></div>
+</article>
+<article class="exq" id="ex-02-11" data-aula="2" data-fonte="livro">
+<div class="k"><b>2.11</b><span class="src livro">Young &amp;amp; Freedman, Física II, 14ª ed. · 13.19</span></div>
+<div class="enun"><p>Enunciado e figuras no livro: <b>Young &amp;amp; Freedman, Física II, 14ª ed. · 13.19</b>.</p></div>
+<div class="btns no-print"><button type="button" data-show="resp" aria-pressed="false">Ver resposta</button><button type="button" data-show="sol" aria-pressed="false">Ver resolução</button></div>
+<div class="resp"><b class="t">Resposta</b><p>(a) 0,253 kg (b) 1,21 cm (c) 3,03 N</p></div>
+<div class="sol"><b class="t">Resolução</b><p>Do gráfico: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>0,20</mn></mrow><annotation encoding="application/x-tex">T = 0{,}20</annotation></semantics></math></span> s e <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>m</mi><mover accent="true"><mi>a</mi><mo>ˊ</mo></mover><mi>x</mi></mrow></msub><mo>=</mo><mn>12,0</mn></mrow><annotation encoding="application/x-tex">a_{máx} = 12{,}0</annotation></semantics></math></span> m/s². <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn><mi>π</mi><mi mathvariant="normal">/</mi><mi>T</mi><mo>=</mo><mn>31,4</mn></mrow><annotation encoding="application/x-tex">\omega_0 = 2\pi/T = 31{,}4</annotation></semantics></math></span> rad/s; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>k</mi><mi mathvariant="normal">/</mi><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><mo>=</mo><mn>250</mn><mi mathvariant="normal">/</mi><msup><mn>31,4</mn><mn>2</mn></msup><mo>=</mo><mn>0,253</mn></mrow><annotation encoding="application/x-tex">m = k/\omega_0^2 = 250/31{,}4^2 = 0{,}253</annotation></semantics></math></span> kg; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msub><mi>a</mi><mrow><mi>m</mi><mover accent="true"><mi>a</mi><mo>ˊ</mo></mover><mi>x</mi></mrow></msub><mi mathvariant="normal">/</mi><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><mo>=</mo><mn>1,21</mn></mrow><annotation encoding="application/x-tex">A = a_{máx}/\omega_0^2 = 1{,}21</annotation></semantics></math></span> cm; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>m</mi><mover accent="true"><mi>a</mi><mo>ˊ</mo></mover><mi>x</mi></mrow></msub><mo>=</mo><mi>k</mi><mi>A</mi><mo>=</mo><mn>3,03</mn></mrow><annotation encoding="application/x-tex">F_{máx} = kA = 3{,}03</annotation></semantics></math></span> N.</p></div>
+</article>
+<article class="exq" id="ex-02-12" data-aula="2" data-fonte="livro">
+<div class="k"><b>2.12</b><span class="src livro">Young &amp;amp; Freedman, Física II, 14ª ed. · 13.21</span></div>
+<div class="enun"><p>Enunciado e figuras no livro: <b>Young &amp;amp; Freedman, Física II, 14ª ed. · 13.21</b>.</p></div>
+<div class="btns no-print"><button type="button" data-show="resp" aria-pressed="false">Ver resposta</button><button type="button" data-show="sol" aria-pressed="false">Ver resolução</button></div>
+<div class="resp"><b class="t">Resposta</b><p>(a) 1,51 s (b) 26,0 N/m (c) 30,8 cm/s (d) 1,92 N (e) −1,25 cm; −30,3 cm/s; +0,216 m/s² (f) +0,324 N</p></div>
+<div class="sol"><b class="t">Resolução</b><p>Na convenção seno: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>7,40</mn><mi mathvariant="normal">sen</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>4,16</mn><mi>t</mi><mo>−</mo><mn>0,849</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x = 7{,}40\operatorname{sen}(4{,}16t - 0{,}849)</annotation></semantics></math></span> cm. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi mathvariant="normal">/</mi><mn>4,16</mn></mrow><annotation encoding="application/x-tex">T = 2\pi/4{,}16</annotation></semantics></math></span>; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>m</mi><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">k = m\omega_0^2</annotation></semantics></math></span>; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>m</mi><mover accent="true"><mi>a</mi><mo>ˊ</mo></mover><mi>x</mi></mrow></msub><mo>=</mo><mi>A</mi><msub><mi>ω</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">v_{máx} = A\omega_0</annotation></semantics></math></span>; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>m</mi><mover accent="true"><mi>a</mi><mo>ˊ</mo></mover><mi>x</mi></mrow></msub><mo>=</mo><mi>k</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">F_{máx} = kA</annotation></semantics></math></span>. Em <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t = 1</annotation></semantics></math></span> s, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4,16</mn><mo>−</mo><mn>0,849</mn><mo>=</mo><mn>3,31</mn></mrow><annotation encoding="application/x-tex">4{,}16 - 0{,}849 = 3{,}31</annotation></semantics></math></span> rad: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>7,40</mn><mi mathvariant="normal">sen</mi><mo>⁡</mo><mn>3,31</mn><mo>=</mo><mo>−</mo><mn>1,25</mn></mrow><annotation encoding="application/x-tex">x = 7{,}40\operatorname{sen}3{,}31 = -1{,}25</annotation></semantics></math></span> cm, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>30,8</mn><mi>cos</mi><mo>⁡</mo><mn>3,31</mn><mo>=</mo><mo>−</mo><mn>30,3</mn></mrow><annotation encoding="application/x-tex">v = 30{,}8\cos 3{,}31 = -30{,}3</annotation></semantics></math></span> cm/s, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mo>−</mo><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><mi>x</mi><mo>=</mo><mn>0,216</mn></mrow><annotation encoding="application/x-tex">a = -\omega_0^2 x = 0{,}216</annotation></semantics></math></span> m/s², <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mo>−</mo><mi>k</mi><mi>x</mi><mo>=</mo><mn>0,324</mn></mrow><annotation encoding="application/x-tex">F = -kx = 0{,}324</annotation></semantics></math></span> N.</p></div>
+</article>
+<article class="exq" id="ex-02-13" data-aula="2" data-fonte="livro">
+<div class="k"><b>2.13</b><span class="src livro">Young &amp;amp; Freedman, Física II, 14ª ed. · 13.89</span></div>
+<div class="enun"><p>Enunciado e figuras no livro: <b>Young &amp;amp; Freedman, Física II, 14ª ed. · 13.89</b>.</p></div>
+<div class="btns no-print"><button type="button" data-show="resp" aria-pressed="false">Ver resposta</button><button type="button" data-show="sol" aria-pressed="false">Ver resolução</button></div>
+<div class="resp"><b class="t">Resposta</b><p>(a) 1,60 s (b) 0,625 Hz (c) 3,93 rad/s (d) 5,1 cm (e) 79 cm/s² (f) 4,9 kg; instantes: onde v = 0 no gráfico</p></div>
+<div class="sol"><b class="t">Resolução</b><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msub><mi>v</mi><mrow><mi>m</mi><mover accent="true"><mi>a</mi><mo>ˊ</mo></mover><mi>x</mi></mrow></msub><mi mathvariant="normal">/</mi><msub><mi>ω</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">A = v_{máx}/\omega_0</annotation></semantics></math></span> com <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>m</mi><mover accent="true"><mi>a</mi><mo>ˊ</mo></mover><mi>x</mi></mrow></msub><mo>≈</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">v_{máx} \approx 20</annotation></semantics></math></span> cm/s lido no gráfico; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>m</mi><mover accent="true"><mi>a</mi><mo>ˊ</mo></mover><mi>x</mi></mrow></msub><mo>=</mo><mi>A</mi><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">a_{máx} = A\omega_0^2</annotation></semantics></math></span>; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>k</mi><mi mathvariant="normal">/</mi><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><mo>=</mo><mn>75</mn><mi mathvariant="normal">/</mi><msup><mn>3,93</mn><mn>2</mn></msup><mo>=</mo><mn>4,9</mn></mrow><annotation encoding="application/x-tex">m = k/\omega_0^2 = 75/3{,}93^2 = 4{,}9</annotation></semantics></math></span> kg. Os extremos (e a aceleração máxima) acontecem quando <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v = 0</annotation></semantics></math></span>, separados de <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>0,80</mn></mrow><annotation encoding="application/x-tex">T/2 = 0{,}80</annotation></semantics></math></span> s.</p>
+<p class="note fix">A lista antiga dá os instantes 0,4 s, 1,2 s e 1,8 s; com <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>1,6</mn></mrow><annotation encoding="application/x-tex">T = 1{,}6</annotation></semantics></math></span> s, o terceiro deveria ser 2,0 s. Vale conferir no gráfico do livro.</p></div>
+</article></div><p class="no-print"><a href="exercicios.html?aula=2">Ver todos os exercícios do curso →</a></p></div></section>
 </main><style>
 /* ---------- apostila A4 ---------- */
 .ap-tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:22px max(16px,3vw) 0}
@@ -834,14 +842,26 @@ a.btn.primary{background:var(--signal);color:var(--panel);border-color:var(--sig
 .slide .cols{grid-template-columns:repeat(4,minmax(0,1fr))}
 .slide .ans{font-family:var(--f-mono);font-size:.85em;color:#1F7F48}
 /* ---------- impressão ---------- */
-@page{size:A4;margin:0}
 @media print{
-  body{background:#fff!important}
-  .bar,.tab:not(#apostila),.ap-tools{display:none!important}
-  #apostila{display:block!important}
+  body{background:#fff!important;color:#13202A}
+  .bar,.pager,.no-print{display:none!important}
+  body.print-ap .tab:not(#apostila),body.print-ap .ap-tools{display:none!important}
+  body.print-ap #apostila{display:block!important}
   .sheets{zoom:1!important;padding:0;gap:0}
   .sheet{box-shadow:none;break-after:page;margin:0}
+  body.print-ex .tab:not(#exercicios),body.print-ex .exintro,body.print-ex .extools{display:none!important}
+  body.print-ex #exercicios{display:block!important}
+  body.print-ex .exq{break-inside:avoid;border:0;border-bottom:.6pt solid #C6D0D7;border-radius:0;padding:8pt 0;box-shadow:none}
+  body.print-ex .exq .btns{display:none!important}
+  body.print-ex .exq .resp,body.print-ex .exq .sol{display:none!important}
+  body.pm-resp .exq .resp,body.pm-full .exq .resp,body.pm-full .exq .sol{display:block!important}
+  body.print-ex .exgroup>h2{break-after:avoid}
+  body.print-ex .exq[hidden],body.print-ex .exgroup[hidden]{display:none!important}
+  body.print-page .wrap{padding:0;max-width:none}
 }
+@page{size:A4;margin:14mm}
+@page apo{size:A4;margin:0}
+.sheet{page:apo}
 </style>
 
 <script>
@@ -904,9 +924,11 @@ function chip(parent){ const s=document.createElement('span'); s.className='chip
 
 
 /* ================= abas ================= */
-const TABS=['conteudo','apostila','slides','livro','novos'];
+const TABS=['conteudo','apostila','slides','exercicios'];
+const hasTabs=!!document.querySelector('.tab');
 let active=null, paginated=false;
 function showTab(id){
+  if(!hasTabs){ active=document.querySelector('main'); active.querySelectorAll('.sim[data-sim]').forEach(mountSim); return; }
   if(!TABS.includes(id)) id='conteudo';
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===id));
   document.querySelectorAll('.tabs a').forEach(a=>{ if(a.getAttribute('href')==='#'+id) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
@@ -915,6 +937,34 @@ function showTab(id){
   if(id==='apostila'&&!paginated){ paginated=true; (document.fonts?document.fonts.ready:Promise.resolve()).then(paginate); }
   if(id==='slides') updCount();
 }
+const gotoSel=document.getElementById('goto');
+if(gotoSel) gotoSel.addEventListener('change',()=>{ if(gotoSel.value) location.href=gotoSel.value; });
+
+/* ================= exercícios: resposta, resolução, filtros e impressão ================= */
+document.querySelectorAll('.exq').forEach(ex=>{
+  ex.querySelectorAll('[data-show]').forEach(b=>b.addEventListener('click',()=>{ const k=b.dataset.show; const on=ex.classList.toggle('show-'+k); b.setAttribute('aria-pressed',on); b.textContent=(on?'Ocultar ':'Ver ')+(k==='resp'?'resposta':'resolução'); }));
+});
+function doPrint(cls){
+  const go=()=>{ document.body.classList.add(...cls); const clean=()=>{ document.body.classList.remove(...cls); window.removeEventListener('afterprint',clean); }; window.addEventListener('afterprint',clean);
+    try{ window.print(); }catch(e){ clean(); const m=document.querySelector('.printmsg'); if(m) m.hidden=false; } };
+  go();
+}
+document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>{
+  const mode=b.dataset.print;
+  if(mode==='page') return doPrint(['print-page']);
+  doPrint(['print-ex','pm-'+mode]);
+}));
+const fAula=document.getElementById('fAula'), fFonte=document.getElementById('fFonte');
+function applyFilter(){
+  const a=fAula?fAula.value:'', f=fFonte?fFonte.value:'';
+  let n=0; document.querySelectorAll('.exgroup').forEach(g=>{ const showG=!a||g.dataset.aula===a; let k=0;
+    g.querySelectorAll('.exq').forEach(ex=>{ const ok=showG&&(!f||ex.dataset.fonte===f); ex.hidden=!ok; if(ok) k++; });
+    g.hidden=k===0; n+=k; });
+  const c=document.getElementById('fCount'); if(c) c.textContent=n+' exercício'+(n===1?'':'s');
+}
+if(fAula){ fAula.addEventListener('change',applyFilter); fFonte.addEventListener('change',applyFilter);
+  const h=new URLSearchParams(location.search).get('aula'); if(h&&[...fAula.options].some(o=>o.value===h)) fAula.value=h; applyFilter(); }
+
 window.addEventListener('hashchange',()=>{ showTab(location.hash.slice(1)); window.scrollTo(0,0); });
 
 /* ================= apostila: paginação ================= */
@@ -940,7 +990,7 @@ function paginate(){
 }
 
 const apPrint=document.getElementById('apPrint');
-if(apPrint) apPrint.addEventListener('click',()=>{ const go=()=>{ try{ window.print(); }catch(e){ document.getElementById('apMsg').hidden=false; } };
+if(apPrint) apPrint.addEventListener('click',()=>{ const go=()=>doPrint(['print-ap']);
   if(!paginated){ paginated=true; (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{ paginate(); setTimeout(go,100); }); } else go(); });
 
 /* ================= slides ================= */
@@ -1138,6 +1188,308 @@ SIMS.poco=function(el){
     a2.clip(); plotPts(ctx,a2,S.hist.map(q=>[q[0],q[2]]),C.excite,1.6); plotPts(ctx,a2,S.hist.map(q=>[q[0],q[1]]),C.signal,2.3); a2.unclip();
   }};
 };
+
+function freeResp(wn,z,x0,v0){
+  if(z<1-1e-6){ const wd=wn*Math.sqrt(1-z*z), B=(v0+z*wn*x0)/wd; return t=>Math.exp(-z*wn*t)*(x0*Math.cos(wd*t)+B*Math.sin(wd*t)); }
+  if(z<=1+1e-6){ return t=>(x0+(v0+wn*x0)*t)*Math.exp(-wn*t); }
+  const q=wn*Math.sqrt(z*z-1), s1=-z*wn+q, s2=-z*wn-q, C1=(v0-s2*x0)/(s1-s2), C2=x0-C1; return t=>C1*Math.exp(s1*t)+C2*Math.exp(s2*t);
+}
+const ampFactor=(r,z)=>1/Math.sqrt((1-r*r)**2+(2*z*r)**2);
+const phaseLag=(r,z)=>Math.atan2(2*z*r,1-r*r);
+const TRf=(r,z)=>Math.sqrt(1+(2*z*r)**2)*ampFactor(r,z);
+
+/* ================= montagem de controles ================= */
+SIMS.molas=function(el){
+  const {controls,views}=scaffold(el,'Associação de molas','MHS');
+  const S={t:0};
+  const cfg=selectCtl(controls,{label:'Associação',value:'p',options:[['p','Paralelo'],['s','Série']]});
+  const k1=slider(controls,{label:'k₁',min:50,max:1000,step:10,value:300,fmt:v=>fmt(v,0)+' N/m'});
+  const k2=slider(controls,{label:'k₂',min:50,max:1000,step:10,value:600,fmt:v=>fmt(v,0)+' N/m'});
+  const m=slider(controls,{label:'Massa m',min:0.5,max:10,step:0.5,value:2,fmt:v=>fmt(v,1)+' kg'});
+  const ro=readouts(controls,[['k','k equivalente'],['f','fn'],['T','Tn']]);
+  const c1=canvas(views,'','Molas e massa oscilando');
+  return {canvases:[c1],frame(dt,C){
+    const par=cfg.v==='p', keq=par?k1.v+k2.v:1/(1/k1.v+1/k2.v), w=Math.sqrt(keq/m.v), f=w/TAU;
+    ro.k.textContent=fmt(keq,0)+' N/m'; ro.f.textContent=fmt(f,2)+' Hz'; ro.T.textContent=fmt(1/f,3)+' s';
+    if(!reduce) S.t+=dt; const x=Math.cos(w*S.t);
+    const {ctx,w:W,h:H}=fit(c1); const cx=W/2, top=24, eq=H*0.66, size=30+10*Math.cbrt(m.v), my=eq+x*H*0.07;
+    ground(ctx,cx-90,cx+90,top,C,true);
+    const lab=(t,x,y)=>{ ctx.fillStyle=C.muted; ctx.font=MONO; ctx.textAlign='left'; ctx.fillText(t,x,y); };
+    if(par){ drawSpring(ctx,cx-30,top,cx-30,my-size/2,8,10,C.signal); drawSpring(ctx,cx+30,top,cx+30,my-size/2,8,10,C.excite); lab('k₁',cx-62,(top+my)/2); lab('k₂',cx+44,(top+my)/2); block(ctx,cx,my,110,size,C,'m'); }
+    else { const mid=top+(my-size/2-top)*k2.v/(k1.v+k2.v); drawSpring(ctx,cx,top,cx,mid,5,10,C.signal); ctx.fillStyle=C.ink; ctx.fillRect(cx-12,mid-2,24,4); drawSpring(ctx,cx,mid,cx,my-size/2,5,10,C.excite); lab('k₁',cx+18,(top+mid)/2); lab('k₂',cx+18,(mid+my)/2-size/4); block(ctx,cx,my,70,size,C,'m'); }
+    ctx.fillStyle=C.muted; ctx.textAlign='center'; ctx.fillText('oscilando em fn (tempo real)',cx,H-10);
+  }};
+};
+
+/* 5 · pêndulo linear x não linear */
+SIMS.portico=function(el){
+  const {controls,views}=scaffold(el,'Pórtico de um pavimento','MHS');
+  const S={t:0};
+  const I=slider(controls,{label:'I de cada coluna',min:1,max:30,step:0.5,value:8,fmt:v=>fmt(v,1)+'·10⁻⁶ m⁴'});
+  const h=slider(controls,{label:'Altura h',min:2.5,max:6,step:0.1,value:3,fmt:v=>fmt(v,1)+' m'});
+  const m=slider(controls,{label:'Massa da laje',min:1000,max:20000,step:500,value:6000,fmt:v=>fmt(v,0)+' kg'});
+  const dm=slider(controls,{label:'Massa adicional',min:0,max:10000,step:500,value:0,fmt:v=>fmt(v,0)+' kg'});
+  const br=checkbox(controls,{label:'Contraventamento',value:false});
+  const kb=slider(controls,{label:'Rigidez do contraventamento',min:0.5,max:10,step:0.5,value:2,fmt:v=>fmt(v,1)+' MN/m'});
+  const ro=readouts(controls,[['kc','k colunas'],['k','k total'],['f','fn'],['T','Tn']]);
+  const c1=canvas(views,'','Pórtico oscilando');
+  return {canvases:[c1],frame(dt,C){
+    const E=200e9, kc=2*12*E*I.v*1e-6/h.v**3, k=kc+(br.v?kb.v*1e6:0), M=m.v+dm.v, w=Math.sqrt(k/M), f=w/TAU;
+    ro.kc.textContent=fmt(kc/1e6,2)+' MN/m'; ro.k.textContent=fmt(k/1e6,2)+' MN/m'; ro.f.textContent=fmt(f,2)+' Hz'; ro.T.textContent=fmt(1/f,3)+' s';
+    if(!reduce) S.t+=dt; const u=Math.sin(w*S.t);
+    const {ctx,w:W,h:H}=fit(c1); const base=H-30, span=Math.min(W*0.5,320), hp=Math.min(H-80,(h.v/6)*(H-80)+40), x0=W/2-span/2, x1=W/2+span/2, top=base-hp, d=u*span*0.08;
+    ground(ctx,x0-40,x1+40,base,C,false);
+    const col=(xb)=>{ ctx.strokeStyle=C.signal; ctx.lineWidth=4; ctx.beginPath(); for(let i=0;i<=20;i++){ const s=i/20, y=base-s*hp, x=xb+d*(3*s*s-2*s*s*s); i?ctx.lineTo(x,y):ctx.moveTo(x,y);} ctx.stroke(); };
+    col(x0); col(x1);
+    if(br.v){ ctx.strokeStyle=C.excite; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x0,base); ctx.lineTo(x1+d,top); ctx.moveTo(x1,base); ctx.lineTo(x0+d,top); ctx.stroke(); }
+    const th=12+Math.min(20,M/1500); ctx.fillStyle=C.panel; ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.fillRect(x0+d-14,top-th,span+28,th); ctx.strokeRect(x0+d-14,top-th,span+28,th);
+    if(dm.v>0){ const bw=20+dm.v/400; block(ctx,W/2+d,top-th-14,bw,24,C,''); }
+    ctx.fillStyle=C.muted; ctx.font=MONO; ctx.textAlign='center'; ctx.fillText('deslocamento exagerado · tempo real',W/2,H-8);
+  }};
+};
+
+/* 7 · amortecido (regimes) */
+SIMS.amortecido=function(el){
+  const {controls,views}=scaffold(el,'Regimes de amortecimento','MHA');
+  const S={t:0};
+  const fn=slider(controls,{label:'fn',min:0.3,max:2,step:0.05,value:1,fmt:v=>fmt(v,2)+' Hz'});
+  const z=slider(controls,{label:'ζ',min:0,max:3,step:0.01,value:0.15,fmt:v=>fmt(v,2)});
+  const ro=readouts(controls,[['wd','ωd'],['s','raízes (1/s)']]);
+  const ch=chip(controls);
+  const v2=row(views,'views two'); const c2=canvas(v2,'','Raízes no plano complexo'); const c1=canvas(v2,'','Resposta x(t)');
+  legend(views,[['--signal','ζ escolhido'],['--muted','ζ = 1 (referência)']]);
+  return {canvases:[c1,c2],frame(dt,C){
+    const wn=TAU*fn.v, Z=z.v; if(!reduce) S.t+=dt; const Tw=8; if(S.t>Tw) S.t=0;
+    let s1,s2,lab;
+    if(Z<1){ const wd=wn*Math.sqrt(1-Z*Z); ro.wd.textContent=fmt(wd,2)+' rad/s'; s1=[-Z*wn,wd]; s2=[-Z*wn,-wd]; ro.s.textContent=fmt(-Z*wn,2)+' ± '+fmt(wd,2)+'i'; lab=Z===0?['warn','sem amortecimento']:['info','subamortecido']; }
+    else { const q=wn*Math.sqrt(Z*Z-1); s1=[-Z*wn+q,0]; s2=[-Z*wn-q,0]; ro.wd.textContent='não oscila'; ro.s.textContent=fmt(s1[0],2)+' e '+fmt(s2[0],2); lab=Math.abs(Z-1)<0.01?['good','crítico']:['warn','superamortecido']; }
+    ch.set(lab[0],lab[1]);
+    let {ctx,w:W,h:H}=fit(c1); const ax=axes(ctx,W,H,{x0:0,x1:Tw,y0:-1.1,y1:1.1,xstep:1,ystep:0.5,yl:'x/x₀',xl:'t (s)'},C);
+    plotFn(ctx,ax,freeResp(wn,1,1,0),0,Tw,C.muted,1.5,[5,4]);
+    if(Z<1&&Z>0){ plotFn(ctx,ax,t=>Math.exp(-Z*wn*t),0,Tw,C.excite,1,[2,3]); plotFn(ctx,ax,t=>-Math.exp(-Z*wn*t),0,Tw,C.excite,1,[2,3]); }
+    const f=freeResp(wn,Z,1,0); plotFn(ctx,ax,f,0,Tw,C.signal,2.5,null,800); dot(ctx,ax.X(S.t),ax.Y(f(S.t)),5,C.signal);
+    ({ctx,w:W,h:H}=fit(c2)); const R=Math.max(wn*1.3, Z*wn*2.2+1);
+    const bx=axes(ctx,W,H,{x0:-R,x1:R*0.3,y0:-wn*1.3,y1:wn*1.3,yl:'Im',xl:'Re',l:40},C);
+    ctx.strokeStyle=C.line; ctx.setLineDash([3,3]); ctx.beginPath(); ctx.arc(bx.X(0),bx.Y(0),Math.abs(bx.X(wn)-bx.X(0)),Math.PI/2,1.5*Math.PI); ctx.stroke(); ctx.setLineDash([]);
+    [s1,s2].forEach(s=>{ const px=bx.X(s[0]),py=bx.Y(s[1]); ctx.strokeStyle=C.crit; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(px-6,py-6); ctx.lineTo(px+6,py+6); ctx.moveTo(px+6,py-6); ctx.lineTo(px-6,py+6); ctx.stroke(); });
+  }};
+};
+
+/* 8 · retroanálise */
+SIMS.retroanalise=function(el){
+  const {controls,views}=scaffold(el,'Retroanálise de um registro','MHA');
+  const S={}; let reveal=false;
+  function novo(){ S.fn=0.8+Math.random()*1.7; S.z=0.01+Math.random()*0.07; S.A=30+Math.random()*30; S.pts=[]; const wn=TAU*S.fn, f=freeResp(wn,S.z,S.A,0); for(let t=0;t<=8;t+=1/30){ S.pts.push([t,f(t)+(Math.random()-0.5)*1.2]); } reveal=false; ro.real.textContent='?'; }
+  const gf=slider(controls,{label:'Seu palpite fn',min:0.5,max:3,step:0.01,value:1.5,fmt:v=>fmt(v,2)+' Hz'});
+  const gz=slider(controls,{label:'Seu palpite ζ',min:0,max:0.1,step:0.001,value:0.03,fmt:v=>fmt(v*100,1)+' %'});
+  const ro=readouts(controls,[['err','erro RMS'],['real','valores reais']]);
+  buttons(controls,[{label:'Revelar',primary:true,on:()=>{reveal=true;}},{label:'Novo registro',on:()=>novo()}]);
+  const c1=canvas(views,'','Registro medido e modelo'); legend(views,[['--ink','medição (30 quadros/s)'],['--excite','modelo com seu palpite']]);
+  novo();
+  return {canvases:[c1],frame(dt,C){
+    const f=freeResp(TAU*gf.v,gz.v,S.A,0); let e=0; S.pts.forEach(p=>{ e+=(p[1]-f(p[0]))**2; }); e=Math.sqrt(e/S.pts.length);
+    ro.err.textContent=fmt(e,1)+' mm'; if(reveal) ro.real.textContent=fmt(S.fn,2)+' Hz · '+fmt(S.z*100,1)+' %';
+    const {ctx,w:W,h:H}=fit(c1); const ym=Math.ceil(S.A/10)*10+10;
+    const ax=axes(ctx,W,H,{x0:0,x1:8,y0:-ym,y1:ym,xstep:0.5,ystep:10,yl:'x (mm)',xl:'t (s)'},C);
+    ctx.fillStyle=C.ink; S.pts.forEach(p=>{ ctx.fillRect(ax.X(p[0])-1.5,ax.Y(p[1])-1.5,3,3); });
+    plotFn(ctx,ax,f,0,8,C.excite,1.8,null,800);
+  }};
+};
+
+/* 9 · acomodação */
+const tsCache={};
+function settleNorm(z){ // tempo de acomodação 2% normalizado (ts·ωn), resposta livre a partir do repouso
+  const key=z.toFixed(3); if(tsCache[key]!==undefined) return tsCache[key];
+  const f=freeResp(1,z,1,0); let last=0; const tmax=Math.max(60,12/Math.max(z,0.02)*(z>1?2*z*z:1)); const dtt=tmax/20000;
+  for(let t=0;t<=tmax;t+=dtt){ if(Math.abs(f(t))>0.02) last=t; }
+  return tsCache[key]=last;
+}
+SIMS.acomodacao=function(el){
+  const {controls,views}=scaffold(el,'Ultrapassagem e tempo de acomodação','MHA');
+  const fn=slider(controls,{label:'fn',min:0.2,max:2,step:0.05,value:0.5,fmt:v=>fmt(v,2)+' Hz'});
+  const z=slider(controls,{label:'ζ',min:0.05,max:3,step:0.01,value:0.3,fmt:v=>fmt(v,2)});
+  const ro=readouts(controls,[['mp','ultrapassagem'],['ts','ts medido (2%)'],['ta','4/ζωn']]);
+  const c1=canvas(views,'','Retorno ao equilíbrio'); const c2=canvas(views,'short','Tempo de acomodação em função de ζ');
+  let curve=null;
+  return {canvases:[c1,c2],frame(dt,C){
+    const wn=TAU*fn.v, Z=z.v, f=freeResp(wn,Z,1,0), tsN=settleNorm(Z), ts=tsN/wn;
+    const mp=Z<1?Math.exp(-Math.PI*Z/Math.sqrt(1-Z*Z)):0;
+    ro.mp.textContent=fmt(mp*100,1)+' %'; ro.ts.textContent=fmt(ts,2)+' s'; ro.ta.textContent=Z<1?fmt(4/(Z*wn),2)+' s':'não se aplica';
+    const Tw=Math.max(ts*1.3,4/wn*2);
+    let {ctx,w:W,h:H}=fit(c1); const ax=axes(ctx,W,H,{x0:0,x1:Tw,y0:-1,y1:1.1,ystep:0.25,yl:'x/x₀',xl:'t (s)'},C);
+    ctx.fillStyle=C.signalSoft; ctx.fillRect(ax.L,ax.Y(0.02),ax.W,ax.Y(-0.02)-ax.Y(0.02));
+    plotFn(ctx,ax,f,0,Tw,C.signal,2.5,null,800); vline(ctx,ax,ts,C.crit,[5,4],'ts');
+    if(!curve){ curve=[]; for(let zz=0.05;zz<=3.0001;zz+=0.01) curve.push([zz,settleNorm(+zz.toFixed(2))]); }
+    ({ctx,w:W,h:H}=fit(c2)); const ax2=axes(ctx,W,H,{x0:0,x1:3,y0:0,y1:20,xstep:0.5,ystep:5,yl:'ts·ωn',xl:'ζ'},C);
+    ax2.clip(); plotPts(ctx,ax2,curve,C.excite,2); ax2.unclip(); dot(ctx,ax2.X(Z),ax2.Y(Math.min(tsN,20)),5,C.crit);
+  }};
+};
+
+/* 10 · batimento */
+SIMS.batimento=function(el){
+  const {controls,views}=scaffold(el,'Batimento e ressonância sem amortecimento','MHF');
+  const S={t:0};
+  const fn=slider(controls,{label:'fn',min:0.5,max:2,step:0.05,value:1,fmt:v=>fmt(v,2)+' Hz',on:()=>S.t=0});
+  const r=slider(controls,{label:'r = f / fn',min:0.5,max:1.5,step:0.01,value:0.9,fmt:v=>fmt(v,2),on:()=>S.t=0});
+  const ro=readouts(controls,[['fb','batimento'],['Tb','período do envelope'],['mx','pico x/Xst']]);
+  const c1=canvas(views,'','Resposta a partir do repouso'); legend(views,[['--signal','x(t)/Xst'],['--excite','envelope']]);
+  return {canvases:[c1],frame(dt,C){
+    const wn=TAU*fn.v, w=r.v*wn, R=r.v; if(!reduce) S.t+=dt; const Tw=20; if(S.t>Tw) S.t=0;
+    let f,env,peak;
+    if(Math.abs(1-R)<1e-3){ f=t=>0.5*wn*t*Math.sin(wn*t); env=t=>0.5*wn*t; peak=0.5*wn*Tw; ro.fb.textContent='—'; ro.Tb.textContent='cresce sem limite'; }
+    else { const a=1/(1-R*R); f=t=>a*(Math.cos(w*t)-Math.cos(wn*t)); env=t=>Math.abs(2*a*Math.sin((wn-w)*t/2)); peak=Math.abs(2*a); ro.fb.textContent=fmt(Math.abs(wn-w)/TAU,3)+' Hz'; ro.Tb.textContent=fmt(TAU/Math.abs(wn-w),2)+' s'; }
+    ro.mx.textContent=fmt(peak,1);
+    const {ctx,w:W,h:H}=fit(c1); const ym=Math.min(Math.max(peak*1.15,2),80);
+    const ax=axes(ctx,W,H,{x0:0,x1:Tw,y0:-ym,y1:ym,xstep:2,yl:'x/Xst',xl:'t (s)'},C);
+    ax.clip(); plotFn(ctx,ax,env,0,Tw,C.excite,1.2,[4,3]); plotFn(ctx,ax,t=>-env(t),0,Tw,C.excite,1.2,[4,3]); plotFn(ctx,ax,f,0,Tw,C.signal,1.6,null,1500); ax.unclip();
+    vline(ctx,ax,S.t,C.muted,[2,3]);
+  }};
+};
+
+/* 11 · resposta em frequência */
+SIMS.respfreq=function(el){
+  const {controls,views}=scaffold(el,'Resposta em frequência','MHF');
+  const z=slider(controls,{label:'ζ',min:0.01,max:1,step:0.01,value:0.1,fmt:v=>fmt(v,2)});
+  const r=slider(controls,{label:'r = ω / ωn',min:0,max:3,step:0.01,value:1,fmt:v=>fmt(v,2)});
+  const ro=readouts(controls,[['a','X/Xst'],['p','fase φ'],['pk','pico'],['q','Q ≈ 1/2ζ']]);
+  const c1=canvas(views,'','Amplitude em função de r'); const c2=canvas(views,'short','Fase em função de r');
+  legend(views,[['--signal','ζ escolhido'],['--line','ζ = 0,05 · 0,1 · 0,2 · 0,5 · 1']]);
+  return {canvases:[c1,c2],frame(dt,C){
+    const Z=z.v, R=r.v, a=ampFactor(R,Z), p=phaseLag(R,Z)*180/Math.PI;
+    ro.a.textContent=fmt(a,2); ro.p.textContent=fmt(p,1)+'°'; ro.pk.textContent=Z<0.707?fmt(1/(2*Z*Math.sqrt(1-Z*Z)),2)+' em r = '+fmt(Math.sqrt(1-2*Z*Z),3):'sem pico'; ro.q.textContent=fmt(1/(2*Z),1);
+    let {ctx,w:W,h:H}=fit(c1); const ym=Math.min(Math.max(1/(2*Z)*1.15,3),30);
+    const ax=axes(ctx,W,H,{x0:0,x1:3,y0:0,y1:ym,xstep:0.5,yl:'X/Xst',xl:'r'},C);
+    ax.clip(); [0.05,0.1,0.2,0.5,1].forEach(zz=>plotFn(ctx,ax,x=>ampFactor(x,zz),0,3,C.line,1.2)); plotFn(ctx,ax,x=>ampFactor(x,Z),0,3,C.signal,2.6,null,600); ax.unclip();
+    dot(ctx,ax.X(R),ax.Y(Math.min(a,ym)),6,C.crit);
+    ({ctx,w:W,h:H}=fit(c2)); const ax2=axes(ctx,W,H,{x0:0,x1:3,y0:0,y1:180,xstep:0.5,ystep:45,yl:'φ (°)',xl:'r'},C);
+    plotFn(ctx,ax2,x=>phaseLag(x,Z)*180/Math.PI,0,3,C.signal,2.2,null,600); vline(ctx,ax2,1,C.muted,[3,3]); dot(ctx,ax2.X(R),ax2.Y(p),5,C.crit);
+  }};
+};
+
+/* 12 · máquina sobre apoio elástico (partida, faixa, transmissibilidade) */
+SIMS.maquina=function(el){
+  const {controls,views}=scaffold(el,'Máquina sobre apoio elástico','MHF');
+  const S={t:0,x:0,v:0,ph:0,hist:[],ymax:1.5,sweep:false};
+  const reset=()=>{S.t=0;S.x=0;S.v=0;S.ph=0;S.hist=[];S.ymax=1.5;};
+  const m=slider(controls,{label:'Massa',min:200,max:3000,step:50,value:1000,fmt:v=>fmt(v,0)+' kg',on:reset});
+  const k=slider(controls,{label:'Rigidez k',min:50,max:1500,step:10,value:300,fmt:v=>fmt(v,0)+' kN/m',on:reset});
+  const z=slider(controls,{label:'ζ',min:1,max:30,step:0.5,value:5,fmt:v=>fmt(v,1)+' %',on:reset});
+  const f=slider(controls,{label:'Frequência da excitação',min:0.5,max:12,step:0.05,value:1.5,fmt:v=>fmt(v,2)+' Hz',on:()=>{stop();}});
+  const band=selectCtl(controls,{label:'Faixa a evitar (ilustrativa)',value:'1.5',options:[['1.2','fn/1,2 a 1,2·fn'],['1.5','fn/1,5 a 1,5·fn'],['2','fn/2 a 2·fn']]});
+  const btn=buttons(controls,[{label:'Simular partida (0,5 → 8 Hz)',primary:true,on:()=>{ if(S.sweep){stop();return;} f.v=0.5; reset(); S.sweep=true; btn[0].el.textContent='Parar partida'; }},{label:'Reiniciar',on:()=>{stop();reset();}}]);
+  function stop(){ S.sweep=false; btn[0].el.textContent='Simular partida (0,5 → 8 Hz)'; }
+  const ro=readouts(views,[['fn','fn'],['rpm','rotação'],['r','r = f/fn'],['a','amplificação'],['tr','TR']]);
+  const ch=chip(views);
+  const c1=canvas(views,'','Amplificação e transmissibilidade'); legend(views,[['--signal','X/Xst'],['--violet','TR'],['--excite-soft','faixa a evitar']]);
+  const c2=canvas(views,'short','Resposta no tempo');
+  return {canvases:[c1,c2],frame(dt,C){
+    const M=m.v, K=k.v*1000, Z=z.v/100, wn=Math.sqrt(K/M), fn=wn/TAU;
+    if(S.sweep){ let ff=f.v+dt*0.5; if(ff>=8){ff=8; stop();} f.v=ff; }
+    const R=f.v/fn, a=ampFactor(R,Z), b=+band.v;
+    ro.fn.textContent=fmt(fn,2)+' Hz'; ro.rpm.textContent=fmt(f.v*60,0)+' rpm'; ro.r.textContent=fmt(R,2); ro.a.textContent=fmt(a,2)+'×'; ro.tr.textContent=fmt(TRf(R,Z),2);
+    if(Math.abs(R-1)<0.06) ch.set('crit','Ressonância'); else if(f.v>fn/b&&f.v<fn*b) ch.set('warn','Dentro da faixa a evitar'); else ch.set('good','Fora da faixa');
+    if(!reduce){ const c=2*Z*Math.sqrt(K*M), Om=TAU*f.v, n=Math.max(1,Math.ceil(dt/0.0007)), h=dt/n; const st=[S.x,S.v,S.ph];
+      for(let i=0;i<n;i++) rk4(st,(t,s)=>[s[1],(K*Math.sin(s[2])-c*s[1]-K*s[0])/M,Om],0,h);
+      S.x=st[0]; S.v=st[1]; S.ph=st[2]; S.t+=dt; S.hist.push([S.t,S.x]); while(S.hist.length&&S.hist[0][0]<S.t-6) S.hist.shift(); }
+    let {ctx,w:W,h:H}=fit(c1); const fmax=12, ym=Math.max(3,Math.min(1/(2*Z),40)*1.12);
+    const ax=axes(ctx,W,H,{x0:0,x1:fmax,y0:0,y1:ym,xstep:2,yl:'fator',xl:'frequência (Hz)'},C);
+    ctx.fillStyle=C.exciteSoft; const b0=fn/b, b1=Math.min(fmax,fn*b); if(b1>b0) ctx.fillRect(ax.X(b0),ax.T,ax.X(b1)-ax.X(b0),ax.H);
+    ax.clip(); plotFn(ctx,ax,x=>ampFactor(x/fn,Z),0,fmax,C.signal,2.5,null,500); plotFn(ctx,ax,x=>TRf(x/fn,Z),0,fmax,C.violet,1.8,[6,4],500); ax.unclip();
+    vline(ctx,ax,fn,C.ink,[5,4],'fn'); dot(ctx,ax.X(f.v),ax.Y(Math.min(a,ym)),6,C.crit);
+    ({ctx,w:W,h:H}=fit(c2)); let mx=0; S.hist.forEach(p=>mx=Math.max(mx,Math.abs(p[1]))); const tgt=Math.max(1.5,mx*1.15); S.ymax+=(tgt-S.ymax)*0.05; if(tgt>S.ymax) S.ymax=tgt;
+    const t0=Math.max(0,S.t-6); const ax2=axes(ctx,W,H,{x0:t0,x1:t0+6,y0:-S.ymax,y1:S.ymax,xstep:1,yl:'x/Xst',xl:'t (s)'},C);
+    ax2.clip(); plotPts(ctx,ax2,S.hist,C.signal,1.8); ax2.unclip();
+  }};
+};
+
+/* 13 · desbalanceamento */
+SIMS.desbalanceamento=function(el){
+  const {controls,views}=scaffold(el,'Rotor desbalanceado e balanceamento','MHF');
+  const S={ang:0};
+  const rpm=slider(controls,{label:'Rotação',min:0,max:3000,step:10,value:1500,fmt:v=>fmt(v,0)+' rpm'});
+  const M=slider(controls,{label:'Massa da máquina M',min:50,max:1000,step:10,value:250,fmt:v=>fmt(v,0)+' kg'});
+  const k=slider(controls,{label:'Rigidez do apoio',min:0.1,max:5,step:0.05,value:1,fmt:v=>fmt(v,2)+' MN/m'});
+  const z=slider(controls,{label:'ζ',min:1,max:30,step:0.5,value:5,fmt:v=>fmt(v,1)+' %'});
+  const u=slider(controls,{label:'Desbalanceamento m₀e',min:1,max:50,step:1,value:20,fmt:v=>fmt(v,0)+' g·m'});
+  const pc=slider(controls,{label:'Correção: m_c·e_c',min:0,max:150,step:1,value:0,fmt:v=>v+' % de m₀e'});
+  const ac=slider(controls,{label:'Correção: ângulo',min:0,max:355,step:5,value:180,fmt:v=>v+'°'});
+  const v2=row(views,'views two'); const c1=canvas(v2,'','Rotor visto de frente'); const c2=canvas(v2,'','MX/m₀e em função da rotação');
+  legend(views,[['--crit','massa original'],['--good','correção'],['--violet','resultante']]);
+  const ro=readouts(views,[['fn','fn'],['r','r'],['res','desbal. residual'],['F','força'],['X','amplitude X']]);
+  return {canvases:[c1,c2],frame(dt,C){
+    const wn=Math.sqrt(k.v*1e6/M.v), fn=wn/TAU, w=rpm.v*TAU/60, R=w/wn, Z=z.v/100;
+    const th=ac.v*Math.PI/180, p=pc.v/100, rx=1+p*Math.cos(th), ry=p*Math.sin(th), res=Math.hypot(rx,ry), ue=u.v/1000*res;
+    const X=ue/M.v*R*R*ampFactor(R,Z);
+    ro.fn.textContent=fmt(fn*60,0)+' rpm'; ro.r.textContent=fmt(R,2); ro.res.textContent=fmt(res*100,0)+' %'; ro.F.textContent=fmt(ue*w*w,0)+' N'; ro.X.textContent=fmt(X*1000,3)+' mm';
+    if(!reduce) S.ang+=dt*Math.min(w,TAU*1.2)*0.5;
+    let {ctx,w:W,h:H}=fit(c1); const cx=W/2, cy=H/2, Rr=Math.min(W,H)*0.34;
+    const off=Math.max(-12,Math.min(12,X*1000*6))*Math.sin(S.ang);
+    ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.fillStyle=C.panel; ctx.beginPath(); ctx.arc(cx,cy+off,Rr,0,TAU); ctx.fill(); ctx.stroke(); dot(ctx,cx,cy+off,4,C.ink);
+    const put=(ang,rad,col,sz)=>{ dot(ctx,cx+rad*Math.cos(ang),cy+off-rad*Math.sin(ang),sz,col); };
+    put(S.ang,Rr*0.8,C.crit,7+u.v/10); if(p>0) put(S.ang+th,Rr*0.8,C.good,5+p*6);
+    const ra=Math.atan2(ry,rx)+S.ang; ctx.strokeStyle=C.violet; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(cx,cy+off); ctx.lineTo(cx+Rr*0.8*res*Math.cos(ra)/Math.max(1,res),cy+off-Rr*0.8*res*Math.sin(ra)/Math.max(1,res)); ctx.stroke();
+    ({ctx,w:W,h:H}=fit(c2)); const rpmMax=3000, ym=Math.max(2,Math.min(1/(2*Z),20)*1.1);
+    const ax=axes(ctx,W,H,{x0:0,x1:rpmMax,y0:0,y1:ym,xstep:500,yl:'MX/m₀e',xl:'rpm'},C);
+    ax.clip(); plotFn(ctx,ax,n=>{const rr=(n*TAU/60)/wn; return rr*rr*ampFactor(rr,Z);},0,rpmMax,C.signal,2.4,null,500); ax.unclip();
+    vline(ctx,ax,fn*60,C.ink,[5,4],'fn'); dot(ctx,ax.X(rpm.v),ax.Y(Math.min(R*R*ampFactor(R,Z),ym)),6,C.crit);
+  }};
+};
+
+/* 14 · impulso */
+SIMS.impulso=function(el){
+  const {controls,views}=scaffold(el,'Pulso curto x impulso ideal','MHF');
+  const m=slider(controls,{label:'Massa m',min:1,max:50,step:1,value:10,fmt:v=>fmt(v,0)+' kg'});
+  const k=slider(controls,{label:'Rigidez k',min:500,max:20000,step:100,value:4000,fmt:v=>fmt(v,0)+' N/m'});
+  const z=slider(controls,{label:'ζ',min:0,max:20,step:0.5,value:5,fmt:v=>fmt(v,1)+' %'});
+  const I=slider(controls,{label:'Impulso I',min:0.5,max:20,step:0.5,value:5,fmt:v=>fmt(v,1)+' N·s'});
+  const td=slider(controls,{label:'Duração do pulso',min:0.002,max:0.6,step:0.002,value:0.02,fmt:v=>fmt(v*1000,0)+' ms'});
+  const ro=readouts(controls,[['Tn','Tn'],['rt','td / Tn'],['pk','pico (pulso)'],['pi','pico (ideal)']]);
+  const c1=canvas(views,'','Resposta ao pulso e ao impulso ideal'); legend(views,[['--signal','pulso retangular de mesma área'],['--excite','impulso ideal'],['--crit','força aplicada (escala livre)']]);
+  let key='', cache=null;
+  return {canvases:[c1],frame(dt,C){
+    const wn=Math.sqrt(k.v/m.v), Tn=TAU/wn, Z=z.v/100, wd=wn*Math.sqrt(1-Z*Z), F=I.v/td.v, Tw=Math.max(3*Tn,td.v*1.5);
+    const kk=[m.v,k.v,z.v,I.v,td.v].join();
+    if(kk!==key){ key=kk; const pts=[]; const st=[0,0]; const n=3000, h=Tw/n, h1=Math.min(h,td.v/60); let pk=0, t=0; const c=2*Z*Math.sqrt(k.v*m.v);
+      const der=(tt,s)=>[s[1],((tt<td.v?F:0)-c*s[1]-k.v*s[0])/m.v];
+      while(t<td.v-1e-12){ const hh=Math.min(h1,td.v-t); pts.push([t,st[0]]); rk4(st,der,t,hh); t+=hh; pk=Math.max(pk,Math.abs(st[0])); }
+      while(t<=Tw){ pts.push([t,st[0]]); pk=Math.max(pk,Math.abs(st[0])); rk4(st,der,t,h); t+=h; }
+      const ideal=t=>I.v/(m.v*wd)*Math.exp(-Z*wn*t)*Math.sin(wd*t); let pi=0; for(let i=0;i<=n;i++) pi=Math.max(pi,Math.abs(ideal(i*h)));
+      cache={pts,pk,pi,ideal}; }
+    ro.Tn.textContent=fmt(Tn,3)+' s'; ro.rt.textContent=fmt(td.v/Tn,3); ro.pk.textContent=fmt(cache.pk*1000,1)+' mm'; ro.pi.textContent=fmt(cache.pi*1000,1)+' mm';
+    const {ctx,w:W,h:H}=fit(c1); const ym=Math.max(cache.pk,cache.pi)*1000*1.2;
+    const ax=axes(ctx,W,H,{x0:0,x1:Tw,y0:-ym,y1:ym,yl:'x (mm)',xl:'t (s)'},C);
+    ctx.fillStyle=C.crit; ctx.globalAlpha=0.18; ctx.fillRect(ax.X(0),ax.Y(ym*0.9),ax.X(td.v)-ax.X(0),ax.Y(0)-ax.Y(ym*0.9)); ctx.globalAlpha=1;
+    plotFn(ctx,ax,t=>cache.ideal(t)*1000,0,Tw,C.excite,1.8,[5,3],800); plotPts(ctx,ax,cache.pts.map(p=>[p[0],p[1]*1000]),C.signal,2.4);
+  }};
+};
+
+/* 15 · corda */
+SIMS.corda=function(el){
+  const {controls,views}=scaffold(el,'Ondas estacionárias numa corda','Ondas');
+  const S={t:0};
+  const L=slider(controls,{label:'Comprimento L',min:0.3,max:2,step:0.05,value:1.2,fmt:v=>fmt(v,2)+' m'});
+  const T=slider(controls,{label:'Tração T',min:0.2,max:100,step:0.1,value:0.98,fmt:v=>fmt(v,2)+' N'});
+  const mu=slider(controls,{label:'Densidade linear μ',min:0.2,max:10,step:0.1,value:1.5,fmt:v=>fmt(v,1)+' g/m'});
+  const n=slider(controls,{label:'Modo n',min:1,max:8,step:1,value:1,fmt:v=>String(v)});
+  const comp=checkbox(controls,{label:'Mostrar as duas ondas viajantes',value:false});
+  const ro=readouts(controls,[['v','velocidade v'],['lam','λn'],['f','fn']]);
+  const c1=canvas(views,'','Corda vibrando'); legend(views,[['--signal','corda (soma)'],['--excite','onda para a direita'],['--violet','onda para a esquerda']]);
+  return {canvases:[c1],frame(dt,C){
+    const v=Math.sqrt(T.v/(mu.v/1000)), lam=2*L.v/n.v, f=n.v*v/(2*L.v);
+    ro.v.textContent=fmt(v,1)+' m/s'; ro.lam.textContent=fmt(lam,3)+' m'; ro.f.textContent=fmt(f,1)+' Hz';
+    if(!reduce) S.t+=dt; const wv=TAU*0.5; // animação em câmera lenta
+    const {ctx,w:W,h:H}=fit(c1); const x0=30,x1=W-30, yc=H/2-8, A=H*0.18, kx=n.v*Math.PI;
+    ctx.fillStyle=C.ink; ctx.fillRect(x0-6,yc-30,6,60); ctx.fillRect(x1,yc-30,6,60);
+    const draw=(fy,col,wid,dash)=>{ ctx.strokeStyle=col; ctx.lineWidth=wid; ctx.setLineDash(dash||[]); ctx.beginPath(); for(let i=0;i<=300;i++){ const s=i/300, x=x0+s*(x1-x0), y=yc-fy(s); i?ctx.lineTo(x,y):ctx.moveTo(x,y);} ctx.stroke(); ctx.setLineDash([]); };
+    const ph=wv*S.t;
+    if(comp.v){ draw(s=>A/2*Math.sin(kx*s-ph),C.excite,1.5,[5,3]); draw(s=>A/2*Math.sin(kx*s+ph),C.violet,1.5,[5,3]); }
+    draw(s=>A*Math.sin(kx*s)*Math.cos(ph),C.signal,3);
+    for(let i=0;i<=n.v;i++){ dot(ctx,x0+i/n.v*(x1-x0),yc,4,C.crit); }
+    ctx.fillStyle=C.muted; ctx.font=MONO; ctx.textAlign='center'; ctx.fillText('nós em vermelho · animação em câmera lenta',W/2,H-10);
+  }};
+};
+
+/* ================= figuras estáticas ================= */
 
 /* ================= laço ================= */
 let last=performance.now();

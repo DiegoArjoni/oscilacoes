@@ -1,0 +1,104 @@
+<header class="ah">
+  <h1>Oscilações forçadas e ressonância</h1>
+  <p class="lead">Com amortecimento, a ressonância deixa de ser infinita: a amplitude atinge um pico finito, cuja altura depende de ζ. Nesta aula montamos a curva de resposta em frequência, que é a ferramenta central para projetar e diagnosticar sistemas vibrando.</p>
+  <ul class="goals">
+    <li>Escrever a resposta em regime permanente com amortecimento: amplitude e fase.</li>
+    <li>Usar o fator de amplificação e interpretar a curva de ressonância.</li>
+    <li>Calcular a frequência e a amplitude de ressonância e a fase em cada faixa.</li>
+    <li>Estimar o amortecimento pela largura da curva de ressonância.</li>
+  </ul>
+</header>
+
+<section class="blk">
+  <h2><small>1 · Modelo</small>Força harmônica com amortecimento</h2>
+  <div class="formula key">\[m\ddot x + b\dot x + kx = F_0\operatorname{sen}(\omega_F t) \quad\Leftrightarrow\quad \ddot x + 2\gamma\dot x + \omega_0^2 x = \frac{F_0}{m}\operatorname{sen}(\omega_F t)\]</div>
+  <p>A solução geral continua sendo transitório (a oscilação livre amortecida da aula 4) mais permanente. Agora o transitório decai como \(e^{-\gamma t}\) e, depois de alguns \(1/\gamma\), só resta a resposta permanente:</p>
+  <figure><!--fig:transiente--><figcaption>Partindo do repouso: no início, a soma das duas partes; depois, só o regime permanente (tracejado).</figcaption></figure>
+</section>
+
+<section class="blk">
+  <h2><small>2 · Regime permanente</small>Mesma frequência da força, com atraso</h2>
+  <p>A resposta permanente tem a frequência da força, uma amplitude \(A\) e um atraso de fase \(\varphi\):</p>
+  <div class="formula key">\[x_p(t) = A\operatorname{sen}(\omega_F t - \varphi), \qquad A = \frac{F_0/m}{\sqrt{(\omega_0^2 - \omega_F^2)^2 + 4\gamma^2\omega_F^2}}, \qquad \operatorname{tg}\varphi = \frac{2\gamma\omega_F}{\omega_0^2 - \omega_F^2}\]</div>
+  <p>Na forma adimensional, com \(r = \omega_F/\omega_0\) e ζ:</p>
+  <div class="formula key">\[M = \frac{A}{F_0/k} = \frac{1}{\sqrt{(1 - r^2)^2 + (2\zeta r)^2}}, \qquad \operatorname{tg}\varphi = \frac{2\zeta r}{1 - r^2}, \quad 0 \le \varphi \le \pi\]</div>
+  <p class="note">Calcule φ com o quadrante certo: para \(r \gt 1\) o denominador é negativo e φ fica entre 90° e 180°. A calculadora devolve um ângulo negativo; some π.</p>
+</section>
+
+<section class="blk">
+  <h2><small>3 · Curva de ressonância</small>Três faixas de comportamento</h2>
+  <figure><!--fig:amplificacao--><figcaption>Fator de amplificação para vários amortecimentos.</figcaption></figure>
+  <figure><!--fig:fase--><figcaption>Atraso de fase: 0 abaixo, 90° na ressonância, 180° acima.</figcaption></figure>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Faixa</th><th>Amplitude</th><th>Fase</th><th>Quem domina</th></tr>
+    <tr><td>\(r \ll 1\)</td><td>\(M \approx 1\)</td><td>\(\varphi \approx 0\)</td><td>rigidez</td></tr>
+    <tr><td>\(r \approx 1\)</td><td>\(M \approx 1/2\zeta\)</td><td>\(\varphi = 90°\)</td><td>amortecimento</td></tr>
+    <tr><td>\(r \gg 1\)</td><td>\(M \approx 1/r^2\)</td><td>\(\varphi \approx 180°\)</td><td>inércia</td></tr>
+  </table></div>
+  <div class="sim" data-sim="respfreq"></div>
+</section>
+
+<section class="blk">
+  <h2><small>4 · Ressonância</small>Onde fica o pico e quanto vale</h2>
+  <p>Derivando \(A(\omega_F)\), o máximo ocorre um pouco abaixo de \(\omega_0\):</p>
+  <div class="formula key">\[\omega_R = \sqrt{\omega_0^2 - 2\gamma^2} = \omega_0\sqrt{1 - 2\zeta^2}, \qquad M_{máx} = \frac{1}{2\zeta\sqrt{1 - \zeta^2}} \approx \frac{1}{2\zeta}\]</div>
+  <p>Para ζ pequeno, \(\omega_R \approx \omega_0\) e a amplitude na ressonância é a deflexão estática multiplicada por \(1/2\zeta\): com ζ = 2 % (estrutura de aço), 25 vezes. Se \(\zeta \gt 1/\sqrt2 \approx 0{,}71\), não há pico: a amplitude só diminui com a frequência.</p>
+</section>
+
+<section class="blk">
+  <h2><small>5 · Largura de banda</small>Medindo o amortecimento pela curva</h2>
+  <p>Os <b>pontos de meia potência</b> são as frequências em que a amplitude vale \(A_{máx}/\sqrt2\). A distância entre eles é proporcional ao amortecimento:</p>
+  <div class="formula key">\[\zeta \approx \frac{\omega_2 - \omega_1}{2\omega_0} = \frac{f_2 - f_1}{2f_0}, \qquad Q = \frac{1}{2\zeta} = \frac{f_0}{f_2 - f_1}\]</div>
+  <p>\(Q\) é o <b>fator de qualidade</b>: quanto mais estreito e alto o pico, maior \(Q\) e menor o amortecimento. É uma segunda forma, independente do decremento logarítmico, de medir ζ no laboratório.</p>
+</section>
+
+<section class="blk">
+  <h2><small>6 · Exemplos resolvidos</small>Ressonância em números</h2>
+  <div class="exgrid">
+    <article class="ex"><div class="k"><b>Exemplo 1</b><span>mecanismo com frequência ajustável</span></div>
+      <p>Um mecanismo de 10,0 kg preso a uma mola de 100 N/m, com \(b = 3{,}0\) kg/s, recebe \(F(t) = 15{,}0\operatorname{sen}(\omega_F t)\) N. Determine (a) a frequência de ressonância; (b) a amplitude na ressonância; (c) \(x_p(t)\) para \(\omega_F = 4{,}5\) rad/s.</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>\(\omega_0 = 3{,}16\) rad/s; \(\gamma = 0{,}15\) s⁻¹ (ζ = 0,047).</p>
+        <p>(a) \(\omega_R = \sqrt{10 - 2 \times 0{,}0225} = 3{,}16\) rad/s. (b) \(A = 1{,}5/\sqrt{(10 - 9{,}955)^2 + 4 \times 0{,}0225 \times 9{,}955} = 1{,}58\) m.</p>
+        <p>(c) \(A = 1{,}5/\sqrt{(10 - 20{,}25)^2 + 4 \times 0{,}0225 \times 20{,}25} = 0{,}145\) m; \(\operatorname{tg}\varphi = 1{,}35/(-10{,}25)\), com φ no 2º quadrante: \(\varphi = 3{,}01\) rad. \(x_p = 0{,}145\operatorname{sen}(4{,}5t - 3{,}01)\) m, praticamente em oposição à força, como esperado acima da ressonância.</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 2</b><span>do pico medido ao modelo</span></div>
+      <p>Um equipamento de 1 kg sobre apoios de 100 N/m ressoa em \(\omega_R = 8\) rad/s com amplitude de 0,10 m. Determine \(\omega_0\), \(b\), a amplitude da força e a fase quando \(\omega_F = \omega_0\).</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>\(\omega_0 = 10\) rad/s. \(\omega_R^2 = \omega_0^2 - 2\gamma^2 \Rightarrow \gamma^2 = 18\), \(\gamma = 4{,}24\) s⁻¹, \(b = 2m\gamma = 8{,}5\) kg/s.</p>
+        <p>\(0{,}10 = F_0/\sqrt{(100 - 64)^2 + 4 \times 18 \times 64} = F_0/76{,}8 \Rightarrow F_0 = 7{,}7\) N. Em \(\omega_F = \omega_0\), \(\varphi = \pi/2\).</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 3</b><span>atraso no tempo</span></div>
+      <p>Uma esteira com \(\omega_0 = 5{,}0\) rad/s e \(\gamma = 2{,}0\) s⁻¹ é empurrada por um braço robótico a \(\omega_F = 3{,}0\) rad/s. Quanto tempo passa entre o instante de força máxima e o de deslocamento máximo?</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>\(\operatorname{tg}\varphi = 2 \times 2{,}0 \times 3{,}0/(25 - 9) = 0{,}75 \Rightarrow \varphi = 0{,}644\) rad. \(\Delta t = \varphi/\omega_F = 0{,}21\) s.</p>
+      </div></details></article>
+  </div>
+</section>
+
+<section class="blk">
+  <h2><small>7 · Resumo</small>Formulário da aula</h2>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Item</th><th>Expressão</th></tr>
+    <tr><td>Permanente</td><td>\(x_p = A\operatorname{sen}(\omega_F t - \varphi)\)</td></tr>
+    <tr><td>Amplitude</td><td>\(A = \dfrac{F_0/m}{\sqrt{(\omega_0^2 - \omega_F^2)^2 + 4\gamma^2\omega_F^2}}\); \(M = \dfrac{1}{\sqrt{(1 - r^2)^2 + (2\zeta r)^2}}\)</td></tr>
+    <tr><td>Fase</td><td>\(\operatorname{tg}\varphi = \dfrac{2\gamma\omega_F}{\omega_0^2 - \omega_F^2} = \dfrac{2\zeta r}{1 - r^2}\), \(0 \le \varphi \le \pi\)</td></tr>
+    <tr><td>Ressonância</td><td>\(\omega_R = \sqrt{\omega_0^2 - 2\gamma^2}\), \(M_{máx} = 1/(2\zeta\sqrt{1 - \zeta^2})\)</td></tr>
+    <tr><td>Meia potência</td><td>\(\zeta \approx (f_2 - f_1)/2f_0\), \(Q = 1/2\zeta\)</td></tr>
+  </table></div>
+</section>
+
+<section class="blk">
+  <h2><small>8 · Para estudar</small>Bibliografia e materiais</h2>
+  <ul class="bib">
+    <li>HALLIDAY, D.; RESNICK, R.; WALKER, J. <em>Fundamentos de Física</em>, v. 2. 12. ed. LTC, 2023. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 15: oscilações forçadas e ressonância.</span></li>
+    <li>NUSSENZVEIG, H. M. <em>Curso de Física Básica</em>, v. 2. Blucher, 2014. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 4: oscilações forçadas amortecidas, curva de ressonância e fator de qualidade.</span></li>
+    <li>GRILLO, N. L. <em>Introdução ao estudo de vibrações mecânicas</em>. Blucher, 2021. <span class="badge">Minha Biblioteca</span><span class="where">Vibração forçada harmônica com amortecimento; fator de amplificação e fase.</span></li>
+    <li>BRASIL, R. M. L. R. F.; SILVA, M. A. <em>Introdução à dinâmica das estruturas</em>. Blucher, 2015. <span class="badge">Minha Biblioteca</span><span class="where">Resposta harmônica de estruturas e amortecimento.</span></li>
+  </ul>
+  <!--web--><h3>Simulações e textos</h3>
+  <div class="media">
+    <a href="https://phet.colorado.edu/pt_BR/simulations/resonance"><small>PhET · simulação</small>Ressonância<span>Mude o amortecimento e a frequência e veja o pico de cada oscilador.</span></a>
+    <a href="https://openstax.org/books/university-physics-volume-1/pages/15-6-forced-oscillations"><small>OpenStax · texto aberto</small>University Physics 15.6: Forced Oscillations<span>Curva de ressonância e efeito do amortecimento.</span></a>
+  </div><!--/web-->
+</section>

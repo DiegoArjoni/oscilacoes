@@ -1,0 +1,112 @@
+<header class="ah">
+  <h1>Oscilações forçadas</h1>
+  <p class="lead">Até aqui o oscilador era solto e deixado em paz. Agora uma força externa periódica age o tempo todo: uma máquina girando, pessoas caminhando, o solo tremendo. Começamos pelo caso sem amortecimento, que já mostra o essencial: a resposta depende de quão perto a frequência da força está da frequência natural.</p>
+  <ul class="goals">
+    <li>Escrever a equação do oscilador sob força harmônica e separar regime transitório e permanente.</li>
+    <li>Calcular a amplitude em regime permanente e o fator de amplificação sem amortecimento.</li>
+    <li>Reconhecer o batimento perto da ressonância.</li>
+    <li>Explicar por que, sem amortecimento, a ressonância faz a amplitude crescer sem limite.</li>
+  </ul>
+</header>
+
+<section class="blk">
+  <h2><small>1 · Excitação</small>Forças que se repetem</h2>
+  <p>Muitas solicitações em engenharia são, ou podem ser aproximadas por, forças harmônicas \(F(t) = F_0\operatorname{sen}(\omega_F t)\):</p>
+  <div class="cols">
+    <div class="card"><span class="tag">Máquinas</span><h4>Rotores desbalanceados</h4><p>A cada volta, a massa excêntrica empurra a base: frequência igual à rotação.</p></div>
+    <div class="card"><span class="tag">Pessoas</span><h4>Caminhar e pular</h4><p>Passos em torno de 2 Hz na vertical e 1 Hz na lateral excitam pisos e passarelas.</p></div>
+    <div class="card"><span class="tag">Solo</span><h4>Sismos e tráfego</h4><p>O movimento da base é uma força efetiva sobre a estrutura (aula 10).</p></div>
+  </div>
+</section>
+
+<section class="blk">
+  <h2><small>2 · Modelo</small>Solução = transitório + permanente</h2>
+  <p>Sem amortecimento, a 2ª lei de Newton fica</p>
+  <div class="formula key">\[m\ddot x + kx = F_0\operatorname{sen}(\omega_F t)\]</div>
+  <p>A solução geral é a soma da solução homogênea (a oscilação livre, na frequência \(\omega_0\), que depende das condições iniciais) com uma solução particular (a resposta forçada, na frequência \(\omega_F\)):</p>
+  <div class="formula">\[x(t) = \underbrace{C_1\operatorname{sen}(\omega_0 t) + C_2\cos(\omega_0 t)}_{\text{livre}} + \underbrace{X\operatorname{sen}(\omega_F t)}_{\text{forçada}}\]</div>
+  <p>Em qualquer sistema real a parte livre acaba sumindo por causa do amortecimento (o <b>regime transitório</b>), e sobra só a parte forçada (o <b>regime permanente</b>).</p>
+</section>
+
+<section class="blk">
+  <h2><small>3 · Regime permanente</small>A amplitude depende da razão de frequências</h2>
+  <p>Substituindo \(x_p = X\operatorname{sen}(\omega_F t)\) na equação:</p>
+  <div class="formula">\[X = \frac{F_0/m}{\omega_0^2 - \omega_F^2} = \frac{F_0/k}{1 - r^2}, \qquad r = \frac{\omega_F}{\omega_0}\]</div>
+  <p>\(F_0/k\) é a deflexão que a força causaria se aplicada devagar (estaticamente). O <b>fator de amplificação</b> compara a amplitude dinâmica com essa deflexão estática:</p>
+  <div class="formula key">\[M = \frac{|X|}{F_0/k} = \frac{1}{|1 - r^2|}\]</div>
+  <ul>
+    <li>\(r \ll 1\) (força lenta): \(M \approx 1\), a massa acompanha a força em fase.</li>
+    <li>\(r \to 1\): \(M \to \infty\). É a <b>ressonância</b>.</li>
+    <li>\(r \gt 1\) (força rápida): \(X\) fica negativo, a massa se move em <b>oposição de fase</b> à força, e \(M \to 0\) para \(r\) grande: a inércia “não deixa” a massa acompanhar.</li>
+  </ul>
+</section>
+
+<section class="blk">
+  <h2><small>4 · Batimento</small>Perto da ressonância, a amplitude pulsa</h2>
+  <p>Partindo do repouso (\(x_0 = 0\), \(v_0 = 0\)), as constantes valem \(C_2 = 0\) e \(C_1 = -rX\):</p>
+  <div class="formula">\[x(t) = \frac{F_0/k}{1 - r^2}\left[\operatorname{sen}(\omega_F t) - r\operatorname{sen}(\omega_0 t)\right]\]</div>
+  <p>Quando \(\omega_F\) e \(\omega_0\) são próximas, as duas senoides ora se somam, ora se cancelam: a amplitude sobe e desce lentamente. Esse é o <b>batimento</b>, com período da envoltória</p>
+  <div class="formula key">\[T_{bat} = \frac{2\pi}{|\omega_0 - \omega_F|}\]</div>
+  <figure><!--fig:batimento--><figcaption>Batimento entre 1,0 Hz e 1,1 Hz: a envoltória (tracejada) se repete a cada 10 s.</figcaption></figure>
+  <div class="sim" data-sim="batimento"></div>
+</section>
+
+<section class="blk">
+  <h2><small>5 · Ressonância sem amortecimento</small>A amplitude cresce sem parar</h2>
+  <p>Com \(\omega_F = \omega_0\) a fórmula de \(X\) não vale (divisão por zero). Resolvendo de novo, a partir do repouso:</p>
+  <div class="formula key">\[x(t) = \frac{F_0}{2k}\left[\operatorname{sen}(\omega_0 t) - \omega_0 t\cos(\omega_0 t)\right]\]</div>
+  <p>O termo \(t\cos(\omega_0 t)\) cresce linearmente com o tempo: a cada ciclo a força entrega mais energia, sempre no sentido do movimento, e nada a retira.</p>
+  <figure><!--fig:ressonancia0--><figcaption>Ressonância exata sem amortecimento: envoltória linear.</figcaption></figure>
+  <div class="callout warn"><b class="t">Na prática</b><p>A amplitude não vai ao infinito: antes disso a estrutura deixa de ser linear, algo escoa ou quebra, ou o amortecimento, que sempre existe, limita a resposta. Por isso, na próxima aula, o amortecimento volta ao modelo. Pontes militares ainda hoje mandam as tropas “quebrar o passo” ao atravessar.</p></div>
+</section>
+
+<section class="blk">
+  <h2><small>6 · Exemplos resolvidos</small>Ficando longe da ressonância</h2>
+  <div class="exgrid">
+    <article class="ex"><div class="k"><b>Exemplo 1</b><span>faixa permitida de frequência</span></div>
+      <p>Um sistema de 100 kg sobre uma mola de 6,40 kN/m, com amortecimento desprezível, é excitado por \(F(t) = 75{,}0\cos(\omega_F t)\) N. Para que valores de \(\omega_F\) a amplitude em regime permanente não passa de 120 mm?</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>\(\omega_0 = \sqrt{6400/100} = 8{,}00\) rad/s. \(X = (F_0/m)/|\omega_0^2 - \omega_F^2| \le 0{,}120 \Rightarrow |64 - \omega_F^2| \ge 0{,}750/0{,}120 = 6{,}25\).</p>
+        <p>\(\omega_F^2 \le 57{,}75 \Rightarrow \omega_F \le 7{,}60\) rad/s, ou \(\omega_F^2 \ge 70{,}25 \Rightarrow \omega_F \ge 8{,}38\) rad/s.</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 2</b><span>a mola “mais rígida” que piora</span></div>
+      <p>Um bloco de 2 kg sem atrito, preso a uma mola de 100 N/m, recebe \(F(t) = 12\operatorname{sen}(10t)\) N. (a) Qual é a amplitude em regime permanente? (b) Um engenheiro sugere instalar uma segunda mola igual, em paralelo, para “enrijecer” o sistema. O que acontece?</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>(a) \(\omega_0^2 = 50\); \(X = (12/2)/|50 - 100| = 0{,}12\) m.</p>
+        <p>(b) Com \(k = 200\) N/m, \(\omega_0^2 = 100 = \omega_F^2\): ressonância exata. Sem amortecimento, a amplitude cresceria sem limite. Enrijecer só ajuda se \(\omega_0\) ficar bem acima de \(\omega_F\).</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 3</b><span>massa a partir da resposta</span></div>
+      <p>Um bloco suspenso por uma mola de 200 N/m recebe uma força harmônica de 10,0 N a 25,0 Hz e vibra com amplitude de 10,0 mm. Desprezando o amortecimento, determine a massa.</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>\(\omega_F = 157\) rad/s. Como \(F_0/k = 50\) mm é maior que a resposta, o sistema está acima da ressonância: \(0{,}010 = 10/|200 - m \times 157^2|\) com \(m\omega_F^2 \gt k\), logo \(m \times 24\,674 = 1200\) e \(m = 48{,}6\) g.</p>
+      </div></details></article>
+  </div>
+</section>
+
+<section class="blk">
+  <h2><small>7 · Resumo</small>Formulário da aula</h2>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Item</th><th>Expressão</th></tr>
+    <tr><td>Equação</td><td>\(m\ddot x + kx = F_0\operatorname{sen}(\omega_F t)\)</td></tr>
+    <tr><td>Permanente</td><td>\(x_p = \dfrac{F_0/k}{1 - r^2}\operatorname{sen}(\omega_F t)\), \(r = \omega_F/\omega_0\)</td></tr>
+    <tr><td>Fator de amplificação</td><td>\(M = 1/|1 - r^2|\)</td></tr>
+    <tr><td>A partir do repouso</td><td>\(x = \dfrac{F_0/k}{1 - r^2}[\operatorname{sen}(\omega_F t) - r\operatorname{sen}(\omega_0 t)]\)</td></tr>
+    <tr><td>Batimento</td><td>\(T_{bat} = 2\pi/|\omega_0 - \omega_F|\)</td></tr>
+    <tr><td>Ressonância exata</td><td>\(x = \dfrac{F_0}{2k}[\operatorname{sen}(\omega_0 t) - \omega_0 t\cos(\omega_0 t)]\)</td></tr>
+  </table></div>
+</section>
+
+<section class="blk">
+  <h2><small>8 · Para estudar</small>Bibliografia e materiais</h2>
+  <ul class="bib">
+    <li>HALLIDAY, D.; RESNICK, R.; WALKER, J. <em>Fundamentos de Física</em>, v. 2. 12. ed. LTC, 2023. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 15: oscilações forçadas e ressonância.</span></li>
+    <li>NUSSENZVEIG, H. M. <em>Curso de Física Básica</em>, v. 2. Blucher, 2014. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 4: oscilações forçadas; ressonância e batimento.</span></li>
+    <li>SOTELO JUNIOR, J. <em>Introdução às vibrações mecânicas</em>. Blucher, 2006. <span class="badge">Minha Biblioteca</span><span class="where">Vibrações forçadas harmônicas sem amortecimento.</span></li>
+    <li>BRASIL, R. M. L. R. F.; SILVA, M. A. <em>Introdução à dinâmica das estruturas</em>. Blucher, 2015. <span class="badge">Minha Biblioteca</span><span class="where">Resposta de sistemas de um grau de liberdade a carregamento harmônico.</span></li>
+  </ul>
+  <!--web--><h3>Vídeos e simulações</h3>
+  <div class="media">
+    <a href="https://www.pbs.org/video/crash-course-physics-16"><small>Crash Course Physics #16 · vídeo</small>Simple Harmonic Motion<span>Inclui o caso da Passarela do Milênio, excitada pelo caminhar do público.</span></a>
+    <a href="https://phet.colorado.edu/pt_BR/simulations/resonance"><small>PhET · simulação</small>Ressonância<span>Vários osciladores na mesma base vibrando: só o sintonizado responde forte.</span></a>
+  </div><!--/web-->
+</section>

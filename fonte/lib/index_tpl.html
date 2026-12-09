@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oscilações e Ondas Mecânicas</title>
+<meta name="description" content="Página inicial da disciplina Oscilações e Ondas Mecânicas (Instituto Mauá de Tecnologia, 2027): kits de aula com conteúdo, simuladores, apostila, slides e exercícios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE: caderno de engenharia, direto e convidativo para alunos do 3º semestre.
+   IDEA: a capa de um caderno de laboratório; o semestre como um sinal que vai ganhando ingredientes.
+   PICTURE: um fasor girando que desenha a senoide ao vivo, ocupando a lateral do cabeçalho.
+   COLOUR/TYPE: tinta azul-escura, azul de sinal, laranja de excitação, papel milimetrado; Archivo + IBM Plex.
+   LAYOUT: cabeçalho escuro com o desenho; as 15 semanas com teoria e laboratório; como usar; avaliação. */
+:root{color-scheme:light dark;--e1:light-dark(#1D5BD6,#72A6FF);--e2:light-dark(#7A4CC2,#B596F0);--e3:light-dark(#B86A00,#F0A43A);--e4:light-dark(#1F7F48,#52C585);
+  --paper:light-dark(#F3F5F6,#0E151B);--panel:light-dark(#FFFFFF,#141E26);--ink:light-dark(#13202A,#E5ECF1);--muted:light-dark(#55636E,#93A3AF);
+  --grid:light-dark(#E1E7EB,#18242D);--line:light-dark(#C6D0D7,#2A3A45);--signal:light-dark(#1D5BD6,#72A6FF);--soft:light-dark(rgba(29,91,214,.09),rgba(114,166,255,.12));
+  --excite:light-dark(#B86A00,#F0A43A);--good:light-dark(#1F7F48,#52C585);--night:#13202A;
+  --fd:"Archivo","Helvetica Neue",Arial,sans-serif;--fb:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}a{color:var(--signal)}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(18px,3vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--night);color:#fff;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:24px 24px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center;padding-top:clamp(28px,5vw,56px);padding-bottom:clamp(28px,5vw,56px)}
+.kick{font-family:var(--fm);font-size:13px;color:#72A6FF}
+.hero h1{font-size:clamp(34px,5.2vw,56px);line-height:1.02;font-weight:800;margin:10px 0 14px;color:#fff}
+.hero p.lead{color:#B9C6CF;font-size:17px;max-width:46ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{font-size:13px;color:#DCE6EE;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 12px}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:#1D5BD6;color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:6px;min-height:44px}
+.cta:hover{background:#2f6ce4}
+.cta.ghost{background:transparent;border:1px solid rgba(255,255,255,.35)}.cta.ghost:hover{background:rgba(255,255,255,.08)}
+.fig{position:relative;min-height:300px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.fig{min-height:220px}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kick">Instituto Mauá de Tecnologia · 1º semestre de 2027</span>
+      <h1>Oscilações e Ondas Mecânicas</h1>
+      <p class="lead">Como estruturas e máquinas vibram, como prever essa vibração e como medi-la. Cada aula é um kit completo para estudar no seu ritmo.</p>
+    </div>
+    <div class="fig" aria-hidden="true"><svg id="hero"></svg></div>
+  </div>
+</header>
+
+<style>
+.band{padding:clamp(30px,4.5vw,56px) 0}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-bottom:20px}
+.sec-h h2{font-size:clamp(26px,3vw,34px);line-height:1.1}
+.sec-h p{color:var(--muted);max-width:60ch}
+.stage{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.stage:last-child{border-bottom:1px solid var(--line)}
+.stage .lab b{display:block;font-family:var(--fd);font-size:19px;line-height:1.2}
+.stage .lab span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.stage .lab i{font-style:normal;font-family:var(--fm);font-size:12px;color:var(--signal)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.card{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px 14px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--signal);transform:translateY(-2px)}
+.card .n{font-family:var(--fm);font-size:12px;color:var(--signal)}
+.card h3{font-size:17px;line-height:1.25}
+.card p{font-size:14px;color:var(--muted)}
+.card .go{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;font-weight:600}
+.card .go span{color:var(--signal)}
+.card.soon{background:transparent;border-style:dashed;color:var(--muted)}
+.card.soon .n{color:var(--muted)}
+.card.soon h3{color:var(--muted);font-weight:600}
+.pdf{position:relative;z-index:1}
+@media (max-width:700px){.stage{grid-template-columns:1fr;gap:10px}}
+</style>
+<style>
+.wk{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch;padding:8px 0;border-top:1px solid var(--line)}
+.wk .d{border-left:4px solid var(--c);padding:6px 0 6px 12px}
+.wk .d b{display:block;font-family:var(--fd);font-size:16px}
+.wk .d span{font-family:var(--fm);font-size:12px;color:var(--muted)}
+.wk .it{display:flex;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;text-decoration:none;color:var(--ink);transition:border-color .15s}
+.wk .it:hover{border-color:var(--c)}
+.wk .it small{font-family:var(--fm);font-size:11.5px;color:var(--c)}
+.wk .it b{font-size:15.5px;line-height:1.3}
+.wk .it span{font-size:13.5px;color:var(--muted)}
+.wk .it.lab small{color:var(--muted)}
+.prova{margin:6px 0 6px 140px;padding:8px 14px;border-radius:8px;background:var(--soft);border:1px dashed var(--signal);font-size:14px}
+.prova b{font-family:var(--fd)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-bottom:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.extra a{display:flex;flex-direction:column;gap:4px;background:var(--night);color:#fff;border-radius:10px;padding:18px 20px;text-decoration:none}
+.extra a b{font-family:var(--fd);font-size:20px}.extra a span{color:#B9C6CF;font-size:14.5px}
+.extra a:hover{outline:2px solid var(--signal)}
+@media (max-width:760px){.wk{grid-template-columns:1fr}.prova{margin-left:0}.extra{grid-template-columns:1fr}}
+</style>
+<main>
+<section class="band" id="semanas">
+  <div class="wrap">
+    <div class="sec-h"><h2>As 15 semanas</h2><p>Em cada semana, uma aula de teoria ou exercícios e uma atividade prática no laboratório.</p></div>
+    <div class="legend"><span><i style="background:var(--e1)"></i>MHS</span><span><i style="background:var(--e2)"></i>Amortecido</span><span><i style="background:var(--e3)"></i>Forçado</span><span><i style="background:var(--e4)"></i>Ondas</span><span><i style="background:var(--muted)"></i>Integração e revisão</span></div>
+    {{SEMANAS}}
+    <div class="extra">
+      <a href="projeto.html"><b>Projeto semestral →</b><span>Uma estrutura no Kit Mola que precisa resistir a um sismo de projeto: medir, modelar e estabilizar.</span></a>
+      <a href="exercicios.html"><b>Todos os exercícios →</b><span>Enunciado, resposta e resolução de todas as aulas, com filtros e impressão com ou sem gabarito.</span></a>
+    </div>
+  </div>
+</section>
+<style>
+.how{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.how div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
+.how b{display:flex;align-items:center;gap:8px;font-family:var(--fd);font-size:16px}
+.how b i{font-style:normal;font-family:var(--fm);font-size:12px;background:var(--signal);color:var(--panel);border-radius:4px;padding:1px 7px}
+.how p{font-size:14px;color:var(--muted);margin-top:6px}
+@media (max-width:900px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.how{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h"><h2>Como usar cada aula</h2><p>Toda aula abre numa página com quatro abas; todo roteiro de laboratório pode ser impresso.</p></div>
+    <div class="how">
+      <div><b><i>1</i>Conteúdo</b><p>A teoria com simuladores para mexer nos parâmetros, exemplos resolvidos, vídeos e capítulos dos livros.</p></div>
+      <div><b><i>2</i>Apostila</b><p>O mesmo conteúdo em folhas A4. Baixe o PDF ou imprima direto.</p></div>
+      <div><b><i>3</i>Slides</b><p>A apresentação da aula, com tela cheia e setas do teclado.</p></div>
+      <div><b><i>4</i>Exercícios</b><p>Livro, listas e inéditos, com resposta e resolução; imprima com ou sem gabarito.</p></div>
+      <div><b><i>+</i>Laboratório</b><p>Roteiro da prática da semana, com tratamento de dados e questões para o relatório.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.weights{display:flex;flex-direction:column;gap:10px}
+.w{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.w .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.w b{font-family:var(--fd)}
+.w .pct{font-family:var(--fm);font-size:15px;color:var(--signal);white-space:nowrap}
+.w p{font-size:14px;color:var(--muted);margin-top:2px}
+.bar{height:6px;background:var(--soft);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--signal);border-radius:3px}
+.paths{display:flex;flex-direction:column;gap:10px}
+.paths div{border-left:3px solid var(--excite);padding:4px 0 4px 14px}
+.paths b{font-family:var(--fd)}
+.paths p{font-size:14px;color:var(--muted)}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+footer{padding:22px 0 34px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <div class="sec-h"><h2>Avaliação</h2><p>Média final = 0,6 × média das provas (P1 e P2) + 0,4 × média dos trabalhos, ponderada assim:</p></div>
+      <div class="weights">
+        <div class="w"><div class="top"><b>T1 · Listas de exercícios</b><span class="pct">10 %</span></div><div class="bar"><i style="width:10%"></i></div></div>
+        <div class="w"><div class="top"><b>T2 · Relatórios das atividades práticas</b><span class="pct">60 %</span></div><div class="bar"><i style="width:60%"></i></div></div>
+        <div class="w"><div class="top"><b>T3 · Projeto semestral</b><span class="pct">30 %</span></div><p>Uma experiência de maior complexidade, entregue em etapas, com relatório final, apresentação e arguição.</p><div class="bar"><i style="width:30%"></i></div></div>
+      </div>
+      
+    </div>
+    <div>
+      <div class="sec-h"><h2>Um problema, três caminhos</h2></div>
+      <div class="paths">
+        <div><b>Modelo analítico</b><p>Escrever a equação do movimento e resolvê-la à mão.</p></div>
+        <div><b>Cálculo numérico</b><p>Resolver o mesmo modelo no computador, inclusive quando não há solução à mão.</p></div>
+        <div><b>Experimento</b><p>Medir no laboratório e confrontar a medida com o modelo.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Oscilações e Ondas Mecânicas · Instituto Mauá de Tecnologia · 2027</div></footer>
+
+<script>
+{
+/* fasor desenhando a senoide */
+const svg=document.getElementById('hero'), NS='http://www.w3.org/2000/svg';
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,R,cx,cy,x0,grid,circ,arm,dot,proj,pdot,wave,lab,t=0,last=performance.now();
+function layout(){
+  svg.innerHTML=''; W=svg.clientWidth; H=svg.clientHeight; if(!W||!H) return;
+  R=Math.min(H*0.34,W*0.16); cx=R+24; cy=H/2; x0=cx+R+36;
+  el('line',{x1:x0,y1:cy,x2:W-8,y2:cy,stroke:'rgba(255,255,255,.35)','stroke-width':1});
+  el('line',{x1:cx-R-14,y1:cy,x2:cx+R+14,y2:cy,stroke:'rgba(255,255,255,.25)','stroke-width':1});
+  el('line',{x1:cx,y1:cy-R-14,x2:cx,y2:cy+R+14,stroke:'rgba(255,255,255,.25)','stroke-width':1});
+  circ=el('circle',{cx,cy,r:R,fill:'none',stroke:'rgba(255,255,255,.35)','stroke-dasharray':'4 5'});
+  wave=el('path',{fill:'none',stroke:'#72A6FF','stroke-width':3,'stroke-linecap':'round'});
+  proj=el('line',{stroke:'rgba(114,166,255,.55)','stroke-width':1.2,'stroke-dasharray':'3 4'});
+  arm=el('line',{stroke:'#F0A43A','stroke-width':3.5,'stroke-linecap':'round'});
+  dot=el('circle',{r:6,fill:'#F0A43A'}); pdot=el('circle',{r:6,fill:'#72A6FF'});
+  lab=el('text',{x:W-10,y:cy-R-6,'text-anchor':'end',fill:'#B9C6CF','font-family':'IBM Plex Mono, monospace','font-size':13}); lab.textContent='x(t) = A sen(ωt + θ₀)';
+  draw();
+}
+function draw(){
+  if(!W) return; const w=1.4, th=w*t+0.5, px=cx+R*Math.cos(th), py=cy-R*Math.sin(th);
+  arm.setAttribute('x1',cx);arm.setAttribute('y1',cy);arm.setAttribute('x2',px);arm.setAttribute('y2',py);
+  dot.setAttribute('cx',px);dot.setAttribute('cy',py);
+  proj.setAttribute('x1',px);proj.setAttribute('y1',py);proj.setAttribute('x2',x0);proj.setAttribute('y2',py);
+  pdot.setAttribute('cx',x0);pdot.setAttribute('cy',py);
+  const len=W-8-x0, k=2*Math.PI/(len/1.6); let d='';
+  for(let i=0;i<=len;i+=3){ const y=cy-R*Math.sin(th-k*i*(1/w)*w); d+=(i?'L':'M')+(x0+i).toFixed(1)+' '+y.toFixed(1); }
+  wave.setAttribute('d',d);
+}
+function frame(now){ const dt=Math.min(.05,(now-last)/1000); last=now; t+=dt; draw(); requestAnimationFrame(frame); }
+const ro=new ResizeObserver(layout); ro.observe(svg); layout();
+if(!reduce) requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

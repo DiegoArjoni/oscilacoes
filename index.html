@@ -13,8 +13,8 @@
    IDEA: a capa de um caderno de laboratório; o semestre como um sinal que vai ganhando ingredientes.
    PICTURE: um fasor girando que desenha a senoide ao vivo, ocupando a lateral do cabeçalho.
    COLOUR/TYPE: tinta azul-escura, azul de sinal, laranja de excitação, papel milimetrado; Archivo + IBM Plex.
-   LAYOUT: cabeçalho escuro com o desenho; trilha das quatro etapas com as aulas; como usar; avaliação. */
-:root{color-scheme:light dark;
+   LAYOUT: cabeçalho escuro com o desenho; as 15 semanas com teoria e laboratório; como usar; avaliação. */
+:root{color-scheme:light dark;--e1:light-dark(#1D5BD6,#72A6FF);--e2:light-dark(#7A4CC2,#B596F0);--e3:light-dark(#B86A00,#F0A43A);--e4:light-dark(#1F7F48,#52C585);
   --paper:light-dark(#F3F5F6,#0E151B);--panel:light-dark(#FFFFFF,#141E26);--ink:light-dark(#13202A,#E5ECF1);--muted:light-dark(#55636E,#93A3AF);
   --grid:light-dark(#E1E7EB,#18242D);--line:light-dark(#C6D0D7,#2A3A45);--signal:light-dark(#1D5BD6,#72A6FF);--soft:light-dark(rgba(29,91,214,.09),rgba(114,166,255,.12));
   --excite:light-dark(#B86A00,#F0A43A);--good:light-dark(#1F7F48,#52C585);--night:#13202A;
@@ -81,14 +81,69 @@ a.card:hover{border-color:var(--signal);transform:translateY(-2px)}
 .pdf{position:relative;z-index:1}
 @media (max-width:700px){.stage{grid-template-columns:1fr;gap:10px}}
 </style>
+<style>
+.wk{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch;padding:8px 0;border-top:1px solid var(--line)}
+.wk .d{border-left:4px solid var(--c);padding:6px 0 6px 12px}
+.wk .d b{display:block;font-family:var(--fd);font-size:16px}
+.wk .d span{font-family:var(--fm);font-size:12px;color:var(--muted)}
+.wk .it{display:flex;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;text-decoration:none;color:var(--ink);transition:border-color .15s}
+.wk .it:hover{border-color:var(--c)}
+.wk .it small{font-family:var(--fm);font-size:11.5px;color:var(--c)}
+.wk .it b{font-size:15.5px;line-height:1.3}
+.wk .it span{font-size:13.5px;color:var(--muted)}
+.wk .it.lab small{color:var(--muted)}
+.prova{margin:6px 0 6px 140px;padding:8px 14px;border-radius:8px;background:var(--soft);border:1px dashed var(--signal);font-size:14px}
+.prova b{font-family:var(--fd)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-bottom:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.extra a{display:flex;flex-direction:column;gap:4px;background:var(--night);color:#fff;border-radius:10px;padding:18px 20px;text-decoration:none}
+.extra a b{font-family:var(--fd);font-size:20px}.extra a span{color:#B9C6CF;font-size:14.5px}
+.extra a:hover{outline:2px solid var(--signal)}
+@media (max-width:760px){.wk{grid-template-columns:1fr}.prova{margin-left:0}.extra{grid-template-columns:1fr}}
+</style>
 <main>
-<section class="band">
+<section class="band" id="semanas">
   <div class="wrap">
-    <div class="sec-h"><h2>As aulas</h2><p>Quatro etapas, cada uma acrescentando um ingrediente ao modelo. As aulas aparecem aqui conforme forem publicadas.</p></div>
-    <div id="trilha"></div>
+    <div class="sec-h"><h2>As 15 semanas</h2><p>Em cada semana, uma aula de teoria ou exercícios e uma atividade prática no laboratório.</p></div>
+    <div class="legend"><span><i style="background:var(--e1)"></i>MHS</span><span><i style="background:var(--e2)"></i>Amortecido</span><span><i style="background:var(--e3)"></i>Forçado</span><span><i style="background:var(--e4)"></i>Ondas</span><span><i style="background:var(--muted)"></i>Integração e revisão</span></div>
+    <div class="wk" style="--c:var(--e1)"><div class="d"><b>Semana 1</b><span>15 a 20/02</span></div>
+<a class="it" href="aula01.html"><small>Teoria</small><b>Apresentação e movimento periódico</b><span>A disciplina; período, frequência, rotação, amplitude, fase e a senoide.</span></a>
+<a class="it lab" href="lab01.html"><small>Laboratório</small><b>Medição de períodos e incertezas</b><span>Formação das equipes; medir bem um período com cronômetro e sensor.</span></a></div><div class="wk" style="--c:var(--e1)"><div class="d"><b>Semana 2</b><span>22 a 27/02</span></div>
+<a class="it" href="aula02.html"><small>Teoria</small><b>MHS: massa-mola e condições iniciais</b><span>Equação do MHS, frequência natural, amplitude e fase, mola vertical.</span></a>
+<a class="it lab" href="lab02.html"><small>Laboratório</small><b>Constante elástica: método estático e dinâmico</b><span>k por deformação e por período; linearização T² × m.</span></a></div><div class="wk" style="--c:var(--e1)"><div class="d"><b>Semana 3</b><span>01 a 06/03</span></div>
+<a class="it" href="aula03.html"><small>Teoria</small><b>Energia e frequência natural de estruturas e máquinas</b><span>Energia no MHS, método da energia, rigidez equivalente, frequência natural de estruturas.</span></a>
+<a class="it lab" href="lab03.html"><small>Laboratório</small><b>Rigidez equivalente e frequência natural de uma estrutura</b><span>Molas em série e em paralelo; régua em balanço como estrutura de um grau de liberdade.</span></a></div><div class="wk" style="--c:var(--e2)"><div class="d"><b>Semana 4</b><span>08 a 13/03</span></div>
+<a class="it" href="aula04.html"><small>Teoria</small><b>Oscilações amortecidas</b><span>Amortecimento viscoso, fator de amortecimento, regimes sub, crítico e superamortecido.</span></a>
+<a class="it lab" href="lab04.html"><small>Laboratório · projeto</small><b>Projeto: lançamento e definição dos temas</b><span>Montagem da estrutura de referência no Kit Mola e primeiras medições.</span></a></div><div class="wk" style="--c:var(--e2)"><div class="d"><b>Semana 5</b><span>15 a 20/03</span></div>
+<a class="it" href="aula05.html"><small>Teoria</small><b>Oscilações amortecidas: identificação dos parâmetros</b><span>Decremento logarítmico, energia dissipada, ajuste da envoltória e solução numérica.</span></a>
+<a class="it lab" href="lab05.html"><small>Laboratório</small><b>Oscilações amortecidas: medindo o amortecimento</b><span>Registro do decaimento livre; envoltória, decremento e fator de amortecimento.</span></a></div><div class="wk" style="--c:var(--e2)"><div class="d"><b>Semana 6</b><span>22 a 27/03</span></div>
+<a class="it" href="aula06.html"><small>Exercícios</small><b>Exercícios de MHS e oscilações amortecidas</b><span>Aula de exercícios: preparação para a P1.</span></a>
+<a class="it lab" href="lab06.html"><small>Laboratório</small><b>Oscilações amortecidas: comparação e modelo numérico</b><span>Diferentes amortecimentos; ajuste do modelo numérico aos dados.</span></a></div><div class="prova"><b>P1</b> · 29/03 a 03/04 · MHS e oscilações amortecidas</div><div class="wk" style="--c:var(--e3)"><div class="d"><b>Semana 7</b><span>05 a 10/04</span></div>
+<a class="it" href="aula07.html"><small>Teoria</small><b>Oscilações forçadas</b><span>Força harmônica sem amortecimento: regime permanente, batimento e ressonância.</span></a>
+<a class="it lab" href="lab07.html"><small>Laboratório · projeto</small><b>Projeto: modelo de um grau de liberdade</b><span>Rigidez, massa efetiva e amortecimento da estrutura; modelo numérico.</span></a></div><div class="wk" style="--c:var(--e3)"><div class="d"><b>Semana 8</b><span>12 a 17/04</span></div>
+<a class="it" href="aula08.html"><small>Teoria</small><b>Oscilações forçadas e ressonância</b><span>Fator de amplificação, fase, frequência de ressonância e efeito do amortecimento.</span></a>
+<a class="it lab" href="lab08.html"><small>Laboratório</small><b>Oscilador forçado: curva de ressonância</b><span>Massa-mola excitada por alto-falante; amplitude em função da frequência.</span></a></div><div class="wk" style="--c:var(--e3)"><div class="d"><b>Semana 9</b><span>19 a 24/04</span></div>
+<a class="it" href="aula09.html"><small>Exercícios</small><b>Exercícios de oscilações forçadas</b><span>Aula de exercícios sobre resposta forçada e ressonância.</span></a>
+<a class="it lab" href="lab09.html"><small>Laboratório</small><b>Oscilador forçado: fase e amortecimento</b><span>Defasagem força × deslocamento e largura da curva de ressonância.</span></a></div><div class="wk" style="--c:var(--e3)"><div class="d"><b>Semana 10</b><span>26/04 a 01/05</span></div>
+<a class="it" href="aula10.html"><small>Teoria</small><b>Transmissibilidade, isolamento e desbalanceamento</b><span>Força transmitida, isolamento de vibrações, excitação pela base, massa rotativa desbalanceada.</span></a>
+<a class="it lab" href="lab10.html"><small>Laboratório · projeto</small><b>Projeto: ensaio na mesa vibratória</b><span>Varredura de frequência na estrutura; transmissibilidade medida × modelo.</span></a></div><div class="wk" style="--c:var(--e3)"><div class="d"><b>Semana 11</b><span>03 a 08/05</span></div>
+<a class="it" href="aula11.html"><small>Teoria</small><b>Excitação impulsiva</b><span>Impulso, resposta ao impulso, pulsos curtos e longos, ensaio de impacto.</span></a>
+<a class="it lab" href="lab11.html"><small>Laboratório</small><b>Excitação impulsiva: ensaio de impacto</b><span>Identificar frequência natural e amortecimento a partir de uma pancada.</span></a></div><div class="wk" style="--c:var(--e4)"><div class="d"><b>Semana 12</b><span>10 a 15/05</span></div>
+<a class="it" href="aula12.html"><small>Teoria</small><b>Ondas mecânicas</b><span>Ondas progressivas, velocidade, energia, superposição e ondas estacionárias.</span></a>
+<a class="it lab" href="lab12.html"><small>Laboratório</small><b>Ondas estacionárias numa corda</b><span>Modos de vibração, velocidade da onda e tração na corda.</span></a></div><div class="wk" style="--c:var(--muted)"><div class="d"><b>Semana 13</b><span>17 a 22/05</span></div>
+<a class="it" href="aula13.html"><small>Exercícios</small><b>Exercícios integradores</b><span>Problemas que juntam MHS, amortecimento, resposta forçada e ondas.</span></a>
+<a class="it lab" href="lab13.html"><small>Laboratório · projeto</small><b>Projeto: estabilização e ensaio final</b><span>Implementar a solução, repetir os ensaios e comparar com o modelo.</span></a></div><div class="wk" style="--c:var(--muted)"><div class="d"><b>Semana 14</b><span>24 a 29/05</span></div>
+<a class="it" href="aula14.html"><small>Exercícios</small><b>Revisão para a P2</b><span>Revisão de oscilações forçadas, excitação rotativa e impulsiva e ondas.</span></a>
+<a class="it lab" href="lab14.html"><small>Laboratório · projeto</small><b>Projeto: apresentação e arguição</b><span>Apresentação das equipes, demonstração e arguição.</span></a></div><div class="prova"><b>P2</b> · 01 a 05/06 · oscilações forçadas, excitação rotativa e impulsiva, ondas</div><div class="wk" style="--c:var(--muted)"><div class="d"><b>Semana 15</b><span>07 a 12/06</span></div>
+<a class="it" href="aula15.html"><small>Teoria</small><b>Exercícios de revisão e dúvidas</b><span>Semana de reserva entre a P2 e a substitutiva.</span></a>
+<a class="it lab" href="lab15.html"><small>Laboratório</small><b>Atividades práticas complementares</b><span>Reposição de práticas e um desafio opcional: pêndulos acoplados.</span></a></div><div class="prova"><b>Substitutiva</b> · 14 a 19/06 · conforme o calendário acadêmico</div>
+    <div class="extra">
+      <a href="projeto.html"><b>Projeto semestral →</b><span>Uma estrutura no Kit Mola que precisa resistir a um sismo de projeto: medir, modelar e estabilizar.</span></a>
+      <a href="exercicios.html"><b>Todos os exercícios →</b><span>Enunciado, resposta e resolução de todas as aulas, com filtros e impressão com ou sem gabarito.</span></a>
+    </div>
   </div>
 </section>
-
 <style>
 .how{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .how div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
@@ -100,13 +155,13 @@ a.card:hover{border-color:var(--signal);transform:translateY(-2px)}
 </style>
 <section class="band" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-h"><h2>Como usar cada kit</h2><p>Toda aula abre numa página com cinco abas.</p></div>
+    <div class="sec-h"><h2>Como usar cada aula</h2><p>Toda aula abre numa página com quatro abas; todo roteiro de laboratório pode ser impresso.</p></div>
     <div class="how">
       <div><b><i>1</i>Conteúdo</b><p>A teoria com simuladores para mexer nos parâmetros, exemplos resolvidos, vídeos e capítulos dos livros.</p></div>
       <div><b><i>2</i>Apostila</b><p>O mesmo conteúdo em folhas A4. Baixe o PDF ou imprima direto.</p></div>
       <div><b><i>3</i>Slides</b><p>A apresentação da aula, com tela cheia e setas do teclado.</p></div>
-      <div><b><i>4</i>Livro</b><p>Exercícios do livro-texto, com resposta e resolução.</p></div>
-      <div><b><i>5</i>Novos</b><p>Exercícios inéditos por nível, com gabarito comentado.</p></div>
+      <div><b><i>4</i>Exercícios</b><p>Livro, listas e inéditos, com resposta e resolução; imprima com ou sem gabarito.</p></div>
+      <div><b><i>+</i>Laboratório</b><p>Roteiro da prática da semana, com tratamento de dados e questões para o relatório.</p></div>
     </div>
   </div>
 </section>
@@ -154,25 +209,6 @@ footer{padding:22px 0 34px;color:var(--muted);font-size:13px;border-top:1px soli
 
 <script>
 {
-/* Para publicar uma aula nova: preencha "arquivo" (e "pdf") no item correspondente. */
-const ETAPAS=[
-  {nome:'Movimento harmônico simples',sub:'massa + rigidez, sem perdas',aulas:[
-    {n:1,titulo:'Apresentação e movimento periódico',resumo:'Período, frequência, rotação, amplitude, fase e a senoide.',arquivo:'aula01.html',pdf:'pdf/aula01-apostila.pdf'},
-    {n:2,titulo:'MHS: massa-mola e condições iniciais',resumo:'Equação do MHS, frequência natural, amplitude e fase, mola vertical.',arquivo:'aula02.html',pdf:'pdf/aula02-apostila.pdf'},
-    {n:3,titulo:'Energia no MHS',resumo:'Conservação da energia, gráficos de energia, método da energia.',arquivo:'aula03.html',pdf:'pdf/aula03-apostila.pdf'}]},
-  {nome:'Movimento amortecido',sub:'+ dissipação de energia',aulas:[{titulo:'Em preparação',resumo:'Amortecimento viscoso, regimes de resposta, decaimento.'}]},
-  {nome:'Movimento forçado',sub:'+ força externa periódica',aulas:[{titulo:'Em preparação',resumo:'Ressonância, isolamento de vibrações, desbalanceamento.'}]},
-  {nome:'Ondas mecânicas',sub:'+ propagação no meio',aulas:[{titulo:'Em preparação',resumo:'Ondas progressivas e estacionárias, modos de vibração.'}]}
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('trilha').innerHTML=ETAPAS.map((e,i)=>`
-  <div class="stage"><div class="lab"><i>Etapa ${i+1}</i><b>${esc(e.nome)}</b><span>${esc(e.sub)}</span></div>
-  <div class="cards">${e.aulas.map(a=>a.arquivo?`
-    <a class="card" href="${esc(a.arquivo)}" target="_blank" rel="noopener"><span class="n">Aula ${a.n}</span><h3>${esc(a.titulo)}</h3><p>${esc(a.resumo)}</p>
-      <span class="go"><span>Abrir aula →</span></span></a>`:`
-    <div class="card soon"><span class="n">${a.n?'Aula '+a.n:'Em breve'}</span><h3>${esc(a.titulo)}</h3><p>${esc(a.resumo)}</p></div>`).join('')}
-  </div></div>`).join('');
-
 /* fasor desenhando a senoide */
 const svg=document.getElementById('hero'), NS='http://www.w3.org/2000/svg';
 const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;};

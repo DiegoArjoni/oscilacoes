@@ -266,3 +266,102 @@ FIG.scotch = () => {
 FIG.n_a1_graf = () => plot({ w: 600, h: 240, x: [0, 1.6, 0.2], y: [-3.5, 3.5, 1], xl: 't (s)', yl: 'x (cm)', aria: 'x(t) com amplitude 3 cm, período 0,8 s e x(0) negativo descendo', curves: [{ f: t => 3 * Math.sin(TAU / 0.8 * t + Math.PI + Math.PI / 6), cls: 'c1' }], dots: [{ x: 0, y: -1.5, cls: 'c3' }] });
 
 module.exports = { FIG, plot };
+
+// ======== figuras das aulas 3 a 15 ========
+const M_ = (r, z) => 1 / Math.sqrt((1 - r * r) ** 2 + (2 * z * r) ** 2);
+const TR_ = (r, z) => Math.sqrt(1 + (2 * z * r) ** 2) * M_(r, z);
+const clip = (v, a) => Math.max(-a, Math.min(a, v));
+const ZC = [['c3', 0.05], ['c2', 0.1], ['c1', 0.2], ['c4', 0.5], ['mut', 1.0]];
+FIG.regimes = () => {
+  const w = TAU, sub = t => { const z = 0.1, wd = w * Math.sqrt(1 - z * z); return Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t)); };
+  const cri = t => (1 + w * t) * Math.exp(-w * t);
+  const sup = t => { const z = 2, q = Math.sqrt(z * z - 1), s1 = -w * (z - q), s2 = -w * (z + q); return (s2 * Math.exp(s1 * t) - s1 * Math.exp(s2 * t)) / (s2 - s1); };
+  return plot({ w: 600, h: 260, x: [0, 3, 0.5], y: [-1, 1.1, 0.5], xl: 't / T₀', yl: 'x / x₀', aria: 'Resposta livre nos três regimes de amortecimento',
+    curves: [{ f: sub, cls: 'c1' }, { f: cri, cls: 'c3' }, { f: sup, cls: 'c2' }],
+    texts: [{ x: 0.55, y: -0.82, t: 'subamortecido (ζ = 0,1)', cls: 'c1' }, { x: 0.42, y: 0.62, t: 'crítico (ζ = 1)', cls: 'c3' }, { x: 1.45, y: 0.62, t: 'superamortecido (ζ = 2)', cls: 'c2' }] });
+};
+FIG.envoltoria = () => {
+  const z = 0.06, w = TAU, wd = w * Math.sqrt(1 - z * z), x = t => Math.exp(-z * w * t) * Math.cos(wd * t);
+  const Td = TAU / wd;
+  return plot({ w: 600, h: 260, x: [0, 5, 1], y: [-1.1, 1.15, 0.5], xl: 't (s)', yl: 'x', aria: 'Decaimento subamortecido com envoltória exponencial',
+    curves: [{ f: x, cls: 'c1' }, { f: t => Math.exp(-z * w * t), cls: 'c2', dash: 1 }, { f: t => -Math.exp(-z * w * t), cls: 'c2', dash: 1 }],
+    dots: [{ x: 0, y: 1, t: 'x₁', cls: 'c3', dx: 8, dy: 4 }, { x: Td, y: Math.exp(-z * w * Td), t: 'x₂', cls: 'c3', dx: 6, dy: -8 }, { x: 2 * Td, y: Math.exp(-2 * z * w * Td), t: 'x₃', cls: 'c3', dx: 6, dy: -8 }],
+    spans: [{ a: 3 * Td, b: 4 * Td, y: 0.75, t: 'T_d' }], texts: [{ x: 4.95, y: 0.5, t: '±C e^(−γt)', cls: 'c2', anchor: 'end' }] });
+};
+FIG.amplificacao = () => plot({ w: 600, h: 280, x: [0, 3, 0.5], y: [0, 6, 1], xl: 'r = ω_F / ω₀', yl: 'M = A / (F₀/k)', aria: 'Fator de amplificação para vários amortecimentos',
+  curves: ZC.map(([c, z]) => ({ f: r => Math.min(M_(r, z), 6.3), cls: c, n: 800 })),
+  hlines: [{ y: 1, cls: 'mut', t: 'M = 1' }],
+  texts: [{ x: 1.08, y: 5.7, t: 'ζ = 0,05', cls: 'c3' }, { x: 1.12, y: 4.6, t: '0,1', cls: 'c2' }, { x: 1.1, y: 2.75, t: '0,2', cls: 'c1' }, { x: 1.25, y: 1.25, t: '0,5', cls: 'c4' }, { x: 0.35, y: 0.55, t: '1,0', cls: 'mut' }] });
+FIG.fase = () => plot({ w: 600, h: 260, x: [0, 3, 0.5], y: [0, 180, 45], xl: 'r = ω_F / ω₀', yl: 'φ (graus)', aria: 'Ângulo de fase em função da razão de frequências',
+  curves: ZC.map(([c, z]) => ({ f: r => Math.atan2(2 * z * r, 1 - r * r) * 180 / Math.PI, cls: c, n: 800 })),
+  hlines: [{ y: 90, cls: 'mut', t: '90° na ressonância' }] });
+FIG.transmiss = () => plot({ w: 600, h: 280, x: [0, 4, 0.5], y: [0, 5, 1], xl: 'r = ω / ω₀', yl: 'TR', aria: 'Transmissibilidade para vários amortecimentos',
+  curves: ZC.slice(0, 4).map(([c, z]) => ({ f: r => Math.min(TR_(r, z), 5.3), cls: c, n: 800 })),
+  hlines: [{ y: 1, cls: 'mut' }], vlines: [{ x: Math.SQRT2, cls: 'ink', t: 'r = √2', from: 0, to: 5, ty: 4.2 }],
+  texts: [{ x: 2.3, y: 1.4, t: 'isolamento: TR < 1', cls: 'c1' }, { x: 0.15, y: 4.4, t: 'amplificação', cls: 'c3' }] });
+FIG.desbal = () => plot({ w: 600, h: 260, x: [0, 4, 0.5], y: [0, 5, 1], xl: 'r = ω / ω₀', yl: 'M X / (m₀ e)', aria: 'Resposta à massa rotativa desbalanceada',
+  curves: ZC.slice(0, 4).map(([c, z]) => ({ f: r => Math.min(r * r * M_(r, z), 5.3), cls: c, n: 800 })), hlines: [{ y: 1, cls: 'mut', t: '→ 1 em alta rotação' }] });
+FIG.batimento = () => plot({ w: 600, h: 240, x: [0, 20, 2], y: [-2.3, 2.3, 1], xl: 't (s)', yl: 'x', aria: 'Batimento entre frequência natural e de excitação',
+  curves: [{ f: t => Math.sin(TAU * 1.0 * t) - Math.sin(TAU * 1.1 * t), cls: 'c1', n: 1600 }, { f: t => 2 * Math.abs(Math.sin(Math.PI * 0.1 * t)), cls: 'c2', dash: 1 }, { f: t => -2 * Math.abs(Math.sin(Math.PI * 0.1 * t)), cls: 'c2', dash: 1 }] });
+FIG.ressonancia0 = () => plot({ w: 600, h: 240, x: [0, 10, 1], y: [-6, 6, 2], xl: 't (s)', yl: 'x', aria: 'Ressonância sem amortecimento: amplitude crescendo linearmente',
+  curves: [{ f: t => 0.5 * t * Math.sin(TAU * t), cls: 'c3', n: 1600 }, { f: t => 0.5 * t, cls: 'mut', dash: 1 }, { f: t => -0.5 * t, cls: 'mut', dash: 1 }] });
+FIG.transiente = () => { const z = 0.08, w0 = TAU, wf = 0.7 * TAU, r = 0.7; const Mr = M_(r, z), ph = Math.atan2(2 * z * r, 1 - r * r);
+  // solução completa a partir do repouso (aproximação numérica por RK4)
+  const pts = []; let x = 0, v = 0, t = 0; const h = 0.002; const f = (t, x, v) => Math.sin(wf * t) * w0 * w0 - 2 * z * w0 * v - w0 * w0 * x;
+  for (let i = 0; i <= 12 / h; i++) { if (i % 5 === 0) pts.push([t, x]); const a1 = f(t, x, v), k1x = v, k2x = v + h / 2 * a1, a2 = f(t + h / 2, x + h / 2 * k1x, v + h / 2 * a1), k3x = v + h / 2 * a2, a3 = f(t + h / 2, x + h / 2 * k2x, v + h / 2 * a2), k4x = v + h * a3, a4 = f(t + h, x + h * k3x, v + h * a3); x += h / 6 * (k1x + 2 * k2x + 2 * k3x + k4x); v += h / 6 * (a1 + 2 * a2 + 2 * a3 + a4); t += h; }
+  const interp = tt => { const i = Math.min(pts.length - 2, Math.floor(tt / (5 * h))); return pts[i][1]; };
+  return plot({ w: 600, h: 250, x: [0, 12, 2], y: [-2.6, 2.6, 1], xl: 't (s)', yl: 'x / (F₀/k)', aria: 'Resposta completa: regime transitório e permanente',
+    curves: [{ f: interp, cls: 'c1', n: 1200 }, { f: t => Mr * Math.sin(wf * t - ph), cls: 'c2', dash: 1 }],
+    texts: [{ x: 0.3, y: 2.25, t: 'transitório + permanente', cls: 'c1' }, { x: 7.2, y: 2.25, t: 'só permanente', cls: 'c2' }] }); };
+FIG.impulso = () => { const z = 0.05, w = TAU, wd = w * Math.sqrt(1 - z * z);
+  return plot({ w: 600, h: 240, x: [0, 5, 1], y: [-1.1, 1.1, 0.5], xl: 't (s)', yl: 'x / (I/mω_d)', aria: 'Resposta ao impulso de um sistema subamortecido',
+    curves: [{ f: t => Math.exp(-z * w * t) * Math.sin(wd * t), cls: 'c1' }], dots: [{ x: 0, y: 0, t: 'impulso I em t = 0', cls: 'c3', dx: 8, dy: -10 }] }); };
+FIG.pulso = () => plot({ w: 600, h: 240, x: [0, 1.6, 0.2], y: [0, 2.2, 0.5], xl: 't_d / T₀', yl: 'x_máx / (F₀/k)', aria: 'Resposta máxima a um pulso retangular em função da duração',
+  curves: [{ f: u => u < 0.5 ? 2 * Math.abs(Math.sin(Math.PI * u)) : 2, cls: 'c1', n: 600, from: 0.001 }, { f: u => TAU * u, cls: 'c2', dash: 1, from: 0, to: 0.33 }],
+  texts: [{ x: 0.2, y: 1.95, t: 'impulso: x ≈ I/(mω₀)', cls: 'c2' }, { x: 0.75, y: 1.75, t: 'pulso longo: 2 F₀/k', cls: 'c1' }] });
+FIG.onda = () => plot({ w: 600, h: 230, x: [0, 2, 0.25], y: [-1.4, 1.4, 0.5], xl: 'x (m)', yl: 'y', aria: 'Onda progressiva em dois instantes',
+  curves: [{ f: x => Math.sin(TAU * x), cls: 'c1' }, { f: x => Math.sin(TAU * (x - 0.15)), cls: 'c2', dash: 1 }],
+  spans: [{ a: 0.25, b: 1.25, y: 1.2, t: 'λ' }], texts: [{ x: 1.02, y: -1.25, t: 'tracejada: um instante depois →', cls: 'c2' }] });
+FIG.modos = () => { const id = 'm' + (++uid); let s = `<svg viewBox="0 0 600 300" role="img" aria-label="Três primeiros modos de uma corda fixa nas extremidades" class="diag">`;
+  [1, 2, 3].forEach((n, i) => { const y0 = 55 + i * 92, x0 = 40, L = 400;
+    s += `<line class="ink" stroke-width="4" x1="${x0}" y1="${y0 - 26}" x2="${x0}" y2="${y0 + 26}"/><line class="ink" stroke-width="4" x1="${x0 + L}" y1="${y0 - 26}" x2="${x0 + L}" y2="${y0 + 26}"/>`;
+    [1, -1].forEach((sg, k) => { let d = ''; for (let j = 0; j <= 200; j++) { const u = j / 200; d += (j ? 'L' : 'M') + (x0 + u * L).toFixed(1) + ' ' + (y0 - sg * 24 * Math.sin(n * Math.PI * u)).toFixed(1); } s += `<path class="${k ? 'c2' : 'c1'} ln${k ? ' dash' : ''}" d="${d}"/>`; });
+    for (let j = 1; j < n; j++) s += `<circle class="c3 fill" cx="${x0 + L * j / n}" cy="${y0}" r="4"/>`;
+    s += `<text class="an" x="${x0 + L + 14}" y="${y0 + 4}">n = ${n}: L = ${n === 1 ? 'λ/2' : n === 2 ? 'λ' : '3λ/2'}</text>`; });
+  return s + '</svg>'; };
+FIG.molas_sp = () => { let s = `<svg viewBox="0 0 600 190" role="img" aria-label="Molas em paralelo e em série" class="diag">`;
+  s += hatchV(40, 20, 170);
+  s += spring(40, 50, 220, 50, 7, 8) + spring(40, 100, 220, 100, 7, 8) + `<rect class="blk" x="220" y="30" width="50" height="90" rx="3"/><text class="lb" x="245" y="80" text-anchor="middle">m</text>`;
+  s += `<text class="an mut" x="130" y="35" text-anchor="middle">k₁</text><text class="an mut" x="130" y="135" text-anchor="middle">k₂</text><text class="an" x="155" y="165" text-anchor="middle">paralelo: k_eq = k₁ + k₂</text>`;
+  s += hatchV(330, 60, 110) + spring(330, 85, 430, 85, 5, 8) + `<circle class="ink fill" cx="430" cy="85" r="3"/>` + spring(430, 85, 520, 85, 5, 8) + `<rect class="blk" x="520" y="62" width="46" height="46" rx="3"/><text class="lb" x="543" y="90" text-anchor="middle">m</text>`;
+  s += `<text class="an mut" x="380" y="65" text-anchor="middle">k₁</text><text class="an mut" x="475" y="65" text-anchor="middle">k₂</text><text class="an" x="450" y="150" text-anchor="middle">série: 1/k_eq = 1/k₁ + 1/k₂</text>`;
+  return s + '</svg>'; };
+FIG.estruturas = () => { const id = 'm' + (++uid); let s = `<svg viewBox="0 0 600 230" role="img" aria-label="Viga em balanço, viga biapoiada e pórtico de um pavimento como molas" class="diag">${arrowDefs(id)}`;
+  // balanço
+  s += hatchV(30, 40, 110) + `<path class="c1 ln thick" d="M30 75 Q110 80 170 95"/><rect class="blk" x="160" y="80" width="26" height="26" rx="2"/><text class="an" x="100" y="150" text-anchor="middle">balanço: k = 3EI/L³</text>`;
+  // biapoiada
+  s += `<line class="c1 ln thick" x1="225" y1="75" x2="385" y2="75"/><path class="ink" d="M225 75 l-10 18 h20 z" fill="none" stroke-width="1.5"/><path class="ink" d="M385 75 l-10 18 h20 z" fill="none" stroke-width="1.5"/><rect class="blk" x="292" y="50" width="26" height="26" rx="2"/><text class="an" x="305" y="150" text-anchor="middle">biapoiada: k = 48EI/L³</text>`;
+  // pórtico
+  s += hatchH(190, 430, 580) + `<path class="c1 ln thick" d="M450 190 C450 150 462 110 470 70"/><path class="c1 ln thick" d="M560 190 C560 150 572 110 580 70"/><rect class="blk" x="462" y="56" width="126" height="18" rx="2"/><line class="c2 ln" x1="525" y1="40" x2="575" y2="40" marker-end="url(#${id})"/><text class="an c2" x="530" y="33">x</text><text class="an" x="512" y="215" text-anchor="middle">pórtico: k = 2·12EI/h³</text>`;
+  return s + '</svg>'; };
+FIG.predio = () => { const id = 'm' + (++uid); let s = `<svg viewBox="0 0 560 300" role="img" aria-label="Pórtico de dois pavimentos com amortecedor de massa sintonizado no topo, sobre mesa vibratória" class="diag">${arrowDefs(id)}`;
+  s += `<rect class="blk" x="90" y="250" width="300" height="16" rx="3"/><text class="an mut" x="240" y="288" text-anchor="middle">mesa vibratória: x_b(t) = X_b sen(ωt)</text>`;
+  s += `<line class="c2 ln" x1="400" y1="258" x2="450" y2="258" marker-start="url(#${id})" marker-end="url(#${id})"/>`;
+  [[250, 170], [170, 90]].forEach(([yb, yt], i) => { s += `<line class="c1 ln thick" x1="${130 + i * 6}" y1="${yb}" x2="${136 + i * 6}" y2="${yt}"/><line class="c1 ln thick" x1="${350 + i * 6}" y1="${yb}" x2="${356 + i * 6}" y2="${yt}"/>`; s += `<rect class="blk" x="${120 + i * 12}" y="${yt - 12}" width="250" height="14" rx="2"/><text class="an mut" x="${400 + i * 10}" y="${yt}">pavimento ${i + 1}</text>`; });
+  s += `<line class="c4 ln dash" x1="136" y1="170" x2="362" y2="90"/><text class="an c4" x="180" y="138">diagonal</text>`;
+  s += `<line class="ink" x1="250" y1="78" x2="250" y2="40"/>` + spring(250, 40, 300, 40, 4, 6).replace('class="spring"', 'class="spring" style="stroke:var(--excite)"') + `<rect class="blk" x="300" y="30" width="26" height="20" rx="2"/><text class="an c2" x="335" y="44">AMS (massa sintonizada)</text>`;
+  return s + '</svg>'; };
+FIG.mesa = () => { const id = 'm' + (++uid); let s = `<svg viewBox="0 0 600 220" role="img" aria-label="Mesa vibratória: motor com manivela movendo um carrinho no trilho" class="diag">${arrowDefs(id)}`;
+  s += hatchH(170, 20, 580) + `<rect class="blk" x="250" y="120" width="170" height="40" rx="4"/><circle class="ink fill" cx="280" cy="166" r="6"/><circle class="ink fill" cx="390" cy="166" r="6"/><text class="lb" x="335" y="145" text-anchor="middle">carrinho (base)</text>`;
+  s += `<rect class="blk" x="300" y="40" width="70" height="80" rx="2" fill-opacity=".4"/><text class="an mut" x="335" y="32" text-anchor="middle">estrutura</text>`;
+  s += `<rect class="blk" x="50" y="105" width="60" height="55" rx="4"/><text class="an mut" x="80" y="96" text-anchor="middle">motor</text><circle class="mut ln dash thin" cx="140" cy="132" r="22"/><circle class="ink fill" cx="140" cy="132" r="4"/><line class="ink" stroke-width="4" x1="140" y1="132" x2="156" y2="117"/><line class="c1 ln thick" x1="156" y1="117" x2="250" y2="140"/><text class="an c1" x="200" y="115" text-anchor="middle">biela</text>`;
+  s += `<line class="c2 ln" x1="440" y1="140" x2="500" y2="140" marker-start="url(#${id})" marker-end="url(#${id})"/><text class="an c2" x="470" y="130" text-anchor="middle">x_b(t)</text><text class="an mut" x="300" y="205" text-anchor="middle">rotação do motor (fonte ajustável) define ω; o raio da manivela define X_b</text>`;
+  return s + '</svg>'; };
+FIG.maquina = () => { const id = 'm' + (++uid); let s = `<svg viewBox="0 0 560 230" role="img" aria-label="Máquina com rotor desbalanceado sobre apoios elásticos" class="diag">${arrowDefs(id)}`;
+  s += hatchH(200, 80, 480) + spring(170, 200, 170, 140, 5, 10) + spring(390, 200, 390, 140, 5, 10) + `<line class="ink" x1="270" y1="198" x2="270" y2="160"/><rect class="blk" x="258" y="160" width="24" height="20"/><line class="ink" x1="290" y1="140" x2="290" y2="178"/>`;
+  s += `<rect class="blk" x="130" y="60" width="300" height="80" rx="6"/><circle class="mut ln dash thin" cx="280" cy="100" r="28"/><circle class="ink fill" cx="280" cy="100" r="4"/><line class="ink" x1="280" y1="100" x2="300" y2="80"/><circle class="c3 fill" cx="300" cy="80" r="7"/><text class="an c3" x="310" y="76">m₀, excentricidade e</text>`;
+  s += `<text class="an mut" x="150" y="170">k/2</text><text class="an mut" x="400" y="170">k/2</text><text class="an mut" x="296" y="194">c</text><text class="an" x="140" y="52">massa total M</text>`;
+  s += `<line class="c2 ln" x1="460" y1="70" x2="460" y2="130" marker-start="url(#${id})" marker-end="url(#${id})"/><text class="an c2" x="468" y="104">x(t)</text>`;
+  return s + '</svg>'; };
+FIG.ex_mha_graf = () => { const g = 0.35, wd = TAU / 1.2; return plot({ w: 600, h: 240, x: [0, 6, 0.6], y: [-6, 6, 2], xl: 't (s)', yl: 'x (cm)', aria: 'Registro de decaimento livre para leitura de picos',
+  curves: [{ f: t => 5 * Math.exp(-g * t) * Math.cos(wd * t), cls: 'c1', n: 1200 }], dots: [0, 1, 2, 3, 4].map(k => ({ x: 1.2 * k, y: 5 * Math.exp(-g * 1.2 * k), cls: 'c3' })) }); };

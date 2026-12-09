@@ -1,0 +1,25 @@
+<article class="ex" data-fonte="novo" data-nivel="1" data-ctx="MHS · energia">
+<div class="enun"><p>Um bloco de 0,20 kg oscila com \(x = 0{,}050\operatorname{sen}(10t + \pi/6)\) (SI). Calcule \(x_0\), \(v_0\), a energia mecânica e a velocidade quando \(x = 0{,}030\) m.</p></div><!--/enun-->
+<div class="resp"><p>x₀ = 25 mm; v₀ ≈ 0,43 m/s; E = 25 mJ; |v| = 0,40 m/s</p></div><!--/resp-->
+<div class="sol"><p>\(x_0 = 0{,}050\operatorname{sen}(\pi/6) = 0{,}025\) m; \(v_0 = 0{,}50\cos(\pi/6) = 0{,}433\) m/s.</p><p>\(E = \tfrac12 m\omega^2A^2 = \tfrac12 \times 0{,}20 \times 100 \times 0{,}0025 = 0{,}025\) J. \(|v| = \omega\sqrt{A^2 - x^2} = 10 \times 0{,}040 = 0{,}40\) m/s.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="2" data-ctx="amortecido · identificação">
+<div class="enun"><p>Um sistema de 2,0 kg, solto de 30 mm, tem picos sucessivos de 30, 24 e 19,2 mm, separados de 0,40 s. Determine δ, ζ, \(\omega_d\), \(\omega_0\), \(k\) e \(b\).</p></div><!--/enun-->
+<div class="resp"><p>δ = 0,223; ζ = 0,035; ω_d = 15,7 rad/s; ω₀ ≈ 15,7 rad/s; k ≈ 494 N/m; b ≈ 2,2 N·s/m</p></div><!--/resp-->
+<div class="sol"><p>\(\delta = \ln(30/24) = 0{,}223\); \(\zeta = \delta/\sqrt{4\pi^2 + \delta^2} = 0{,}0355\).</p><p>\(\omega_d = 2\pi/0{,}40 = 15{,}71\) rad/s; \(\omega_0 = \omega_d/\sqrt{1 - \zeta^2} = 15{,}72\) rad/s. \(k = m\omega_0^2 = 494\) N/m; \(b = 2m\zeta\omega_0 = 2{,}2\) N·s/m.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="2" data-ctx="forçado · projeto">
+<div class="enun"><p>O sistema do exercício anterior recebe uma força \(F_0\operatorname{sen}(\omega t)\) com \(F_0 = 5{,}0\) N. Em que faixa de ω a amplitude fica acima de 50 mm?</p></div><!--/enun-->
+<div class="resp"><p>aproximadamente 14,1 a 17,1 rad/s</p></div><!--/resp-->
+<div class="sol"><p>\(F_0/k = 10{,}1\) mm; precisa \(M \gt 4{,}94\): \((1 - r^2)^2 + (0{,}071r)^2 \lt 0{,}0410\).</p><p>Com \(u = r^2\): \(u^2 - 1{,}995u + 0{,}959 \lt 0\) → \(u\) entre 0,808 e 1,187 → \(r\) entre 0,899 e 1,090 → ω entre 14,1 e 17,1 rad/s.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="2" data-ctx="ondas · laboratório">
+<div class="enun"><p>No laboratório, uma corda de 1,50 m é excitada a 60 Hz e mostra três ventres. (a) Qual é a velocidade da onda? (b) Se μ = 1,0 g/m, qual é a tração? (c) Para ver dois ventres na mesma frequência, a tração deve aumentar ou diminuir, e para quanto?</p></div><!--/enun-->
+<div class="resp"><p>(a) 60 m/s (b) 3,6 N (c) aumentar, para 8,1 N</p></div><!--/resp-->
+<div class="sol"><p>(a) \(\lambda = 2L/3 = 1{,}0\) m; \(v = 60\) m/s. (b) \(T = \mu v^2 = 3{,}6\) N. (c) Com \(n = 2\): \(\lambda = 1{,}5\) m, \(v = 90\) m/s, \(T = 8{,}1\) N.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="novo" data-nivel="3" data-ctx="integrador · estrutura">
+<div class="enun"><p>Um pavimento-modelo de 3,0 kg sobre quatro colunas tem rigidez lateral total de 600 N/m e ζ = 0,03. (a) Calcule \(f_n\). (b) A mesa vibratória move a base com 4,0 mm na própria \(f_n\): qual o deslocamento do topo? (c) Diagonais elevam a rigidez para 2 400 N/m. Com a mesa na mesma frequência de antes, qual o novo deslocamento do topo?</p></div><!--/enun-->
+<div class="resp"><p>(a) 2,25 Hz (b) ≈ 67 mm (c) ≈ 5,3 mm</p></div><!--/resp-->
+<div class="sol"><p>(a) \(\omega_0 = \sqrt{200} = 14{,}1\) rad/s, \(f_n = 2{,}25\) Hz.</p><p>(b) \(r = 1\): \(TR = \sqrt{1 + 0{,}0036}/0{,}06 = 16{,}7\); \(X = 67\) mm.</p><p>(c) \(f_n\) dobra, \(r = 0{,}5\): \(M = 1/\sqrt{0{,}5625 + 0{,}0009} = 1{,}33\), \(TR = 1{,}33\); \(X = 5{,}3\) mm.</p></div><!--/sol-->
+</article>

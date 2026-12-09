@@ -36,6 +36,19 @@ a{color:var(--signal)}
 .idt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
 .idt b{font-family:var(--f-display);font-size:1.18em;line-height:1.15}
 .idt span{color:var(--muted);font-size:.86em}
+.topnav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;font-size:.88em}
+.topnav a{color:var(--muted);text-decoration:none}.topnav a:hover{color:var(--signal)}
+.topnav .home{font-weight:600;color:var(--signal)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+.goto select{font-size:14px;padding:4px 6px;max-width:230px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bar-in.notabs{padding-bottom:12px}
+.chip{display:inline-flex;align-items:center;font-family:var(--f-mono);font-size:.78em;padding:3px 10px;border-radius:999px;border:1px solid currentColor;width:fit-content}
+.chip.good{color:var(--good)}.chip.warn{color:var(--excite)}.chip.crit{color:var(--crit);background:var(--crit-soft)}.chip.info{color:var(--signal)}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:18px;margin-top:10px}
+.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 14px;min-width:min(100%,240px)}
+.pager a small{color:var(--muted);font-size:.78em}.pager a b{font-weight:600}.pager a:hover{border-color:var(--signal)}
+.pager .nx{text-align:right;margin-left:auto}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px 11px;min-height:44px;text-decoration:none;color:var(--muted);font-size:.9em;font-weight:500;border-bottom:3px solid transparent}
@@ -49,14 +62,13 @@ a{color:var(--signal)}
 </head>
 <body>
 <header class="bar"><div class="bar-in">
+  <div class="topnav">
+    <a class="home" href="index.html">← Início</a>
+    <nav class="links" aria-label="Navegação do curso"><a href="index.html#semanas">Semanas</a><a href="projeto.html">Projeto</a><a href="exercicios.html">Exercícios</a>
+      <label class="goto"><span class="sr">Ir para</span><select id="goto" aria-label="Ir para outra página do curso">{{GOTO}}</select></label></nav>
+  </div>
   <div class="idt"><b>{{HEAD}}</b><span>{{SUB}}</span></div>
-  <nav class="tabs" aria-label="Partes do kit">
-    <a href="#conteudo"><i>1</i>Conteúdo</a>
-    <a href="#apostila"><i>2</i>Apostila A4</a>
-    <a href="#slides"><i>3</i>Slides</a>
-    <a href="#livro"><i>4</i>Exercícios do livro</a>
-    <a href="#novos"><i>5</i>Exercícios novos</a>
-  </nav>
+  {{TABS}}
 </div></header>
 
 <style>
@@ -174,4 +186,38 @@ a.btn.primary{background:var(--signal);color:var(--panel);border-color:var(--sig
 .ask{font-size:.93em;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;max-width:90ch;grid-column:1/-1}
 .ask b{color:var(--ink)}
 .print-only{display:none}
+/* exercícios unificados */
+.extools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.extools .grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.extools .lbl{font-size:.8em;color:var(--muted)}
+.exgroup{display:flex;flex-direction:column;gap:12px}
+.exgroup>h2{font-size:1.25em;margin-top:8px}
+.exq{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+.exq .k{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;font-family:var(--f-mono);font-size:.74em;color:var(--muted)}
+.exq .k b{font-family:var(--f-display);font-size:1.3em;color:var(--ink)}
+.exq .src{padding:1px 8px;border-radius:999px;border:1px solid var(--line)}
+.exq .src.novo{color:var(--signal);border-color:var(--signal)}.exq .src.livro{color:var(--excite);border-color:var(--excite)}.exq .src.lista{color:var(--violet);border-color:var(--violet)}
+.exq .lvl{padding:1px 8px;border-radius:999px;border:1px solid currentColor}
+.exq .lvl.l1{color:var(--good)}.exq .lvl.l2{color:var(--signal)}.exq .lvl.l3{color:var(--crit)}
+.exq .enun{display:flex;flex-direction:column;gap:8px}
+.exq .enun ol{list-style:lower-alpha}
+.exq .btns{display:flex;flex-wrap:wrap;gap:8px}
+.exq .btns button{min-height:36px;padding:5px 12px}
+.exq .resp,.exq .sol{display:none;border-left:3px solid var(--signal);padding:6px 0 6px 14px;font-size:.95em}
+.exq .resp{border-left-color:var(--good)}
+.exq .resp b.t,.exq .sol b.t{display:block;font-size:.78em;color:var(--muted);font-family:var(--f-mono);font-weight:500;margin-bottom:2px}
+.exq.show-resp .resp,.exq.show-sol .sol{display:block}
+.exq .sol{display:none;flex-direction:column;gap:8px}.exq.show-sol .sol{display:flex}
+.exq figure{max-width:640px}
+.printmsg{font-size:.85em;color:var(--crit)}
+/* laboratório e projeto */
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta span{font-size:.82em;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 12px}
+.steps{counter-reset:st;list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;max-width:84ch}
+.steps>li{counter-increment:st;position:relative;padding-left:44px}
+.steps>li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--signal);color:var(--panel);font-family:var(--f-mono);font-size:.85em;display:grid;place-items:center}
+.datatable td{min-width:70px;height:30px}
+.rubric td:first-child{font-weight:600;white-space:nowrap}
+@media (max-width:600px){p>.katex,li>.katex,td>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+.checks{list-style:none;padding-left:0}.checks>li{position:relative;padding-left:30px;margin:6px 0}.checks>li::before{content:"";position:absolute;left:0;top:.25em;width:16px;height:16px;border:2px solid var(--signal);border-radius:4px}
 </style>

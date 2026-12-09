@@ -1,0 +1,112 @@
+<header class="ah">
+  <h1>Transmissibilidade, isolamento e desbalanceamento</h1>
+  <p class="lead">Até aqui perguntávamos quanto a massa se move. Muitas vezes a pergunta de engenharia é outra: quanta força chega à base, ou quanto do movimento do solo chega à estrutura. A resposta é a mesma curva, a transmissibilidade, e ela explica tanto o isolamento de máquinas quanto o isolamento sísmico. Fechamos com a fonte de excitação mais comum em máquinas: a massa rotativa desbalanceada.</p>
+  <ul class="goals">
+    <li>Calcular a força transmitida à base e a transmissibilidade.</li>
+    <li>Dimensionar apoios para isolar vibrações de uma máquina.</li>
+    <li>Tratar a excitação pela base (movimento do solo) com o mesmo modelo.</li>
+    <li>Calcular a resposta a uma massa rotativa desbalanceada e entender o balanceamento.</li>
+  </ul>
+</header>
+
+<section class="blk">
+  <h2><small>1 · Força transmitida</small>O que chega à base</h2>
+  <p>A máquina empurra a base através da mola e do amortecedor: \(F_T = kx + b\dot x\). Em regime permanente, a amplitude dessa força, comparada com a força aplicada, é a <b>transmissibilidade</b>:</p>
+  <div class="formula key">\[TR = \frac{F_T}{F_0} = \frac{\sqrt{1 + (2\zeta r)^2}}{\sqrt{(1 - r^2)^2 + (2\zeta r)^2}}\]</div>
+  <figure><!--fig:transmiss--><figcaption>Todas as curvas passam por TR = 1 em \(r = \sqrt2\). Acima disso há isolamento.</figcaption></figure>
+  <ul>
+    <li>\(r \lt \sqrt2\): \(TR \gt 1\), o apoio <b>amplifica</b> a força.</li>
+    <li>\(r \gt \sqrt2\): \(TR \lt 1\), o apoio <b>isola</b>. Na prática busca-se \(r \ge 2{,}5\) a 3.</li>
+    <li>Acima de \(r = \sqrt2\), mais amortecimento <b>piora</b> o isolamento; abaixo, ajuda. Por isso apoios isolantes têm pouco amortecimento, mas não zero: a máquina precisa atravessar a ressonância na partida.</li>
+  </ul>
+  <div class="sim" data-sim="maquina"></div>
+</section>
+
+<section class="blk">
+  <h2><small>2 · Isolamento de máquinas</small>Escolhendo os apoios</h2>
+  <p>Fixada a frequência de operação, a condição \(r \ge r_{mín}\) dá a maior frequência natural aceitável e, daí, a menor deflexão estática dos apoios:</p>
+  <div class="formula key">\[f_n \le \frac{f_{op}}{r_{mín}}, \qquad \delta_{est} = \frac{g}{(2\pi f_n)^2} \quad\left(f_n \approx \frac{15{,}8}{\sqrt{\delta\,[\text{mm}]}}\ \text{Hz}\right)\]</div>
+  <p>A <b>eficiência de isolamento</b> é \(1 - TR\). Isolar máquinas lentas é difícil: uma máquina a 10 Hz pede \(f_n \lesssim 3\) Hz, ou seja, apoios que cedem uns 3 cm.</p>
+</section>
+
+<section class="blk">
+  <h2><small>3 · Excitação pela base</small>Quando é o solo que se move</h2>
+  <p>Se a base se move com \(x_b = X_b\operatorname{sen}(\omega t)\), a mola e o amortecedor respondem ao movimento relativo:</p>
+  <div class="formula">\[m\ddot x + b(\dot x - \dot x_b) + k(x - x_b) = 0\]</div>
+  <p>A razão entre a amplitude da massa e a da base é exatamente a mesma transmissibilidade:</p>
+  <div class="formula key">\[\frac{X}{X_b} = TR = \frac{\sqrt{1 + (2\zeta r)^2}}{\sqrt{(1 - r^2)^2 + (2\zeta r)^2}}\]</div>
+  <p>Daí duas ideias de projeto sísmico, que são o coração do projeto semestral:</p>
+  <ul>
+    <li><b>Afastar a frequência natural</b> da faixa de frequências do sismo: enrijecendo (contraventamentos) ou flexibilizando muito (isolamento de base, que leva a estrutura para \(r \gt \sqrt2\)).</li>
+    <li><b>Aumentar o amortecimento</b>, que limita o pico de ressonância a cerca de \(1/2\zeta\).</li>
+  </ul>
+  <p>O deslocamento relativo entre a massa e a base, que é o que deforma as colunas, vale \(Z/X_b = r^2 M\).</p>
+</section>
+
+<section class="blk">
+  <h2><small>4 · Massa rotativa desbalanceada</small>A excitação mais comum em máquinas</h2>
+  <figure><!--fig:maquina--><figcaption>Máquina de massa total \(M\) com uma massa \(m_0\) girando com excentricidade \(e\).</figcaption></figure>
+  <p>Uma massa \(m_0\) a uma distância \(e\) do eixo, girando com \(\omega\), gera uma força centrífuga de módulo \(m_0e\omega^2\). Sua componente na direção do movimento é uma força harmônica cuja amplitude <b>cresce com o quadrado da rotação</b>:</p>
+  <div class="formula">\[M\ddot x + b\dot x + kx = m_0 e\,\omega^2\operatorname{sen}(\omega t)\]</div>
+  <div class="formula key">\[\frac{MX}{m_0e} = \frac{r^2}{\sqrt{(1 - r^2)^2 + (2\zeta r)^2}}\]</div>
+  <figure><!--fig:desbal--><figcaption>Em baixa rotação a resposta é pequena; em alta rotação tende a \(m_0e/M\): o centro de massa do conjunto fica parado.</figcaption></figure>
+  <div class="sim" data-sim="desbalanceamento"></div>
+</section>
+
+<section class="blk">
+  <h2><small>5 · Balanceamento</small>Atacando a causa</h2>
+  <p>Isolar reduz o que chega à base; <b>balancear</b> reduz a própria força, diminuindo \(m_0e\). No balanceamento em um plano, procura-se uma massa de correção e a posição angular dela que anulem o desbalanceamento original:</p>
+  <ol>
+    <li>Mede-se a vibração (amplitude e fase em relação a uma marca no rotor) na rotação de trabalho.</li>
+    <li>Coloca-se uma massa de teste conhecida numa posição conhecida e mede-se de novo.</li>
+    <li>A diferença entre as duas medições mostra o efeito da massa de teste; daí se calcula a massa e o ângulo de correção.</li>
+  </ol>
+  <p>Normas de balanceamento classificam rotores por graus de qualidade, que limitam o produto \(e\,\omega\) admissível para cada tipo de máquina.</p>
+</section>
+
+<section class="blk">
+  <h2><small>6 · Exemplos resolvidos</small>Isolar, balancear, proteger</h2>
+  <div class="exgrid">
+    <article class="ex"><div class="k"><b>Exemplo 1</b><span>isolamento de uma bomba</span></div>
+      <p>Uma bomba de 300 kg gira a 1 800 rpm. Quer-se transmitir no máximo 10 % da força dinâmica ao piso. Desprezando o amortecimento, determine a frequência natural máxima, a rigidez máxima dos apoios e a deflexão estática mínima.</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>\(TR = 1/(r^2 - 1) \le 0{,}10 \Rightarrow r \ge \sqrt{11} = 3{,}32\). Com \(f_{op} = 30\) Hz: \(f_n \le 9{,}0\) Hz.</p>
+        <p>\(k \le m(2\pi f_n)^2 = 300 \times (2\pi \times 9{,}05)^2 = 9{,}7 \times 10^5\) N/m; \(\delta_{est} \ge 9{,}81/(2\pi \times 9{,}05)^2 = 3{,}0\) mm.</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 2</b><span>máquina desbalanceada</span></div>
+      <p>Uma máquina de 150 kg tem desbalanceamento \(m_0e = 0{,}020\) kg·m, apoios com \(k = 6{,}0 \times 10^5\) N/m e ζ = 0,08. Calcule a amplitude de vibração e a força transmitida a 1 500 rpm, e a amplitude se a máquina operasse na ressonância.</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>\(\omega_0 = 63{,}2\) rad/s, \(\omega = 157\) rad/s, \(r = 2{,}48\). \(MX/m_0e = 6{,}17/5{,}19 = 1{,}19 \Rightarrow X = 1{,}19 \times 0{,}020/150 = 0{,}16\) mm.</p>
+        <p>Força aplicada: \(m_0e\omega^2 = 493\) N; \(TR = 0{,}193\sqrt{1 + 0{,}158} = 0{,}21\); \(F_T \approx 102\) N.</p>
+        <p>Na ressonância: \(X = (m_0e/M)/2\zeta = 0{,}83\) mm, cinco vezes mais.</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 3</b><span>estrutura sobre o solo vibrando</span></div>
+      <p>Uma estrutura modelada com um grau de liberdade tem \(f_n = 2{,}0\) Hz e ζ = 0,05. O solo vibra harmonicamente com amplitude de 10 mm. Calcule a amplitude do topo para excitação a 2,0 Hz e a 4,0 Hz.</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>2,0 Hz (\(r = 1\)): \(TR = \sqrt{1 + 0{,}01}/0{,}1 = 10\), topo com 100 mm.</p>
+        <p>4,0 Hz (\(r = 2\)): \(TR = \sqrt{1{,}04}/\sqrt{9{,}04} = 0{,}34\), topo com 3,4 mm.</p>
+      </div></details></article>
+  </div>
+</section>
+
+<section class="blk">
+  <h2><small>7 · Resumo</small>Formulário da aula</h2>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Item</th><th>Expressão</th></tr>
+    <tr><td>Transmissibilidade</td><td>\(TR = \sqrt{1 + (2\zeta r)^2}\,/\sqrt{(1 - r^2)^2 + (2\zeta r)^2}\)</td></tr>
+    <tr><td>Isolamento</td><td>\(TR \lt 1\) para \(r \gt \sqrt2\); sem amortecimento \(TR = 1/(r^2 - 1)\)</td></tr>
+    <tr><td>Excitação pela base</td><td>\(X/X_b = TR\); relativo \(Z/X_b = r^2M\)</td></tr>
+    <tr><td>Desbalanceamento</td><td>força \(m_0e\omega^2\); \(MX/m_0e = r^2M\)</td></tr>
+    <tr><td>Deflexão estática</td><td>\(f_n \approx 15{,}8/\sqrt{\delta\,[\text{mm}]}\) Hz</td></tr>
+  </table></div>
+</section>
+
+<section class="blk">
+  <h2><small>8 · Para estudar</small>Bibliografia e materiais</h2>
+  <ul class="bib">
+    <li>GRILLO, N. L. <em>Introdução ao estudo de vibrações mecânicas</em>. Blucher, 2021. <span class="badge">Minha Biblioteca</span><span class="where">Transmissibilidade, isolamento de vibrações e desbalanceamento rotativo.</span></li>
+    <li>SOTELO JUNIOR, J. <em>Introdução às vibrações mecânicas</em>. Blucher, 2006. <span class="badge">Minha Biblioteca</span><span class="where">Isolamento de vibrações; excitação por desbalanceamento e pela base.</span></li>
+    <li>BRASIL, R. M. L. R. F.; SILVA, M. A. <em>Introdução à dinâmica das estruturas</em>. Blucher, 2015. <span class="badge">Minha Biblioteca</span><span class="where">Excitação pela base e aplicações a estruturas sob ações dinâmicas.</span></li>
+    <li>NUSSENZVEIG, H. M. <em>Curso de Física Básica</em>, v. 2. Blucher, 2014. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 4: oscilações forçadas (base para a transmissibilidade).</span></li>
+  </ul>
+</section>

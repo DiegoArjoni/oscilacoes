@@ -1,0 +1,132 @@
+<header class="ah">
+  <h1>Oscilações amortecidas</h1>
+  <p class="lead">Nenhum oscilador real vibra para sempre: parte da energia vira calor a cada ciclo. Nesta aula acrescentamos ao modelo massa-mola uma força dissipativa proporcional à velocidade e vemos que, conforme a intensidade dela, o sistema oscila com amplitude decrescente, volta ao equilíbrio o mais rápido possível ou se arrasta lentamente até ele.</p>
+  <ul class="goals">
+    <li>Escrever a equação do movimento com amortecimento viscoso.</li>
+    <li>Definir γ, o fator de amortecimento ζ e o amortecimento crítico.</li>
+    <li>Classificar os regimes sub, crítico e superamortecido e esboçar a resposta de cada um.</li>
+    <li>Escrever x(t) do caso subamortecido a partir das condições iniciais.</li>
+  </ul>
+</header>
+
+<section class="blk">
+  <h2><small>1 · O que dissipa energia</small>Por que as oscilações param</h2>
+  <p>Em sistemas reais há sempre algum mecanismo que retira energia: atrito entre superfícies secas, resistência do ar ou de um fluido, deformação interna dos materiais, juntas e ligações que escorregam. O modelo mais usado em engenharia é o <b>amortecimento viscoso</b>, uma força proporcional à velocidade e oposta a ela:</p>
+  <div class="formula key">\[F_{am} = -b\,v\]</div>
+  <p>A constante \(b\) (kg/s, ou N·s/m) mede a intensidade do amortecimento. O modelo descreve bem amortecedores hidráulicos (de carros, portas, edifícios) e é uma aproximação razoável para o amortecimento interno de estruturas, que é pequeno.</p>
+  <div class="cols">
+    <div class="card"><span class="tag">Desejado</span><h4>Amortecedor de porta</h4><p>Fecha a porta sem bater: queremos voltar ao equilíbrio rápido e sem oscilar.</p></div>
+    <div class="card"><span class="tag">Desejado</span><h4>Suspensão de veículos</h4><p>Amortecedores dissipam a energia das irregularidades da via em poucos ciclos.</p></div>
+    <div class="card"><span class="tag">Pequeno</span><h4>Estruturas</h4><p>Edifícios de aço e concreto têm de 1 % a 5 % do amortecimento crítico; por isso ressoam com facilidade.</p></div>
+  </div>
+</section>
+
+<section class="blk">
+  <h2><small>2 · Modelo</small>A equação do oscilador amortecido</h2>
+  <p>Com a força elástica e a força viscosa, a 2ª lei de Newton dá</p>
+  <div class="formula">\[m\ddot x = -kx - b\dot x \quad\Rightarrow\quad m\ddot x + b\dot x + kx = 0\]</div>
+  <p>Dividindo por \(m\) e definindo a frequência natural \(\omega_0\) e a constante de amortecimento \(\gamma\):</p>
+  <div class="formula key">\[\ddot x + 2\gamma\dot x + \omega_0^2 x = 0, \qquad \omega_0 = \sqrt{\frac{k}{m}}, \qquad \gamma = \frac{b}{2m}\]</div>
+  <p>Em engenharia é comum comparar o amortecimento com um valor de referência, o <b>amortecimento crítico</b> \(b_c\), e usar o <b>fator de amortecimento</b> \(\zeta\) (adimensional):</p>
+  <div class="formula key">\[b_c = 2\sqrt{km} = 2m\omega_0, \qquad \zeta = \frac{b}{b_c} = \frac{\gamma}{\omega_0}\]</div>
+</section>
+
+<section class="blk">
+  <h2><small>3 · Solução</small>Três raízes, três comportamentos</h2>
+  <p>Tentando \(x = e^{st}\), a equação vira \(s^2 + 2\gamma s + \omega_0^2 = 0\), com raízes</p>
+  <div class="formula">\[s = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2} = \omega_0\left(-\zeta \pm \sqrt{\zeta^2 - 1}\right)\]</div>
+  <p>O sinal do que está dentro da raiz decide o tipo de movimento:</p>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Regime</th><th>Condição</th><th>Solução</th><th>Comportamento</th></tr>
+    <tr><td>Subamortecido</td><td>\(\zeta \lt 1\) (\(\gamma \lt \omega_0\))</td><td>\(x = C e^{-\gamma t}\operatorname{sen}(\omega_d t + \theta_0)\)</td><td>oscila com amplitude decrescente</td></tr>
+    <tr><td>Crítico</td><td>\(\zeta = 1\)</td><td>\(x = (A + Bt)\,e^{-\omega_0 t}\)</td><td>volta ao equilíbrio o mais rápido possível sem oscilar</td></tr>
+    <tr><td>Superamortecido</td><td>\(\zeta \gt 1\)</td><td>\(x = e^{-\gamma t}\left(A e^{qt} + B e^{-qt}\right)\), \(q = \sqrt{\gamma^2 - \omega_0^2}\)</td><td>volta devagar, sem oscilar</td></tr>
+  </table></div>
+  <figure><!--fig:regimes--><figcaption>Mesmo oscilador, solto do repouso, com três níveis de amortecimento.</figcaption></figure>
+  <div class="sim" data-sim="amortecido" data-fig="regimes" data-cap="Regimes de amortecimento"></div>
+  <p class="note">No simulador, aumente ζ aos poucos a partir de zero: a oscilação some exatamente em ζ = 1. Acima disso, mais amortecimento deixa o retorno mais lento.</p>
+</section>
+
+<section class="blk">
+  <h2><small>4 · Subamortecido</small>Oscilação dentro de uma envoltória</h2>
+  <p>É o caso de quase todas as estruturas e máquinas. O movimento é uma senoide cuja amplitude decai exponencialmente:</p>
+  <div class="formula key">\[x(t) = C\,e^{-\gamma t}\operatorname{sen}(\omega_d t + \theta_0), \qquad \omega_d = \sqrt{\omega_0^2 - \gamma^2} = \omega_0\sqrt{1 - \zeta^2}\]</div>
+  <p>\(\omega_d\) é a <b>frequência angular amortecida</b>, sempre menor que \(\omega_0\). O movimento não é periódico em sentido estrito, mas os cruzamentos do zero se repetem a cada <b>pseudoperíodo</b> \(T_d = 2\pi/\omega_d\). Para ζ pequeno a diferença é desprezível: com ζ = 0,05, \(\omega_d = 0{,}9987\,\omega_0\).</p>
+  <h3>Condições iniciais</h3>
+  <p>Com \(x(0) = x_0\) e \(v(0) = v_0\), derivando a solução:</p>
+  <div class="formula">\[x_0 = C\operatorname{sen}\theta_0, \qquad v_0 = C\left(-\gamma\operatorname{sen}\theta_0 + \omega_d\cos\theta_0\right)\]</div>
+  <div class="formula key">\[C = \sqrt{x_0^2 + \left(\frac{v_0 + \gamma x_0}{\omega_d}\right)^2}, \qquad \operatorname{tg}\theta_0 = \frac{\omega_d\,x_0}{v_0 + \gamma x_0}\]</div>
+  <p class="note">Com γ = 0 recaem nas fórmulas do MHS. O cuidado com o quadrante é o mesmo: \(\operatorname{sen}\theta_0\) tem o sinal de \(x_0\) e \(\cos\theta_0\) tem o sinal de \(v_0 + \gamma x_0\).</p>
+</section>
+
+<section class="blk">
+  <h2><small>5 · Crítico e superamortecido</small>Quando não queremos oscilação</h2>
+  <p>No amortecimento crítico, com \(x_0\) e \(v_0\):</p>
+  <div class="formula">\[x(t) = \left[x_0 + (v_0 + \omega_0 x_0)\,t\right]e^{-\omega_0 t}\]</div>
+  <p>É a resposta mais rápida sem ultrapassar o equilíbrio (para \(v_0 = 0\)). Mais amortecimento que isso só torna o retorno mais lento, porque uma das raízes \(s\) fica próxima de zero.</p>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Sistema</th><th>ζ típico</th></tr>
+    <tr><td>Estruturas de aço soldadas</td><td>0,01 a 0,02</td></tr>
+    <tr><td>Estruturas de concreto armado</td><td>0,02 a 0,05</td></tr>
+    <tr><td>Apoios de borracha e coxins</td><td>0,05 a 0,15</td></tr>
+    <tr><td>Suspensão de automóveis</td><td>0,2 a 0,4</td></tr>
+    <tr><td>Ponteiros e instrumentos de medida</td><td>0,6 a 0,7</td></tr>
+    <tr><td>Fechadores de porta</td><td>cerca de 1</td></tr>
+  </table></div>
+  <div class="sim" data-sim="acomodacao"></div>
+  <p class="note">No simulador de ultrapassagem e acomodação, note por que instrumentos usam ζ ≈ 0,7: a resposta ultrapassa muito pouco o valor final e se acomoda mais rápido que no crítico.</p>
+</section>
+
+<section class="blk">
+  <h2><small>6 · Exemplos resolvidos</small>Da equação aos números</h2>
+  <div class="exgrid">
+    <article class="ex"><div class="k"><b>Exemplo 1</b><span>função horária</span></div>
+      <p>Um corpo de 0,50 kg preso a uma mola de 20 N/m sofre amortecimento viscoso com \(b = 1{,}0\) kg/s. Em \(t = 0\) ele está em \(x = 4{,}0\) cm, em repouso. Determine o regime, \(\omega_d\) e \(x(t)\).</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>\(\omega_0 = \sqrt{20/0{,}50} = 6{,}32\) rad/s; \(\gamma = 1{,}0/(2 \times 0{,}50) = 1{,}0\) s⁻¹; \(\zeta = 0{,}16\): subamortecido.</p>
+        <p>\(\omega_d = \sqrt{40 - 1} = 6{,}24\) rad/s. \(C = \sqrt{0{,}040^2 + (0 + 1{,}0 \times 0{,}040)^2/6{,}24^2} = 0{,}0405\) m; \(\operatorname{tg}\theta_0 = 6{,}24 \times 0{,}040/0{,}040 \Rightarrow \theta_0 = 1{,}41\) rad.</p>
+        <p>\(x(t) = 0{,}0405\,e^{-t}\operatorname{sen}(6{,}24t + 1{,}41)\) m.</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 2</b><span>amortecimento a partir do período</span></div>
+      <p>Uma massa de 1,50 kg presa a uma mola de 100 N/m oscila, com amortecimento, com pseudoperíodo de 0,90 s. Mostre que é subamortecido e calcule \(b\) e ζ.</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>\(\omega_0 = \sqrt{100/1{,}50} = 8{,}16\) rad/s e \(\omega_d = 2\pi/0{,}90 = 6{,}98\) rad/s. Como há oscilação (\(\omega_d\) real), é subamortecido.</p>
+        <p>\(\gamma = \sqrt{\omega_0^2 - \omega_d^2} = 4{,}23\) s⁻¹; \(b = 2m\gamma = 12{,}7\) kg/s; \(\zeta = \gamma/\omega_0 = 0{,}52\).</p>
+      </div></details></article>
+    <article class="ex"><div class="k"><b>Exemplo 3</b><span>amortecimento crítico</span></div>
+      <p>Um bloco de 2,0 kg está preso a uma mola de 800 N/m. (a) Qual é o amortecimento crítico? (b) Com \(b = 20\) kg/s, qual é ζ e qual é a frequência amortecida?</p>
+      <details class="exsol"><summary>Ver solução</summary><div class="sol">
+        <p>(a) \(b_c = 2\sqrt{km} = 2\sqrt{800 \times 2{,}0} = 80\) kg/s.</p>
+        <p>(b) \(\zeta = 20/80 = 0{,}25\); \(\omega_0 = 20\) rad/s; \(\omega_d = 20\sqrt{1 - 0{,}25^2} = 19{,}4\) rad/s.</p>
+      </div></details></article>
+  </div>
+</section>
+
+<section class="blk">
+  <h2><small>7 · Resumo</small>Formulário da aula</h2>
+  <div class="tablewrap"><table class="t">
+    <tr><th>Item</th><th>Expressão</th></tr>
+    <tr><td>Equação</td><td>\(m\ddot x + b\dot x + kx = 0\), ou \(\ddot x + 2\gamma\dot x + \omega_0^2 x = 0\)</td></tr>
+    <tr><td>Parâmetros</td><td>\(\omega_0 = \sqrt{k/m}\), \(\gamma = b/2m\), \(\zeta = \gamma/\omega_0 = b/(2\sqrt{km})\)</td></tr>
+    <tr><td>Regimes</td><td>ζ &lt; 1 sub · ζ = 1 crítico · ζ &gt; 1 super</td></tr>
+    <tr><td>Subamortecido</td><td>\(x = Ce^{-\gamma t}\operatorname{sen}(\omega_d t + \theta_0)\), \(\omega_d = \omega_0\sqrt{1 - \zeta^2}\)</td></tr>
+    <tr><td>Condições iniciais</td><td>\(C = \sqrt{x_0^2 + ((v_0 + \gamma x_0)/\omega_d)^2}\), \(\operatorname{tg}\theta_0 = \omega_d x_0/(v_0 + \gamma x_0)\)</td></tr>
+    <tr><td>Crítico</td><td>\(x = [x_0 + (v_0 + \omega_0 x_0)t]e^{-\omega_0 t}\)</td></tr>
+  </table></div>
+</section>
+
+<section class="blk">
+  <h2><small>8 · Para estudar</small>Bibliografia e materiais</h2>
+  <ul class="bib">
+    <li>HALLIDAY, D.; RESNICK, R.; WALKER, J. <em>Fundamentos de Física</em>, v. 2. 12. ed. LTC, 2023. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 15, Oscilações: movimento harmônico simples amortecido.</span></li>
+    <li>NUSSENZVEIG, H. M. <em>Curso de Física Básica</em>, v. 2. Blucher, 2014. <span class="badge">Minha Biblioteca</span><span class="where">Cap. 4, Oscilações amortecidas e forçadas: oscilações amortecidas e os três regimes.</span></li>
+    <li>SERWAY, R. A.; JEWETT, J. W. <em>Física para Cientistas e Engenheiros</em>, v. 2. Cengage, 2018. <span class="badge">Minha Biblioteca</span><span class="where">Capítulo Movimento oscilatório: oscilações amortecidas.</span></li>
+    <li>GRILLO, N. L. <em>Introdução ao estudo de vibrações mecânicas</em>. Blucher, 2021. <span class="badge">Minha Biblioteca</span><span class="where">Vibração livre amortecida de sistemas de um grau de liberdade.</span></li>
+    <li>SOTELO JUNIOR, J. <em>Introdução às vibrações mecânicas</em>. Blucher, 2006. <span class="badge">Minha Biblioteca</span><span class="where">Vibrações livres com amortecimento viscoso.</span></li>
+  </ul>
+  <!--web--><h3>Simulações e textos</h3>
+  <div class="media">
+    <a href="https://phet.colorado.edu/pt_BR/simulations/masses-and-springs"><small>PhET · simulação</small>Massas e Molas<span>Ajuste o amortecimento e observe a amplitude diminuir.</span></a>
+    <a href="https://openstax.org/books/university-physics-volume-1/pages/15-5-damped-oscillations"><small>OpenStax · texto aberto</small>University Physics 15.5: Damped Oscillations<span>Os três regimes com gráficos e exemplos.</span></a>
+  </div><!--/web-->
+</section>
