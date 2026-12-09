@@ -68,3 +68,19 @@
 <div class="resp"><p>\(x = \sqrt3\,\operatorname{sen}(\omega t + \pi/6)\)</p></div><!--/resp-->
 <div class="sol"><p>\(x_1 = \cos(\omega t - \pi/6) = \operatorname{sen}(\omega t + \pi/3)\). Fasores de amplitude 1 nos ângulos 0 e π/3: a soma tem módulo \(\sqrt{2 + 2\cos(\pi/3)} = \sqrt3\) e fica na bissetriz, em π/6.</p><p>\(x = \sqrt3\operatorname{sen}(\omega t + \pi/6)\).</p></div><!--/sol-->
 </article>
+
+<article class="ex" data-fonte="livro" data-ref="Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 3.22" data-nivel="1" data-ctx="números complexos · Euler">
+<div class="enun"><p>Enunciado e figuras no livro: Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 3.22.</p></div><!--/enun-->
+<div class="resp"><p>\(\cos(a+b) = \cos a\cos b - \operatorname{sen}a\operatorname{sen}b\); \(\operatorname{sen}(a+b) = \operatorname{sen}a\cos b + \cos a\operatorname{sen}b\); \(\cos 3a = \cos^3a - 3\cos a\operatorname{sen}^2a\); \(\operatorname{sen}3a = 3\cos^2a\operatorname{sen}a - \operatorname{sen}^3a\)</p></div><!--/resp-->
+<div class="sol"><p>\(e^{i(a+b)} = e^{ia}e^{ib} = (\cos a + i\operatorname{sen}a)(\cos b + i\operatorname{sen}b)\): separe parte real e imaginária.</p><p>\(e^{3ia} = (\cos a + i\operatorname{sen}a)^3\): expanda pelo binômio e separe de novo.</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="livro" data-ref="Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 3.23" data-nivel="2" data-ctx="funções hiperbólicas">
+<div class="enun"><p>Enunciado e figuras no livro: Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 3.23.</p></div><!--/enun-->
+<div class="resp"><p>demonstrações (ver resolução)</p></div><!--/resp-->
+<div class="sol"><p>\(\cos\theta = (e^{i\theta} + e^{-i\theta})/2\) e \(\operatorname{sen}\theta = (e^{i\theta} - e^{-i\theta})/2i\). Com \(\theta = ix\): \(\cos(ix) = (e^{-x} + e^{x})/2 = \operatorname{ch}x\); \(\operatorname{sen}(ix) = (e^{-x} - e^{x})/2i = i\operatorname{sh}x\).</p><p>\(\operatorname{ch}^2 - \operatorname{sh}^2 = (\operatorname{ch} + \operatorname{sh})(\operatorname{ch} - \operatorname{sh}) = e^x e^{-x} = 1\). \(2\operatorname{sh}x\operatorname{ch}x = (e^{2x} - e^{-2x})/2 = \operatorname{sh}2x\).</p><p>Essas funções aparecem na aula 4: o movimento superamortecido é uma combinação de \(\operatorname{ch}\) e \(\operatorname{sh}\).</p></div><!--/sol-->
+</article>
+<article class="ex" data-fonte="livro" data-ref="Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 3.25" data-nivel="2" data-ctx="figuras de Lissajous">
+<div class="enun"><p>Enunciado e figuras no livro: Nussenzveig, Curso de Física Básica v. 2 (Minha Biblioteca) · 3.25.</p></div><!--/enun-->
+<div class="resp"><p>(a) um “oito” deitado, com \(y = 2x\operatorname{sen}(\omega t)\), simétrico nos dois eixos (b) arco de parábola \(y = A(1 - 2x^2/A^2)\), de \((-A, -A)\) a \((A, -A)\) com vértice em \((0, A)\), percorrido em vaivém</p></div><!--/resp-->
+<div class="sol"><p>(a) \(y = 2A\operatorname{sen}\omega t\cos\omega t = 2x\operatorname{sen}\omega t\), logo \(y^2 = 4x^2(1 - x^2/A^2)\): curva fechada em forma de oito, cruzando a origem, com \(|y| \le A\) em \(x = \pm A/\sqrt2\).</p><p>(b) \(\cos 2\omega t = 1 - 2\operatorname{sen}^2\omega t\Rightarrow y = A - 2x^2/A\): a curva degenera num arco de parábola, porque a fase relativa faz a trajetória de ida coincidir com a de volta.</p></div><!--/sol-->
+</article>
