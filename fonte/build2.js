@@ -249,6 +249,8 @@ fs.writeFileSync(path.join(OUT, 'busca.html'), page({ title: 'Buscar no curso', 
   body: `<main><div class="wrap"><label class="sr" for="q">Buscar</label><input id="q" class="searchbox" type="search" placeholder="Ex.: transmissibilidade, decremento, corda, Nussenzveig 4.12…" autocomplete="off"><p class="note" id="rcount" aria-live="polite"></p><ul class="results" id="results"></ul></div></main>`, raw: `<script>window.SEARCH_INDEX=${JSON.stringify(SIDX).replace(/</g, '\\u003c')};</script>` }));
 if (ex('lib/novidades.html')) fs.writeFileSync(path.join(OUT, 'novidades.html'), page({ title: 'Novidades e versões', search: `Histórico de versões do material de ${C.head}.`, headTitle: 'Novidades e versões', sub: `Versão atual: ${VER}`, gotoCur: '', body: `<main><div class="wrap">${R('lib/novidades.html')}</div></main>` }));
 
+if (ex('lib/revisao.html')) fs.writeFileSync(path.join(OUT, 'revisao.html'), page({ title: 'Revisão v2 · página do professor', search: 'Página de trabalho do professor.', headTitle: 'Revisão para a versão 2.0', sub: 'Página do professor · não ligada ao site', gotoCur: '', body: `<main><div class="wrap">${R('lib/revisao.html')}</div></main>` }).replace('<head>', '<head><meta name="robots" content="noindex">'));
+
 /* página inicial */
 {
   const ET = { 1: '--e1', 2: '--e2', 3: '--e3', 4: '--e4', 0: '--muted' };
