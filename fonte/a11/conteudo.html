@@ -75,6 +75,17 @@
   </div>
 </section>
 
+<section class="blk deep">
+  <h2><small>Espectro de frequências</small>Do registro no tempo às frequências</h2>
+  <p>Todo sinal periódico de período \(T\) é uma soma de senoides nas frequências \(f, 2f, 3f, \dots\) (série de Fourier). Uma onda quadrada, por exemplo:</p>
+  <div class="formula">\[x(t) = \frac{4}{\pi}\left[\operatorname{sen}\omega t + \frac{\operatorname{sen}3\omega t}{3} + \frac{\operatorname{sen}5\omega t}{5} + \dots\right]\]</div>
+  <p>Como o sistema é linear, a resposta a uma força periódica é a soma das respostas a cada harmônico. Se um harmônico cai perto de \(f_n\), ele domina: passos de 2 Hz têm harmônicos em 4 e 6 Hz, e um piso com \(f_n = 6\) Hz pode ressoar com o terceiro.</p>
+  <p>Num ensaio de impacto, a transformada de Fourier do registro (FFT, em qualquer planilha ou linguagem) mostra picos nas frequências naturais. Dois cuidados práticos:</p>
+  <ul>
+    <li><b>Resolução:</b> \(\Delta f = 1/T_{reg}\). Um registro de 10 s distingue frequências a cada 0,1 Hz.</li>
+    <li><b>Taxa de amostragem:</b> pelo menos o dobro da maior frequência de interesse (critério de Nyquist); 100 amostras por segundo enxergam até 50 Hz.</li>
+  </ul>
+</section>
 <section class="blk">
   <h2><small>7 · Resumo</small>Formulário da aula</h2>
   <div class="tablewrap"><table class="t">

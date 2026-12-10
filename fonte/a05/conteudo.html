@@ -84,6 +84,17 @@
 </section>
 
 <section class="blk">
+  <h2><small>Medida e incerteza</small>Da medida ao parâmetro: ajuste de reta</h2>
+  <p>Calcular δ com só dois picos desperdiça dados. Com vários picos, a envoltória exponencial vira uma reta em \(\ln(\text{pico}) \times n\), e o ajuste por mínimos quadrados dá δ (menos a inclinação) e a sua incerteza:</p>
+  <div class="formula key">\[\ln x_n = \ln x_0 - \delta\,n, \qquad \sigma_\zeta \approx \frac{\sigma_\delta}{2\pi}\ (\zeta \text{ pequeno})\]</div>
+  <div class="tablewrap"><table class="t">
+    <tr><th>n</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+    <tr><th>pico (mm)</th><td>30,0</td><td>24,1</td><td>19,6</td><td>15,8</td><td>12,7</td></tr>
+  </table></div>
+  <p>Ajuste: inclinação \(-0{,}2141 \pm 0{,}0011\), logo \(\delta = 0{,}214 \pm 0{,}001\) e \(\zeta = 0{,}0341 \pm 0{,}0002\). Um bom relatório mostra o gráfico com os pontos e a reta, comenta se os resíduos têm tendência (o que indicaria que o modelo viscoso não basta) e informa o resultado com a incerteza.</p>
+  <div class="callout"><b class="t">Ferramentas</b><p>Qualquer planilha faz o ajuste (funções de regressão linear) e informa o erro padrão da inclinação. O mesmo vale para qualquer linguagem de programação.</p></div>
+</section>
+<section class="blk">
   <h2><small>7 · Resumo</small>Formulário da aula</h2>
   <div class="tablewrap"><table class="t">
     <tr><th>Item</th><th>Expressão</th></tr>

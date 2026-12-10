@@ -145,7 +145,7 @@ function applyFilter(){
 if(fAula){ fAula.addEventListener('change',applyFilter); fFonte.addEventListener('change',applyFilter);
   const h=new URLSearchParams(location.search).get('aula'); if(h&&[...fAula.options].some(o=>o.value===h)) fAula.value=h; applyFilter(); }
 
-window.addEventListener('hashchange',()=>{ showTab(location.hash.slice(1)); window.scrollTo(0,0); });
+window.addEventListener('hashchange',()=>{ if(location.hash==='#main') return; showTab(location.hash.slice(1)); window.scrollTo(0,0); });
 
 /* ================= apostila: paginação ================= */
 function paginate(){
@@ -377,7 +377,43 @@ function frame(now){
   for(const s of running){ if(active&&!active.contains(s.el)) continue; if(!s.canvases.some(visible)) continue; const C=palette(s.el); try{ s.frame(dt,C); }catch(err){ console.error(err); } }
   requestAnimationFrame(frame);
 }
-showTab(location.hash.slice(1)); window.scrollTo(0,0); window.addEventListener('load',()=>window.scrollTo(0,0));
+
+/* ================= v2: testes conceituais, progresso, busca, acessibilidade ================= */
+document.querySelectorAll('.ct').forEach(ct=>{
+  const opts=[...ct.querySelectorAll('.opts button')], why=ct.querySelector('.why');
+  opts.forEach(b=>b.addEventListener('click',()=>{
+    if(ct.classList.contains('answered')) return; ct.classList.add('answered');
+    const ok=b.dataset.ok==='1'; b.classList.add(ok?'right':'wrong');
+    opts.forEach(o=>{ if(o.dataset.ok==='1') o.classList.add('right'); o.disabled=true; });
+    why.hidden=false; why.querySelector('.verdict').textContent=ok?'Isso mesmo.':'Ainda não.';
+  }));
+  const again=ct.querySelector('.again'); if(again) again.addEventListener('click',()=>{ ct.classList.remove('answered'); opts.forEach(o=>{ o.disabled=false; o.classList.remove('right','wrong'); }); why.hidden=true; });
+});
+const DK='oo-estudadas';
+const getDone=()=>{ try{ return JSON.parse(localStorage.getItem(DK)||'[]'); }catch(e){ return []; } };
+const setDone=a=>{ try{ localStorage.setItem(DK,JSON.stringify(a)); }catch(e){} };
+document.querySelectorAll('[data-done]').forEach(b=>{ const n=+b.dataset.done;
+  const upd=()=>{ const on=getDone().includes(n); b.setAttribute('aria-pressed',on); b.textContent=on?'✓ Aula marcada como estudada (clique para desfazer)':'Marcar esta aula como estudada'; };
+  upd(); b.addEventListener('click',()=>{ let d=getDone(); d=d.includes(n)?d.filter(x=>x!==n):[...d,n]; setDone(d); upd(); }); });
+const skip=document.querySelector('.skip'); if(skip) skip.addEventListener('click',e=>{ e.preventDefault(); const t=(active&&active.querySelector('h1,h2'))||document.querySelector('main'); if(t){ t.setAttribute('tabindex','-1'); t.focus(); } });
+const SIDX=window.SEARCH_INDEX, sq=document.getElementById('q');
+if(SIDX&&sq){
+  const out=document.getElementById('results'), cnt=document.getElementById('rcount');
+  const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  SIDX.forEach(e=>{ e.n=norm(e.t+' '+e.p+' '+e.x); });
+  const escH=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const run=()=>{ const terms=norm(sq.value).split(/\s+/).filter(w=>w.length>1);
+    if(!terms.length){ out.innerHTML=''; cnt.textContent=''; return; }
+    const hits=SIDX.filter(e=>terms.every(w=>e.n.includes(w))).slice(0,60);
+    cnt.textContent=hits.length+(hits.length===60?'+':'')+' resultado'+(hits.length===1?'':'s');
+    out.innerHTML=hits.map(e=>{ let x=e.x; const i=norm(x).indexOf(terms[0]); if(i>60) x='…'+x.slice(i-50); x=escH(x.slice(0,220));
+      return '<li><a href="'+e.u+'"><small>'+escH(e.p)+'</small><b>'+escH(e.t)+'</b><span>'+x+'</span></a></li>'; }).join(''); };
+  sq.addEventListener('input',run); const q0=new URLSearchParams(location.search).get('q'); if(q0){ sq.value=q0; run(); } sq.focus();
+}
+const goSec=new URLSearchParams(location.search).get('s');
+showTab(location.hash.slice(1));
+if(goSec&&document.getElementById(goSec)){ const g=document.getElementById(goSec); window.addEventListener('load',()=>setTimeout(()=>g.scrollIntoView({block:'start'}),60)); }
+else { window.scrollTo(0,0); window.addEventListener('load',()=>window.scrollTo(0,0)); }
 requestAnimationFrame(frame);
 }
 </script>

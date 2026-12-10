@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 10 · Projeto: ensaio na mesa vibratória</title>
+<meta name="claude:search" content="Roteiro de laboratório da semana 10 de Oscilações e Ondas Mecânicas: Varredura de frequência na estrutura; transmissibilidade medida × modelo. Inclui objetivos, material, procedimento, tratamento de dados e questões para o relatório.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* VOICE: caderno de engenharia, claro e direto, para aula e estudo.
+   IDEA: um kit de aula: as cinco peças (conteúdo, apostila, slides, listas) como abas de uma pasta.
+   PICTURE: simuladores vivos no conteúdo; folhas A4 reais na apostila; deck 16:9 nos slides.
+   COLOUR/TYPE: papel milimetrado, tinta azul-escura, azul de sinal e laranja de excitação; Archivo + IBM Plex; apostila em Source Serif.
+   LAYOUT: barra de abas fixa no topo; uma aba por vez; conteúdo até 1080 px. */
+:root{color-scheme:light dark;
+  --paper:light-dark(#F3F5F6,#0E151B); --panel:light-dark(#FFFFFF,#141E26); --ink:light-dark(#13202A,#E5ECF1); --muted:light-dark(#55636E,#93A3AF);
+  --grid:light-dark(#E1E7EB,#18242D); --line:light-dark(#C6D0D7,#2A3A45);
+  --signal:light-dark(#1D5BD6,#72A6FF); --signal-soft:light-dark(rgba(29,91,214,.10),rgba(114,166,255,.13));
+  --excite:light-dark(#B86A00,#F0A43A); --excite-soft:light-dark(rgba(199,119,0,.13),rgba(240,164,58,.15));
+  --good:light-dark(#1F7F48,#52C585); --crit:light-dark(#C2362F,#FF6F65); --crit-soft:light-dark(rgba(194,54,47,.10),rgba(255,111,101,.13)); --violet:light-dark(#7A4CC2,#B596F0);
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif; --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace; --f-serif:"Source Serif 4",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--f-body);font-size:clamp(15px,.35vw + 12px,17px);line-height:1.55;overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--signal)}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- barra e abas ---------- */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1180px;margin:0 auto;padding:12px max(16px,3vw) 0;display:flex;flex-direction:column;gap:10px}
+.idt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.idt b{font-family:var(--f-display);font-size:1.18em;line-height:1.15}
+.idt span{color:var(--muted);font-size:.86em}
+.topnav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;font-size:.88em}
+.topnav a{color:var(--muted);text-decoration:none}.topnav a:hover{color:var(--signal)}
+.topnav .home{font-weight:600;color:var(--signal)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+.goto select{font-size:14px;padding:4px 6px;max-width:230px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bar-in.notabs{padding-bottom:12px}
+.chip{display:inline-flex;align-items:center;font-family:var(--f-mono);font-size:.78em;padding:3px 10px;border-radius:999px;border:1px solid currentColor;width:fit-content}
+.chip.good{color:var(--good)}.chip.warn{color:var(--excite)}.chip.crit{color:var(--crit);background:var(--crit-soft)}.chip.info{color:var(--signal)}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:18px;margin-top:10px}
+.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 14px;min-width:min(100%,240px)}
+.pager a small{color:var(--muted);font-size:.78em}.pager a b{font-weight:600}.pager a:hover{border-color:var(--signal)}
+.pager .nx{text-align:right;margin-left:auto}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px 11px;min-height:44px;text-decoration:none;color:var(--muted);font-size:.9em;font-weight:500;border-bottom:3px solid transparent}
+.tabs a i{font-style:normal;font-family:var(--f-mono);font-size:.78em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--signal)}
+.tabs a[aria-current=page] i{background:var(--signal);border-color:var(--signal);color:var(--panel)}
+.tab{display:none;scroll-margin-top:240px}.tab.on{display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:32px max(16px,3vw) 72px;display:flex;flex-direction:column;gap:30px}
+
+/* ===== v2 ===== */
+.skip{position:absolute;left:-9999px;top:8px;z-index:99;background:var(--signal);color:#fff;padding:8px 14px;border-radius:6px}
+.skip:focus{left:12px}
+:focus-visible{outline:2.5px solid var(--signal);outline-offset:2px}
+.v2box{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:18px 0;background:var(--panel)}
+.v2box>b.t{display:block;font-family:var(--f-mono);font-size:.74em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.v2grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+.v2grid .v2box{margin:0}
+.evs{display:flex;flex-direction:column;gap:6px}
+.evs .ev{display:flex;gap:10px;align-items:baseline;font-size:.92em}
+.evs .ev code{flex:none;font-family:var(--f-mono);font-size:.82em;background:var(--signal-soft);color:var(--signal);padding:2px 7px;border-radius:5px}
+.apl dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:.92em}
+.apl dt{font-weight:600}.apl dd{margin:0}
+.pre ol{margin:0;padding-left:1.2em;font-size:.94em}
+.ctset{display:grid;gap:16px}
+.ct{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--paper)}
+.ct .q{font-weight:600;margin:0 0 10px}
+.ct .opts{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ct .opts button{width:100%;text-align:left;justify-content:flex-start;font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.ct .opts button:hover:not(:disabled){border-color:var(--signal)}
+.ct .opts button b{font-family:var(--f-mono);margin-right:8px;color:var(--muted)}
+.ct .opts button.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.ct .opts button.wrong{border-color:var(--crit);background:color-mix(in srgb,var(--crit) 12%,transparent)}
+.ct .opts button:disabled{cursor:default;opacity:1}
+.ct .why{margin-top:10px;font-size:.94em}.ct .why .verdict{font-weight:700;margin-right:6px}
+.ct .again{margin-top:8px;font-size:.85em}
+.ct .pi{font-size:.8em;color:var(--muted);margin:8px 0 0}
+.donebar{display:flex;justify-content:center;margin:26px 0 8px}
+.donebar button[aria-pressed=true]{border-color:var(--good);color:var(--good)}
+.sitefoot{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 28px;font-size:.84em;color:var(--muted)}
+.sitefoot .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+.sitefoot a{color:var(--muted)}
+.searchbox{width:100%;font:inherit;font-size:1.1em;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.results{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
+.results li a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--panel)}
+.results li a:hover{border-color:var(--signal)}
+.results small{display:block;font-family:var(--f-mono);font-size:.74em;color:var(--muted);margin-bottom:3px}
+.results span{display:block;font-size:.88em;color:var(--muted);margin-top:3px}
+.results mark{background:var(--signal-soft);color:inherit}
+.deep{border-left:4px solid var(--violet);padding-left:14px}
+.deep>h2 small::after{content:" · aprofundamento";color:var(--violet)}
+@media print{.ct .opts button{border:none;padding:2px 0;background:none}.donebar,.sitefoot,.skip{display:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="bar"><div class="bar-in notabs">
+  <div class="topnav">
+    <a class="home" href="index.html">← Início</a>
+    <nav class="links" aria-label="Navegação do curso"><a href="index.html#semanas">Semanas</a><a href="projeto.html">Projeto</a><a href="exercicios.html">Exercícios</a><a href="busca.html">Buscar</a>
+      <label class="goto"><span class="sr">Ir para</span><select id="goto" aria-label="Ir para outra página do curso"><option value="">Ir para…</option><option value="index.html">Página inicial</option><optgroup label="Teoria"><option value="aula01.html">Aula 1 · Apresentação e movimento periódico</option><option value="aula02.html">Aula 2 · MHS: massa-mola e condições iniciais</option><option value="aula03.html">Aula 3 · Energia e frequência natural de estruturas e máquinas</option><option value="aula04.html">Aula 4 · Oscilações amortecidas</option><option value="aula05.html">Aula 5 · Oscilações amortecidas: identificação dos parâmetros</option><option value="aula06.html">Aula 6 · Exercícios de MHS e oscilações amortecidas</option><option value="aula07.html">Aula 7 · Oscilações forçadas</option><option value="aula08.html">Aula 8 · Oscilações forçadas e ressonância</option><option value="aula09.html">Aula 9 · Exercícios de oscilações forçadas</option><option value="aula10.html">Aula 10 · Transmissibilidade, isolamento e desbalanceamento</option><option value="aula11.html">Aula 11 · Excitação impulsiva</option><option value="aula12.html">Aula 12 · Ondas mecânicas</option><option value="aula13.html">Aula 13 · Exercícios integradores</option><option value="aula14.html">Aula 14 · Revisão para a P2</option><option value="aula15.html">Aula 15 · Exercícios de revisão e dúvidas</option></optgroup><optgroup label="Laboratório"><option value="lab01.html">Lab 1 · Medição de períodos e incertezas</option><option value="lab02.html">Lab 2 · Constante elástica: método estático e dinâmico</option><option value="lab03.html">Lab 3 · Rigidez equivalente e frequência natural de uma estrutura</option><option value="lab04.html">Lab 4 · Projeto: lançamento e definição dos temas</option><option value="lab05.html">Lab 5 · Oscilações amortecidas: medindo o amortecimento</option><option value="lab06.html">Lab 6 · Oscilações amortecidas: comparação e modelo numérico</option><option value="lab07.html">Lab 7 · Projeto: modelo de um grau de liberdade</option><option value="lab08.html">Lab 8 · Oscilador forçado: curva de ressonância</option><option value="lab09.html">Lab 9 · Oscilador forçado: fase e amortecimento</option><option value="lab10.html" selected>Lab 10 · Projeto: ensaio na mesa vibratória</option><option value="lab11.html">Lab 11 · Excitação impulsiva: ensaio de impacto</option><option value="lab12.html">Lab 12 · Ondas estacionárias numa corda</option><option value="lab13.html">Lab 13 · Projeto: estabilização e ensaio final</option><option value="lab14.html">Lab 14 · Projeto: apresentação e arguição</option><option value="lab15.html">Lab 15 · Atividades práticas complementares</option></optgroup><optgroup label="Outros"><option value="projeto.html">Projeto semestral</option><option value="exercicios.html">Todos os exercícios</option></optgroup></select></label></nav>
+  </div>
+  <div class="idt"><b>Laboratório 10 · Projeto: ensaio na mesa vibratória</b><span>Semana 10 · 26/04 a 01/05</span></div>
+  
+</div></header>
+
+<style>
+/* ---------- conteúdo ---------- */
+.ah{display:flex;flex-direction:column;gap:12px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.ah h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;font-weight:800}
+.ah .lead{font-size:1.08em;color:var(--muted);max-width:68ch}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:6px 0 0;padding:0;list-style:none}
+.goals li{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--signal);border-radius:4px;padding:9px 12px;font-size:.92em}
+section.blk{scroll-margin-top:200px;display:flex;flex-direction:column;gap:14px}
+section.blk>h2{font-size:1.6em;line-height:1.15;font-weight:700;padding-top:6px}
+section.blk>h2 small{display:block;font-family:var(--f-mono);font-size:.46em;font-weight:500;color:var(--signal);letter-spacing:.04em;margin-bottom:4px}
+h3{font-size:1.15em;font-weight:600}
+.prose,section.blk>p,section.blk>ul,section.blk>ol{max-width:72ch}
+ul,ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:5px}
+.formula{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--signal);padding:8px 20px;border-radius:4px;overflow-x:auto;width:fit-content;max-width:100%}
+.formula.key{border-left-color:var(--excite);background:linear-gradient(90deg,var(--excite-soft),var(--panel) 60%)}
+math[display=block]{font-size:1.12em;margin:.3em 0}
+.callout{background:var(--signal-soft);border:1px solid var(--line);border-left:4px solid var(--signal);border-radius:4px;padding:12px 16px;display:flex;flex-direction:column;gap:6px;max-width:84ch}
+.callout.warn{background:var(--excite-soft);border-left-color:var(--excite)}
+.callout b.t{font-family:var(--f-display)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.card .tag{font-family:var(--f-mono);font-size:.7em;color:var(--excite)}
+.card h4{font-size:1.02em}
+.card p{color:var(--muted);font-size:.93em}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+@media (max-width:760px){.split{grid-template-columns:1fr}}
+figure{margin:0;display:flex;flex-direction:column;gap:6px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:.84em;color:var(--muted)}
+.nw{white-space:nowrap}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table.t{border-collapse:collapse;width:100%;font-size:.92em}
+table.t th,table.t td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{font-size:.78em;color:var(--muted);font-weight:600}
+table.t tr:last-child td{border-bottom:0}
+.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.media a{display:flex;flex-direction:column;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.media a:hover{border-color:var(--signal)}
+.media a small{font-family:var(--f-mono);font-size:.72em;color:var(--signal)}
+.media a span{font-size:.88em;color:var(--muted)}
+.bib{display:flex;flex-direction:column;gap:8px;padding:0;list-style:none}
+.bib li{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:.93em}
+.bib li em{font-style:italic}
+.bib .where{display:block;color:var(--muted);font-size:.9em;margin-top:2px}
+.badge{display:inline-block;font-family:var(--f-mono);font-size:.7em;padding:1px 7px;border-radius:999px;border:1px solid var(--good);color:var(--good);margin-left:6px;white-space:nowrap}
+.badge.off{border-color:var(--muted);color:var(--muted)}
+/* SVG */
+svg .gr{stroke:var(--grid);stroke-width:1}
+svg .ax{stroke:var(--ink);stroke-width:1.3}
+svg .ah{fill:var(--ink)}
+svg text{font-family:var(--f-mono);font-size:12px;fill:var(--muted)}
+svg .lb{fill:var(--ink);font-size:13px}
+svg .an{font-size:12.5px}
+svg .ln{fill:none;stroke-width:2.2}
+svg .thin{stroke-width:1.3}svg .thick{stroke-width:3}svg .dash{stroke-dasharray:6 5}
+svg .c1{stroke:var(--signal)}svg text.c1,svg .c1.fill{fill:var(--signal)}
+svg .c2{stroke:var(--excite)}svg text.c2,svg .c2.fill{fill:var(--excite)}
+svg .c3{stroke:var(--crit)}svg text.c3,svg .c3.fill{fill:var(--crit)}
+svg .c4{stroke:var(--violet)}svg text.c4,svg .c4.fill{fill:var(--violet)}
+svg .mut{stroke:var(--muted)}svg text.mut{fill:var(--muted)}
+svg .ink{stroke:var(--ink)}svg text.ink,svg .ink.fill{fill:var(--ink)}
+svg .spring{fill:none;stroke:var(--signal);stroke-width:2.2;stroke-linejoin:round}
+svg .spring.heavy{stroke-width:4}
+svg .blk{scroll-margin-top:200px;fill:var(--panel);stroke:var(--ink);stroke-width:2}
+svg .bob{fill:var(--signal);stroke:var(--ink);stroke-width:1.5}
+svg .water{fill:var(--signal-soft)}
+/* exemplos e exercícios */
+.ex{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.ex .k{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;font-family:var(--f-mono);font-size:.74em;color:var(--signal)}
+.ex .k b{font-family:var(--f-display);font-size:1.25em;color:var(--ink)}
+.ex .lvl{padding:1px 8px;border-radius:999px;border:1px solid currentColor}
+.ex .lvl.l1{color:var(--good)}.ex .lvl.l2{color:var(--signal)}.ex .lvl.l3{color:var(--crit)}
+.ex .ctx{color:var(--excite)}
+.ex figure{max-width:640px}
+.ex ol.it{list-style:lower-alpha}
+.ex .ans-short{font-family:var(--f-mono);font-size:.85em;color:var(--ink);background:var(--signal-soft);padding:6px 10px;border-radius:4px}
+details{border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-size:.88em;color:var(--signal);font-weight:600;min-height:32px;display:flex;align-items:center}
+details .sol{margin-top:6px;display:flex;flex-direction:column;gap:8px;font-size:.95em}
+details .sol math[display=block]{font-size:1.05em}
+.exgrid{display:flex;flex-direction:column;gap:14px}
+.ref{font-size:.84em;color:var(--muted)}
+.note{font-size:.88em;color:var(--muted);border-left:3px solid var(--line);padding-left:12px;max-width:80ch}
+.fix{border-left-color:var(--crit)}
+/* simuladores */
+.sim{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:18px}
+@media (max-width:820px){.sim{grid-template-columns:1fr}}
+.sim .simtitle{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sim .simtitle b{font-family:var(--f-display);font-size:1.05em}
+.sim .simtitle span{font-size:.78em;color:var(--muted)}
+.controls{display:flex;flex-direction:column;gap:12px}
+.ctl{display:flex;flex-direction:column;gap:3px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:.82em}
+.ctl output{font-family:var(--f-mono);color:var(--signal);font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--signal);min-height:28px}
+select{font:inherit;font-size:16px;padding:6px 8px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.ro{border:1px solid var(--line);border-radius:4px;padding:6px 9px}
+.ro small{display:block;font-size:.72em;color:var(--muted)}
+.ro b{font-family:var(--f-mono);font-weight:500;font-variant-numeric:tabular-nums;font-size:.9em;white-space:nowrap}
+.views{display:grid;gap:10px;align-content:start}
+.views.two{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
+@media (max-width:560px){.views.two{grid-template-columns:1fr}}
+canvas{display:block;width:100%;height:clamp(200px,30vh,320px);background:var(--paper);border:1px solid var(--line);border-radius:4px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:.86em;cursor:pointer;padding:8px 14px;min-height:40px;border-radius:4px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+button:hover{border-color:var(--signal)}
+button.primary{background:var(--signal);color:var(--panel);border-color:var(--signal)}
+a.btn{display:inline-flex;align-items:center;font-size:.86em;font-weight:500;padding:8px 14px;min-height:40px;border-radius:4px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none}
+a.btn.primary{background:var(--signal);color:var(--panel);border-color:var(--signal)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.76em;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}
+.ask{font-size:.93em;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;max-width:90ch;grid-column:1/-1}
+.ask b{color:var(--ink)}
+.print-only{display:none}
+/* exercícios unificados */
+.extools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.extools .grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.extools .lbl{font-size:.8em;color:var(--muted)}
+.exgroup{display:flex;flex-direction:column;gap:12px}
+.exgroup>h2{font-size:1.25em;margin-top:8px}
+.exq{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+.exq .k{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;font-family:var(--f-mono);font-size:.74em;color:var(--muted)}
+.exq .k b{font-family:var(--f-display);font-size:1.3em;color:var(--ink)}
+.exq .src{padding:1px 8px;border-radius:999px;border:1px solid var(--line)}
+.exq .src.novo{color:var(--signal);border-color:var(--signal)}.exq .src.livro{color:var(--excite);border-color:var(--excite)}.exq .src.lista{color:var(--violet);border-color:var(--violet)}
+.exq .lvl{padding:1px 8px;border-radius:999px;border:1px solid currentColor}
+.exq .lvl.l1{color:var(--good)}.exq .lvl.l2{color:var(--signal)}.exq .lvl.l3{color:var(--crit)}
+.exq .enun{display:flex;flex-direction:column;gap:8px}
+.exq .enun ol{list-style:lower-alpha}
+.exq .btns{display:flex;flex-wrap:wrap;gap:8px}
+.exq .btns button{min-height:36px;padding:5px 12px}
+.exq .resp,.exq .sol{display:none;border-left:3px solid var(--signal);padding:6px 0 6px 14px;font-size:.95em}
+.exq .resp{border-left-color:var(--good)}
+.exq .resp b.t,.exq .sol b.t{display:block;font-size:.78em;color:var(--muted);font-family:var(--f-mono);font-weight:500;margin-bottom:2px}
+.exq.show-resp .resp,.exq.show-sol .sol{display:block}
+.exq .sol{display:none;flex-direction:column;gap:8px}.exq.show-sol .sol{display:flex}
+.exq figure{max-width:640px}
+.printmsg{font-size:.85em;color:var(--crit)}
+/* laboratório e projeto */
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta span{font-size:.82em;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 12px}
+.steps{counter-reset:st;list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;max-width:84ch}
+.steps>li{counter-increment:st;position:relative;padding-left:44px}
+.steps>li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--signal);color:var(--panel);font-family:var(--f-mono);font-size:.85em;display:grid;place-items:center}
+.datatable td{min-width:70px;height:30px}
+.rubric td:first-child{font-weight:600;white-space:nowrap}
+@media (max-width:600px){p>.katex,li>.katex,td>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+.checks{list-style:none;padding-left:0}.checks>li{position:relative;padding-left:30px;margin:6px 0}.checks>li::before{content:"";position:absolute;left:0;top:.25em;width:16px;height:16px;border:2px solid var(--signal);border-radius:4px}
+</style>
+<main id="main"><div class="wrap">
+<div class="btnrow no-print" style="justify-content:space-between;align-items:center"><span class="meta"><span>Semana 10 · 26/04 a 01/05</span><span>2 h/aula · em equipe</span><span>Projeto semestral (T3)</span></span><button type="button" data-print="page" class="primary">Imprimir roteiro</button></div>
+<header class="ah"><h1>Projeto: ensaio na mesa vibratória</h1><p class="lead">A estrutura de referência vai para a mesa vibratória: um carrinho no trilho, movido por um motor com manivela. Varrendo a frequência, as equipes medem a transmissibilidade real e a comparam com o modelo da semana 7.</p><ul class="goals"><li>Operar a mesa vibratória com segurança.</li><li>Medir <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mi mathvariant="normal">/</mi><msub><mi>X</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">X/X_b</annotation></semantics></math></span> da estrutura de referência na faixa de 0,5 a 6 Hz.</li><li>Validar o modelo de um grau de liberdade.</li></ul></header><div class="v2box evs"><b class="t">Competências Mauá desta semana</b><div class="ev"><code>EV-006</code><span><b>Colaboração multidisciplinar.</b> Desenvolver em equipe a análise vibratória de um sistema, integrando abordagens analítica, numérica e experimental.</span></div><div class="ev"><code>EV-005</code><span><b>Análise de dados e tomada de decisão.</b> Determinar parâmetros a partir de medições e de solução numérica, comparando com o modelo analítico.</span></div></div>
+<section class="blk" id="s-1"><h2><small>1 · Ligação com a teoria</small>O que vamos testar</h2><p>Excitação pela base: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mi mathvariant="normal">/</mi><msub><mi>X</mi><mi>b</mi></msub><mo>=</mo><mi>T</mi><mi>R</mi><mo stretchy="false">(</mo><mi>r</mi><mo separator="true">,</mo><mi>ζ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">X/X_b = TR(r, \zeta)</annotation></semantics></math></span> (aula 10). Na mesa, a manivela de raio <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> impõe <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>b</mi></msub><mo>≈</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">X_b \approx R</annotation></semantics></math></span>, e a frequência é a da rotação do motor.</p><figure><svg viewBox="0 0 600 220" role="img" aria-label="Mesa vibratória: motor com manivela movendo um carrinho no trilho" class="diag"><defs><marker id="m103" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs><line class="ink thick" x1="20" y1="170" x2="580" y2="170"/><line class="mut" x1="26" y1="170" x2="18" y2="178"/><line class="mut" x1="36" y1="170" x2="28" y2="178"/><line class="mut" x1="46" y1="170" x2="38" y2="178"/><line class="mut" x1="56" y1="170" x2="48" y2="178"/><line class="mut" x1="66" y1="170" x2="58" y2="178"/><line class="mut" x1="76" y1="170" x2="68" y2="178"/><line class="mut" x1="86" y1="170" x2="78" y2="178"/><line class="mut" x1="96" y1="170" x2="88" y2="178"/><line class="mut" x1="106" y1="170" x2="98" y2="178"/><line class="mut" x1="116" y1="170" x2="108" y2="178"/><line class="mut" x1="126" y1="170" x2="118" y2="178"/><line class="mut" x1="136" y1="170" x2="128" y2="178"/><line class="mut" x1="146" y1="170" x2="138" y2="178"/><line class="mut" x1="156" y1="170" x2="148" y2="178"/><line class="mut" x1="166" y1="170" x2="158" y2="178"/><line class="mut" x1="176" y1="170" x2="168" y2="178"/><line class="mut" x1="186" y1="170" x2="178" y2="178"/><line class="mut" x1="196" y1="170" x2="188" y2="178"/><line class="mut" x1="206" y1="170" x2="198" y2="178"/><line class="mut" x1="216" y1="170" x2="208" y2="178"/><line class="mut" x1="226" y1="170" x2="218" y2="178"/><line class="mut" x1="236" y1="170" x2="228" y2="178"/><line class="mut" x1="246" y1="170" x2="238" y2="178"/><line class="mut" x1="256" y1="170" x2="248" y2="178"/><line class="mut" x1="266" y1="170" x2="258" y2="178"/><line class="mut" x1="276" y1="170" x2="268" y2="178"/><line class="mut" x1="286" y1="170" x2="278" y2="178"/><line class="mut" x1="296" y1="170" x2="288" y2="178"/><line class="mut" x1="306" y1="170" x2="298" y2="178"/><line class="mut" x1="316" y1="170" x2="308" y2="178"/><line class="mut" x1="326" y1="170" x2="318" y2="178"/><line class="mut" x1="336" y1="170" x2="328" y2="178"/><line class="mut" x1="346" y1="170" x2="338" y2="178"/><line class="mut" x1="356" y1="170" x2="348" y2="178"/><line class="mut" x1="366" y1="170" x2="358" y2="178"/><line class="mut" x1="376" y1="170" x2="368" y2="178"/><line class="mut" x1="386" y1="170" x2="378" y2="178"/><line class="mut" x1="396" y1="170" x2="388" y2="178"/><line class="mut" x1="406" y1="170" x2="398" y2="178"/><line class="mut" x1="416" y1="170" x2="408" y2="178"/><line class="mut" x1="426" y1="170" x2="418" y2="178"/><line class="mut" x1="436" y1="170" x2="428" y2="178"/><line class="mut" x1="446" y1="170" x2="438" y2="178"/><line class="mut" x1="456" y1="170" x2="448" y2="178"/><line class="mut" x1="466" y1="170" x2="458" y2="178"/><line class="mut" x1="476" y1="170" x2="468" y2="178"/><line class="mut" x1="486" y1="170" x2="478" y2="178"/><line class="mut" x1="496" y1="170" x2="488" y2="178"/><line class="mut" x1="506" y1="170" x2="498" y2="178"/><line class="mut" x1="516" y1="170" x2="508" y2="178"/><line class="mut" x1="526" y1="170" x2="518" y2="178"/><line class="mut" x1="536" y1="170" x2="528" y2="178"/><line class="mut" x1="546" y1="170" x2="538" y2="178"/><line class="mut" x1="556" y1="170" x2="548" y2="178"/><line class="mut" x1="566" y1="170" x2="558" y2="178"/><line class="mut" x1="576" y1="170" x2="568" y2="178"/><rect class="blk" x="250" y="120" width="170" height="40" rx="4"/><circle class="ink fill" cx="280" cy="166" r="6"/><circle class="ink fill" cx="390" cy="166" r="6"/><text class="lb" x="335" y="145" text-anchor="middle">carrinho (base)</text><rect class="blk" x="300" y="40" width="70" height="80" rx="2" fill-opacity=".4"/><text class="an mut" x="335" y="32" text-anchor="middle">estrutura</text><rect class="blk" x="50" y="105" width="60" height="55" rx="4"/><text class="an mut" x="80" y="96" text-anchor="middle">motor</text><circle class="mut ln dash thin" cx="140" cy="132" r="22"/><circle class="ink fill" cx="140" cy="132" r="4"/><line class="ink" stroke-width="4" x1="140" y1="132" x2="156" y2="117"/><line class="c1 ln thick" x1="156" y1="117" x2="250" y2="140"/><text class="an c1" x="200" y="115" text-anchor="middle">biela</text><line class="c2 ln" x1="440" y1="140" x2="500" y2="140" marker-start="url(#m103)" marker-end="url(#m103)"/><text class="an c2" x="470" y="130" text-anchor="middle">x_b(t)</text><text class="an mut" x="300" y="205" text-anchor="middle">rotação do motor (fonte ajustável) define ω; o raio da manivela define X_b</text></svg><figcaption>Mesa vibratória: motor com manivela e biela movendo o carrinho no trilho.</figcaption></figure></section>
+<section class="blk" id="s-2"><h2><small>2 · Material</small>O que usar</h2><ul><li>Mesa vibratória: trilho, carrinho, motor, manivela e biela; fonte de tensão ajustável.</li><li>Sensor de rotação (frequência) e dois sensores de movimento (base e topo).</li><li>Estrutura de referência fixada ao carrinho.</li></ul></section>
+<section class="blk" id="s-3"><h2><small>3 · Montagem</small>Como montar</h2><p>Fixe a base da estrutura ao carrinho. Um sensor de movimento mede o carrinho; outro, o topo. Confira o raio da manivela (amplitude de base pequena, alguns milímetros).</p></section>
+<section class="blk" id="s-4"><h2><small>4 · Procedimento</small>Passo a passo</h2><ol class="steps"><li>Com a estrutura presa, aumente a tensão da fonte aos poucos. Anote a frequência pelo sensor de rotação.</li><li>Para cada frequência, espere o regime e registre base e topo por pelo menos 10 ciclos.</li><li>Aproxime-se da ressonância com cuidado: se a amplitude do topo passar do limite da ficha, desligue.</li><li>Cubra de 0,5 a 6 Hz, com mais pontos perto de <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">f_n</annotation></semantics></math></span>.</li></ol></section>
+<section class="blk" id="s-5"><h2><small>5 · Dados</small>Tabela de dados</h2><div class="tablewrap"><table class="t datatable"><tr><th>f (Hz)</th><th>X_b (mm)</th><th>X (mm)</th><th>X/X_b medido</th><th>X/X_b modelo</th></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></table></div></section>
+<section class="blk" id="s-6"><h2><small>6 · Análise</small>Tratamento dos dados</h2><p>Sobreponha os pontos medidos à curva do modelo. Se não concordarem, reajuste <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">f_n</annotation></semantics></math></span> e ζ e discuta por quê.</p></section>
+<section class="blk" id="s-7"><h2><small>7 · Relatório</small>Questões para o relatório</h2><ol class="steps"><li><b>Entrega E3</b> (até a semana 12): curva medida × modelo da estrutura de referência e o projeto detalhado da solução de estabilização.</li><li>O modelo de um grau de liberdade foi suficiente? Apareceu algum segundo pico?</li><li>O amortecimento na mesa é igual ao do decaimento livre?</li></ol></section>
+<div class="callout"><b class="t">Segurança na mesa vibratória</b><p>Só um integrante opera a fonte. Mãos fora do curso do carrinho e da manivela. Batentes nas pontas do trilho. Desligue antes de qualquer ajuste.</p></div>
+<div class="callout no-print"><b class="t">Teoria desta semana</b><p><a href="aula10.html">Aula 10 · Transmissibilidade, isolamento e desbalanceamento →</a> · <a href="projeto.html">Página do projeto →</a></p></div>
+<nav class="pager" aria-label="Página anterior e seguinte"><a href="lab09.html"><small>← Anterior</small><b>Lab 9 · Oscilador forçado: fase e amortecimento</b></a><a class="nx" href="lab11.html"><small>Seguinte →</small><b>Lab 11 · Excitação impulsiva: ensaio de impacto</b></a></nav></div></main><footer class="sitefoot no-print"><div class="wrap"><span>Oscilações e Ondas Mecânicas · Instituto Mauá de Tecnologia · 2027</span><span><a href="busca.html">Buscar no curso</a> · <a href="novidades.html">Versão 2.0</a></span></div></footer><style>
+/* ---------- apostila A4 ---------- */
+.ap-tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:22px max(16px,3vw) 0}
+.ap-tools p{font-size:.88em;color:var(--muted);max-width:70ch}
+.sheets{display:flex;flex-direction:column;align-items:center;gap:22px;padding:22px 0 72px;zoom:var(--z,1)}
+.flow{position:absolute;left:-9999px;top:0;width:174mm;visibility:hidden}
+.sheet{color-scheme:light;width:210mm;height:297mm;background:#fff;color:#13202A;box-shadow:0 2px 12px rgba(0,0,0,.18);padding:14mm 18mm 13mm;display:flex;flex-direction:column;position:relative;flex:none}
+.sheet .rh{display:flex;justify-content:space-between;gap:10px;font-family:var(--f-mono);font-size:7.5pt;color:#55636E;border-bottom:.6pt solid #C6D0D7;padding-bottom:2.5mm;margin-bottom:5mm}
+.sheet .rf{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:7.5pt;color:#55636E;border-top:.6pt solid #C6D0D7;padding-top:2.5mm;margin-top:auto}
+.pbody,.flow{font-family:var(--f-serif);font-size:10.4pt;line-height:1.45}
+.pbody{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:2.6mm}
+.pbody>*{flex-shrink:0}
+.flow>*{margin-bottom:2.6mm}
+.pbody h1,.flow h1{font-family:var(--f-display);font-size:22pt;line-height:1.08;font-weight:800}
+.pbody h2,.flow h2{font-family:var(--f-display);font-size:14pt;font-weight:700;margin-top:3mm;padding-bottom:1mm;border-bottom:1.2pt solid #1D5BD6}
+.pbody h2 small,.flow h2 small{display:block;font-family:var(--f-mono);font-size:7.5pt;font-weight:500;color:#1D5BD6;margin-bottom:.6mm}
+.pbody h3,.flow h3{font-size:11.2pt;margin-top:1.5mm}
+.pbody .lead,.flow .lead{font-size:11pt;color:#55636E}
+.pbody .formula,.flow .formula{border-width:.6pt;border-left-width:3pt;padding:1.5mm 5mm;background:#fff}
+.pbody .formula.key,.flow .formula.key{background:#FBF3E6}
+.pbody figure svg,.flow figure svg{max-height:62mm;width:auto;max-width:100%;margin:0 auto}
+.pbody figcaption,.flow figcaption{text-align:center;font-size:8.5pt}
+.pbody .callout,.flow .callout{padding:2.5mm 4mm;font-size:9.8pt}
+.pbody .ex,.flow .ex{padding:3mm 4mm;gap:1.8mm;border-radius:2mm;font-size:10pt}
+.pbody .card,.flow .card{padding:2.5mm 3.5mm}
+.pbody .card p,.flow .card p{font-size:9pt}
+.pbody .goals li,.flow .goals li{padding:1.5mm 3mm;font-size:9pt}
+.pbody .split,.flow .split{grid-template-columns:1fr;gap:2mm}
+.pbody .cols,.flow .cols{gap:3mm;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pbody table.t,.flow table.t{font-size:9pt}
+.pbody .sol-print,.flow .sol-print{border-left:2pt solid #C6D0D7;padding-left:3.5mm;font-size:9.8pt;display:flex;flex-direction:column;gap:1.5mm}
+.pbody .bib li,.flow .bib li{padding:1.8mm 3mm;font-size:9.3pt}
+.pbody .media,.flow .media{grid-template-columns:1fr 1fr;gap:2mm}
+.pbody .media a,.flow .media a{padding:1.8mm 3mm;font-size:9pt}
+.pbody .anslist,.flow .anslist{font-family:var(--f-mono);font-size:8.6pt;columns:2;column-gap:8mm}
+.pbody .anslist p,.flow .anslist p{break-inside:avoid;margin-bottom:1.5mm}
+.pbody .ex .k,.flow .ex .k{font-size:7.6pt}
+.pbody .ex ol.it,.flow .ex ol.it{gap:.5mm}
+.cover-meta{display:flex;flex-wrap:wrap;gap:2mm 8mm;font-family:var(--f-mono);font-size:8pt;color:#55636E}
+.pbody .print-only,.flow .print-only{display:block}
+/* ---------- slides ---------- */
+.deckbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.deckbar .cnt{font-family:var(--f-mono);font-size:.86em;color:var(--muted);min-width:7ch;text-align:center}
+.deckbar p{font-size:.86em;color:var(--muted)}
+.deckshell{background:#0b1218;border-radius:10px;padding:0;overflow:hidden}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;container-type:inline-size;scrollbar-width:thin;scroll-behavior:smooth}
+.slide{--u:1cqw;color-scheme:light;flex:0 0 100%;aspect-ratio:16/9;scroll-snap-align:start;background:#FFFFFF;color:#13202A;background-image:linear-gradient(#EEF2F4 1px,transparent 1px),linear-gradient(90deg,#EEF2F4 1px,transparent 1px);background-size:calc(var(--u)*2.4) calc(var(--u)*2.4);padding:calc(var(--u)*4.2) calc(var(--u)*5.5) calc(var(--u)*5.2);display:flex;flex-direction:column;gap:calc(var(--u)*1.6);font-size:calc(var(--u)*2.05);line-height:1.35;position:relative;overflow:hidden}
+.deckshell:fullscreen{display:flex;align-items:center;justify-content:center;border-radius:0}
+.deckshell:fullscreen .deck{width:100vw;height:100vh;container-type:size}
+.deckshell:fullscreen .slide{--u:min(1cqw,1.7778cqh);aspect-ratio:auto;height:100%}
+.slide h2{font-size:2em;line-height:1.08;font-weight:800;color:#13202A}
+.slide h2 small{display:block;font-family:var(--f-mono);font-size:.38em;font-weight:500;color:#1D5BD6;letter-spacing:.04em;margin-bottom:calc(var(--u)*.6)}
+.slide .big{font-size:1.3em}
+.slide math[display=block]{font-size:1.25em}
+.slide .formula{padding:calc(var(--u)*.6) calc(var(--u)*2)}
+.slide ul{gap:calc(var(--u)*.8)}
+.slide .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--u)*3);align-items:center;flex:1}
+.slide .two.w{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.slide figure svg{max-height:calc(var(--u)*30)}
+.slide .muted{color:#55636E}
+.slide .foot{position:absolute;left:calc(var(--u)*5.5);right:calc(var(--u)*5.5);bottom:calc(var(--u)*1.8);display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:.55em;color:#55636E}
+.slide.title{justify-content:center;background:#13202A;color:#fff;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px)}
+.slide.title h1{font-size:3.4em;line-height:1.02;font-weight:800;color:#fff;max-width:18ch}
+.slide.title p{color:#B9C6CF;font-size:1.1em;max-width:46ch}
+.slide.title .kick{font-family:var(--f-mono);font-size:.7em;color:#72A6FF}
+.slide.title .foot{color:#93A3AF}
+.slide.sec{background:#1D5BD6;color:#fff;justify-content:center;background-image:none}
+.slide.sec h2{color:#fff;font-size:2.8em}.slide.sec h2 small{color:#CFE0FF}
+.slide.sec .foot{color:#CFE0FF}
+.slide .q{background:#EEF4FF;border-left:calc(var(--u)*.4) solid #1D5BD6;padding:calc(var(--u)*1.2) calc(var(--u)*1.8);border-radius:4px}
+.slide .sim{font-size:12px;flex:1;min-height:0;padding:10px 12px;gap:10px;grid-template-columns:minmax(0,230px) minmax(0,1fr)}
+.slide .sim .controls{gap:5px}.slide .sim .ctl{gap:0}.slide .sim input[type=range]{min-height:16px}.slide .sim select{font-size:12px;padding:2px 4px}
+.slide .sim .readouts{grid-template-columns:1fr 1fr;gap:4px}.slide .sim .ro{padding:2px 6px}.slide .sim button{min-height:28px;padding:3px 10px}.slide .sim .simtitle{display:none}
+.slide .sim canvas{height:min(30vh,calc(var(--u)*24))}
+.slide .callout{max-width:none}
+.slide .cols{grid-template-columns:repeat(4,minmax(0,1fr))}
+.slide .ans{font-family:var(--f-mono);font-size:.85em;color:#1F7F48}
+/* ---------- impressão ---------- */
+@media print{
+  body{background:#fff!important;color:#13202A}
+  .bar,.pager,.no-print{display:none!important}
+  body.print-ap .tab:not(#apostila),body.print-ap .ap-tools{display:none!important}
+  body.print-ap #apostila{display:block!important}
+  .sheets{zoom:1!important;padding:0;gap:0}
+  .sheet{box-shadow:none;break-after:page;margin:0}
+  body.print-ex .tab:not(#exercicios),body.print-ex .exintro,body.print-ex .extools{display:none!important}
+  body.print-ex #exercicios{display:block!important}
+  body.print-ex .exq{break-inside:avoid;border:0;border-bottom:.6pt solid #C6D0D7;border-radius:0;padding:8pt 0;box-shadow:none}
+  body.print-ex .exq .btns{display:none!important}
+  body.print-ex .exq .resp,body.print-ex .exq .sol{display:none!important}
+  body.pm-resp .exq .resp,body.pm-full .exq .resp,body.pm-full .exq .sol{display:block!important}
+  body.print-ex .exgroup>h2{break-after:avoid}
+  body.print-ex .exq[hidden],body.print-ex .exgroup[hidden]{display:none!important}
+  body.print-page .wrap{padding:0;max-width:none}
+}
+@page{size:A4;margin:14mm}
+@page apo{size:A4;margin:0}
+.sheet{page:apo}
+</style>
+
+<script>
+{
+"use strict";
+const $=id=>document.getElementById(id);
+const _probe=document.createElement('i'); _probe.style.display='none'; document.body.appendChild(_probe);
+const css=(n,el)=>{ if(_probe.parentNode!==(el||document.body)) (el||document.body).appendChild(_probe); _probe.style.color='var('+n+')'; return getComputedStyle(_probe).color; };
+const fmt=(v,d)=>Number.isFinite(v)?v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const TAU=2*Math.PI;
+const reduce=false; // simuladores sempre animam (têm botão Pausar), mesmo com 'reduzir animações' ligado no sistema
+const MONO='12px "IBM Plex Mono", monospace';
+function fit(c){ const r=c.getBoundingClientRect(); const d=window.devicePixelRatio||1; const w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d)); if(c.width!==w||c.height!==h){c.width=w;c.height=h;} const ctx=c.getContext('2d'); ctx.setTransform(d,0,0,d,0,0); ctx.clearRect(0,0,r.width,r.height); return {ctx,w:r.width,h:r.height}; }
+function palette(el){ return {ink:css('--ink',el),muted:css('--muted',el),line:css('--line',el),grid:css('--grid',el),signal:css('--signal',el),excite:css('--excite',el),crit:css('--crit',el),exciteSoft:css('--excite-soft',el),signalSoft:css('--signal-soft',el),panel:css('--panel',el),paper:css('--paper',el),good:css('--good',el),violet:css('--violet',el)}; }
+function visible(c){ const r=c.getBoundingClientRect(); return r.width>0 && r.bottom>0 && r.top<window.innerHeight; }
+function niceStep(span,n){ const raw=span/(n||5); const p=Math.pow(10,Math.floor(Math.log10(raw))); const m=raw/p; return (m<1.5?1:m<3?2:m<7?5:10)*p; }
+function tickLabel(v,step){ if(Math.abs(v)<step*1e-6) v=0; const d=step>=1?0:Math.min(3,Math.ceil(-Math.log10(step)+0.001)); return fmt(v,d); }
+/* eixos: o = {x0,x1,y0,y1,xl,yl,l,r,t,b} */
+function axes(ctx,w,h,o,C){
+  const L=o.l??48,R=o.r??20,T=o.t??14,B=o.b??30; const W=w-L-R,H=h-T-B;
+  const X=x=>L+(x-o.x0)/(o.x1-o.x0)*W, Y=y=>T+H-(y-o.y0)/(o.y1-o.y0)*H;
+  ctx.font=MONO; ctx.lineWidth=1; ctx.strokeStyle=C.line; ctx.fillStyle=C.muted;
+  const xs=o.xstep||niceStep(o.x1-o.x0,6), ys=o.ystep||niceStep(o.y1-o.y0,5);
+  ctx.textAlign='center';
+  for(let x=Math.ceil(o.x0/xs-1e-9)*xs; x<=o.x1+1e-9; x+=xs){ ctx.beginPath(); ctx.moveTo(X(x),T); ctx.lineTo(X(x),T+H); ctx.stroke(); ctx.fillText(tickLabel(x,xs),X(x),T+H+14); }
+  ctx.textAlign='right';
+  for(let y=Math.ceil(o.y0/ys-1e-9)*ys; y<=o.y1+1e-9; y+=ys){ ctx.beginPath(); ctx.moveTo(L,Y(y)); ctx.lineTo(L+W,Y(y)); ctx.stroke(); ctx.fillText(tickLabel(y,ys),L-6,Y(y)+4); }
+  if(o.y0<0&&o.y1>0){ ctx.strokeStyle=C.muted; ctx.beginPath(); ctx.moveTo(L,Y(0)); ctx.lineTo(L+W,Y(0)); ctx.stroke(); }
+  if(o.xl){ ctx.textAlign='right'; ctx.fillStyle=C.muted; ctx.fillText(o.xl,L+W,h-2); }
+  if(o.yl){ ctx.textAlign='left'; ctx.fillStyle=C.muted; ctx.fillText(o.yl,L+4,T+11); }
+  return {X,Y,L,T,W,H,clip(){ctx.save(); ctx.beginPath(); ctx.rect(L,T,W,H); ctx.clip();},unclip(){ctx.restore();}};
+}
+function plotFn(ctx,ax,f,x0,x1,color,width,dash,n){ n=n||400; ctx.strokeStyle=color; ctx.lineWidth=width||2; ctx.setLineDash(dash||[]); ctx.beginPath(); let st=false; for(let i=0;i<=n;i++){ const x=x0+(x1-x0)*i/n, y=f(x); if(!Number.isFinite(y)){st=false;continue;} const px=ax.X(x),py=ax.Y(y); st?ctx.lineTo(px,py):(ctx.moveTo(px,py),st=true);} ctx.stroke(); ctx.setLineDash([]); }
+function plotPts(ctx,ax,pts,color,width){ ctx.strokeStyle=color; ctx.lineWidth=width||2; ctx.beginPath(); pts.forEach((p,i)=>{ i?ctx.lineTo(ax.X(p[0]),ax.Y(p[1])):ctx.moveTo(ax.X(p[0]),ax.Y(p[1])); }); ctx.stroke(); }
+function dot(ctx,x,y,r,color){ ctx.fillStyle=color; ctx.beginPath(); ctx.arc(x,y,r,0,TAU); ctx.fill(); }
+function vline(ctx,ax,x,color,dash,label){ ctx.strokeStyle=color; ctx.setLineDash(dash||[5,4]); ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(ax.X(x),ax.T); ctx.lineTo(ax.X(x),ax.T+ax.H); ctx.stroke(); ctx.setLineDash([]); if(label){ ctx.fillStyle=color; ctx.textAlign='center'; ctx.font=MONO; ctx.fillText(label,ax.X(x),ax.T+11);} }
+function drawSpring(ctx,x0,y0,x1,y1,coils,width,color){ const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy); if(L<1) return; const ux=dx/L,uy=dy/L,nx=-uy,ny=ux; const lead=Math.min(10,L*0.15); ctx.strokeStyle=color; ctx.lineWidth=2.2; ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x0+ux*lead,y0+uy*lead); const n=coils*2; for(let i=1;i<=n;i++){ const s=lead+(L-2*lead)*(i-0.5)/n, side=(i%2?1:-1)*width; ctx.lineTo(x0+ux*s+nx*side,y0+uy*s+ny*side);} ctx.lineTo(x1-ux*lead,y1-uy*lead); ctx.lineTo(x1,y1); ctx.stroke(); }
+function drawDamper(ctx,x,y0,y1,color){ const m=(y0+y1)/2; ctx.strokeStyle=color; ctx.lineWidth=2.2; ctx.beginPath(); ctx.moveTo(x,y0); ctx.lineTo(x,m-6); ctx.moveTo(x-10,m-6); ctx.lineTo(x+10,m-6); ctx.moveTo(x-13,m-14); ctx.lineTo(x-13,m+8); ctx.lineTo(x+13,m+8); ctx.lineTo(x+13,m-14); ctx.moveTo(x,m+8); ctx.lineTo(x,y1); ctx.stroke(); }
+function ground(ctx,x0,x1,y,C,up){ ctx.strokeStyle=C.ink; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x1,y); ctx.stroke(); ctx.strokeStyle=C.muted; ctx.lineWidth=1; for(let x=x0+4;x<x1;x+=10){ ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x-7,y+(up?-7:7)); ctx.stroke(); } }
+function block(ctx,cx,cy,w,h,C,label){ ctx.fillStyle=C.panel; ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.fillRect(cx-w/2,cy-h/2,w,h); ctx.strokeRect(cx-w/2,cy-h/2,w,h); if(label){ ctx.fillStyle=C.ink; ctx.font=MONO; ctx.textAlign='center'; ctx.fillText(label,cx,cy+4);} }
+function rk4(state,deriv,t,dt){ const n=state.length,k1=deriv(t,state),s2=new Array(n),s3=new Array(n),s4=new Array(n); for(let i=0;i<n;i++) s2[i]=state[i]+k1[i]*dt/2; const k2=deriv(t+dt/2,s2); for(let i=0;i<n;i++) s3[i]=state[i]+k2[i]*dt/2; const k3=deriv(t+dt/2,s3); for(let i=0;i<n;i++) s4[i]=state[i]+k3[i]*dt; const k4=deriv(t+dt,s4); for(let i=0;i<n;i++) state[i]+=dt/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]); return state; }
+// resposta livre com x0, v0 para qualquer ζ
+function scaffold(el,title,tag){
+  el.innerHTML='';
+  const head=document.createElement('div'); head.className='simtitle'; head.innerHTML='<b>'+title+'</b><span>Simulador'+(tag?' · '+tag:'')+'</span>'; el.appendChild(head);
+  const controls=document.createElement('div'); controls.className='controls'; el.appendChild(controls);
+  const views=document.createElement('div'); views.className='views'; el.appendChild(views);
+  return {controls,views};
+}
+let uid=0;
+function slider(parent,o){ const id='c'+(++uid); const d=document.createElement('div'); d.className='ctl'; d.innerHTML='<label for="'+id+'">'+o.label+' <output></output></label><input type="range" id="'+id+'" min="'+o.min+'" max="'+o.max+'" step="'+o.step+'" value="'+o.value+'">'; parent.appendChild(d); const inp=d.querySelector('input'), out=d.querySelector('output'); const upd=()=>{ out.textContent=o.fmt?o.fmt(+inp.value):inp.value; }; inp.addEventListener('input',()=>{upd(); o.on&&o.on();}); upd(); return {get v(){return +inp.value;}, set v(x){inp.value=x; upd();}, inp, upd}; }
+function checkbox(parent,o){ const id='c'+(++uid); const d=document.createElement('div'); d.className='ctl check'; d.innerHTML='<label for="'+id+'"><input type="checkbox" id="'+id+'"'+(o.value?' checked':'')+'> '+o.label+'</label>'; parent.appendChild(d); const inp=d.querySelector('input'); inp.addEventListener('change',()=>o.on&&o.on()); return {get v(){return inp.checked;}, inp}; }
+function selectCtl(parent,o){ const id='c'+(++uid); const d=document.createElement('div'); d.className='ctl'; d.innerHTML='<label for="'+id+'">'+o.label+'</label><select id="'+id+'">'+o.options.map(([v,t])=>'<option value="'+v+'"'+(v==o.value?' selected':'')+'>'+t+'</option>').join('')+'</select>'; parent.appendChild(d); const s=d.querySelector('select'); s.addEventListener('change',()=>o.on&&o.on()); return {get v(){return s.value;}, s}; }
+function buttons(parent,list){ const d=document.createElement('div'); d.className='btnrow'; list.forEach(b=>{ const e=document.createElement('button'); e.textContent=b.label; if(b.primary) e.className='primary'; e.addEventListener('click',()=>b.on(e)); d.appendChild(e); b.el=e; }); parent.appendChild(d); return list; }
+function readouts(parent,keys){ const d=document.createElement('div'); d.className='readouts'; const map={}; keys.forEach(([k,label])=>{ const r=document.createElement('div'); r.className='ro'; r.innerHTML='<small>'+label+'</small><b>—</b>'; d.appendChild(r); map[k]=r.querySelector('b'); }); parent.appendChild(d); return map; }
+function canvas(parent,cls,aria){ const c=document.createElement('canvas'); if(cls) c.className=cls; if(aria) c.setAttribute('aria-label',aria); parent.appendChild(c); return c; }
+function row(parent,cls){ const d=document.createElement('div'); d.className=cls; parent.appendChild(d); return d; }
+function legend(parent,items){ const d=document.createElement('div'); d.className='legend'; d.innerHTML=items.map(([c,t])=>'<span><i style="background:var('+c+')"></i>'+t+'</span>').join(''); parent.appendChild(d); return d; }
+function chip(parent){ const s=document.createElement('span'); s.className='chip info'; parent.appendChild(s); return {set(cls,txt){ s.className='chip '+cls; s.textContent=txt; }}; }
+
+
+/* ================= abas ================= */
+const TABS=['conteudo','apostila','slides','exercicios'];
+const hasTabs=!!document.querySelector('.tab');
+let active=null, paginated=false;
+function showTab(id){
+  if(!hasTabs){ active=document.querySelector('main'); active.querySelectorAll('.sim[data-sim]').forEach(mountSim); return; }
+  if(!TABS.includes(id)) id='conteudo';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===id));
+  document.querySelectorAll('.tabs a').forEach(a=>{ if(a.getAttribute('href')==='#'+id) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  active=document.getElementById(id);
+  active.querySelectorAll('.sim[data-sim]').forEach(mountSim);
+  if(id==='apostila'&&!paginated){ paginated=true; (document.fonts?document.fonts.ready:Promise.resolve()).then(paginate); }
+  if(id==='slides') updCount();
+}
+const gotoSel=document.getElementById('goto');
+if(gotoSel) gotoSel.addEventListener('change',()=>{ if(gotoSel.value) location.href=gotoSel.value; });
+
+/* ================= exercícios: resposta, resolução, filtros e impressão ================= */
+document.querySelectorAll('.exq').forEach(ex=>{
+  ex.querySelectorAll('[data-show]').forEach(b=>b.addEventListener('click',()=>{ const k=b.dataset.show; const on=ex.classList.toggle('show-'+k); b.setAttribute('aria-pressed',on); b.textContent=(on?'Ocultar ':'Ver ')+(k==='resp'?'resposta':'resolução'); }));
+});
+function doPrint(cls){
+  const go=()=>{ document.body.classList.add(...cls); const clean=()=>{ document.body.classList.remove(...cls); window.removeEventListener('afterprint',clean); }; window.addEventListener('afterprint',clean);
+    try{ window.print(); }catch(e){ clean(); const m=document.querySelector('.printmsg'); if(m) m.hidden=false; } };
+  go();
+}
+document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>{
+  const mode=b.dataset.print;
+  if(mode==='page') return doPrint(['print-page']);
+  doPrint(['print-ex','pm-'+mode]);
+}));
+const fAula=document.getElementById('fAula'), fFonte=document.getElementById('fFonte');
+function applyFilter(){
+  const a=fAula?fAula.value:'', f=fFonte?fFonte.value:'';
+  let n=0; document.querySelectorAll('.exgroup').forEach(g=>{ const showG=!a||g.dataset.aula===a; let k=0;
+    g.querySelectorAll('.exq').forEach(ex=>{ const ok=showG&&(!f||ex.dataset.fonte===f); ex.hidden=!ok; if(ok) k++; });
+    g.hidden=k===0; n+=k; });
+  const c=document.getElementById('fCount'); if(c) c.textContent=n+' exercício'+(n===1?'':'s');
+}
+if(fAula){ fAula.addEventListener('change',applyFilter); fFonte.addEventListener('change',applyFilter);
+  const h=new URLSearchParams(location.search).get('aula'); if(h&&[...fAula.options].some(o=>o.value===h)) fAula.value=h; applyFilter(); }
+
+window.addEventListener('hashchange',()=>{ if(location.hash==='#main') return; showTab(location.hash.slice(1)); window.scrollTo(0,0); });
+
+/* ================= apostila: paginação ================= */
+function paginate(){
+  const flow=document.querySelector('#apostila .flow'), box=document.querySelector('#apostila .sheets');
+  box.innerHTML=''; box.style.setProperty('--z',1);
+  const blocks=[]; const walk=el=>[...el.children].forEach(c=>{ if(c.classList.contains('blk')||c.classList.contains('exgrid')) walk(c); else blocks.push(c); }); walk(flow);
+  const head=flow.dataset.head||'', foot=flow.dataset.foot||'';
+  let body=null; const sheets=[];
+  const newSheet=()=>{ const s=document.createElement('div'); s.className='sheet'; s.innerHTML='<div class="rh"><span>'+head+'</span><span>'+foot+'</span></div><div class="pbody"></div><div class="rf"><span>Instituto Mauá de Tecnologia · 2027</span><span class="pn"></span></div>'; box.appendChild(s); sheets.push(s); body=s.querySelector('.pbody'); };
+  const over=()=>body.scrollHeight>body.clientHeight+1;
+  newSheet();
+  for(let i=0;i<blocks.length;i++){
+    const b=blocks[i], group=[b.cloneNode(true)];
+    while(/^H[1-4]$/.test(blocks[i].tagName)&&blocks[i+1]){ i++; group.push(blocks[i].cloneNode(true)); }
+    group.forEach(g=>body.appendChild(g));
+    if(over()&&body.children.length>group.length){ group.forEach(g=>g.remove()); newSheet(); group.forEach(g=>body.appendChild(g)); }
+  }
+  sheets.forEach((s,i)=>s.querySelector('.pn').textContent=(i+1)+' / '+sheets.length);
+  const fitZ=()=>{ const avail=Math.min(window.innerWidth,document.documentElement.clientWidth)-24; const z=Math.min(1,avail/794); box.style.setProperty('--z',z.toFixed(3)); };
+  fitZ(); window.addEventListener('resize',fitZ);
+  const c=document.getElementById('apCount'); if(c) c.textContent=sheets.length+' páginas';
+}
+
+const apPrint=document.getElementById('apPrint');
+if(apPrint) apPrint.addEventListener('click',()=>{ const go=()=>doPrint(['print-ap']);
+  if(!paginated){ paginated=true; (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{ paginate(); setTimeout(go,100); }); } else go(); });
+
+/* ================= slides ================= */
+const deck=document.querySelector('.deck'), shell=document.querySelector('.deckshell');
+const slides=deck?[...deck.children]:[];
+function curIdx(){ return Math.round(deck.scrollLeft/Math.max(1,deck.clientWidth)); }
+function go(i){ i=Math.max(0,Math.min(slides.length-1,i)); slides[i].scrollIntoView({block:'nearest',inline:'start'}); }
+function updCount(){ const c=document.getElementById('slCount'); if(c&&deck) c.textContent=(curIdx()+1)+' / '+slides.length; }
+if(deck){
+  slides.forEach((s,i)=>{ const f=document.createElement('div'); f.className='foot'; f.innerHTML='<span>'+(deck.dataset.foot||'')+'</span><span>'+(i+1)+' / '+slides.length+'</span>'; s.appendChild(f); });
+  deck.addEventListener('scroll',()=>requestAnimationFrame(updCount),{passive:true});
+  document.getElementById('slPrev').addEventListener('click',()=>go(curIdx()-1));
+  document.getElementById('slNext').addEventListener('click',()=>go(curIdx()+1));
+  document.getElementById('slFull').addEventListener('click',()=>{ try{ if(document.fullscreenElement) document.exitFullscreen(); else shell.requestFullscreen().catch(()=>{}); }catch(e){} });
+  document.addEventListener('keydown',e=>{
+    if(!active||active.id!=='slides') return; if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){ e.preventDefault(); go(curIdx()+1); }
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); go(curIdx()-1); }
+    if(e.key==='Home') go(0); if(e.key==='End') go(slides.length-1);
+  });
+  document.addEventListener('fullscreenchange',()=>setTimeout(()=>go(curIdx()),60));
+}
+
+/* ================= simuladores ================= */
+const SIMS={}, running=[];
+function mountSim(el){ if(el._sim) return; const f=SIMS[el.dataset.sim]; if(!f) return; el._sim=f(el); el._sim.el=el; running.push(el._sim); }
+const deg=v=>v*Math.PI/180;
+function pauseBtns(controls,S,reset){ return buttons(controls,[{label:'Pausar',primary:true,on:b=>{S.run=!S.run; b.textContent=S.run?'Pausar':'Continuar';}},{label:'Reiniciar',on:reset}]); }
+
+/* massa-mola: x = A sen(ω₀t + θ₀) */
+SIMS.massamola=function(el){
+  const {controls,views}=scaffold(el,'Oscilador massa-mola','x(t) = A sen(ω₀t + θ₀)');
+  const S={t:0,run:true,hist:[]}; const reset=()=>{S.t=0;S.hist=[];};
+  const vert=selectCtl(controls,{label:'Montagem',value:el.dataset.vertical==='1'?'v':'h',options:[['h','Horizontal (trilho sem atrito)'],['v','Vertical (pendurada)']],on:reset});
+  const m=slider(controls,{label:'Massa m',min:0.1,max:5,step:0.1,value:1,fmt:v=>fmt(v,1)+' kg',on:reset});
+  const k=slider(controls,{label:'Rigidez k',min:10,max:400,step:5,value:100,fmt:v=>fmt(v,0)+' N/m',on:reset});
+  const A=slider(controls,{label:'Amplitude A',min:0.5,max:10,step:0.5,value:6,fmt:v=>fmt(v,1)+' cm',on:reset});
+  const th=slider(controls,{label:'Fase inicial θ₀',min:-180,max:180,step:15,value:0,fmt:v=>v+'°',on:reset});
+  const ro=readouts(controls,[['w','ω₀'],['f','f'],['T','T'],['d','δ estática']]);
+  pauseBtns(controls,S,reset);
+  const v2=row(views,'views two'); const c1=canvas(v2,'','Animação da massa'); const c2=canvas(v2,'','Gráfico x(t)');
+  return {canvases:[c1,c2],frame(dt,C){
+    const isV=vert.v==='v', w=Math.sqrt(k.v/m.v), f=w/TAU, d=m.v*9.81/k.v;
+    ro.w.textContent=fmt(w,2)+' rad/s'; ro.f.textContent=fmt(f,2)+' Hz'; ro.T.textContent=fmt(1/f,3)+' s'; ro.d.textContent=isV?(d<0.1?fmt(d*1000,1)+' mm':fmt(d*100,1)+' cm'):'—';
+    if(S.run&&!reduce) S.t+=dt;
+    const x=A.v*Math.sin(w*S.t+deg(th.v)); if(S.run){ S.hist.push([S.t,x]); while(S.hist.length&&S.hist[0][0]<S.t-5.2) S.hist.shift(); }
+    let {ctx,w:W,h:H}=fit(c1); const size=24+14*Math.cbrt(m.v);
+    ctx.font=MONO;
+    if(isV){
+      const cx=W/2, top=18, eq=H*0.56, sc=(H*0.3)/10, my=eq-x*sc;
+      ground(ctx,cx-50,cx+50,top,C,true);
+      ctx.setLineDash([4,4]); ctx.lineWidth=1; ctx.strokeStyle=C.muted; ctx.beginPath(); ctx.moveTo(8,eq); ctx.lineTo(W-8,eq); ctx.stroke(); ctx.strokeStyle=C.excite; ctx.beginPath(); ctx.moveTo(8,eq-A.v*sc); ctx.lineTo(W-8,eq-A.v*sc); ctx.moveTo(8,eq+A.v*sc); ctx.lineTo(W-8,eq+A.v*sc); ctx.stroke(); ctx.setLineDash([]);
+      drawSpring(ctx,cx,top,cx,my-size/2,9,14,C.signal); block(ctx,cx,my,size,size,C,'m');
+      ctx.textAlign='left'; ctx.fillStyle=C.muted; ctx.fillText('equilíbrio (já esticada de δ)',8,eq-4); ctx.fillStyle=C.excite; ctx.fillText('+A',8,eq-A.v*sc-4);
+    } else {
+      const cy=H*0.55, eq=W*0.55, sc=(W*0.36)/10, mx=eq+x*sc;
+      ctx.strokeStyle=C.ink; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(14,cy-40); ctx.lineTo(14,cy+size/2); ctx.lineTo(W-8,cy+size/2); ctx.stroke();
+      ctx.setLineDash([4,4]); ctx.lineWidth=1; ctx.strokeStyle=C.muted; ctx.beginPath(); ctx.moveTo(eq,16); ctx.lineTo(eq,H-8); ctx.stroke(); ctx.strokeStyle=C.excite; ctx.beginPath(); ctx.moveTo(eq-A.v*sc,24); ctx.lineTo(eq-A.v*sc,H-8); ctx.moveTo(eq+A.v*sc,24); ctx.lineTo(eq+A.v*sc,H-8); ctx.stroke(); ctx.setLineDash([]);
+      drawSpring(ctx,14,cy,mx-size/2,cy,9,12,C.signal); block(ctx,mx,cy,size,size,C,'m');
+      ctx.textAlign='center'; ctx.fillStyle=C.muted; ctx.fillText('x = 0',eq,14); ctx.fillStyle=C.excite; ctx.fillText('+A',eq+A.v*sc,22); ctx.fillText('−A',eq-A.v*sc,22);
+      const F=-k.v*x/100; ctx.strokeStyle=C.crit; ctx.fillStyle=C.crit; ctx.lineWidth=2.5; const len=F/40*sc*10; if(Math.abs(len)>3){ ctx.beginPath(); ctx.moveTo(mx,cy-size/2-12); ctx.lineTo(mx+len,cy-size/2-12); ctx.stroke(); ctx.fillText('F = −kx',mx+len/2,cy-size/2-18); }
+    }
+    ({ctx,w:W,h:H}=fit(c2)); const t0=Math.max(0,S.t-5);
+    const ax=axes(ctx,W,H,{x0:t0,x1:t0+5,y0:-11,y1:11,xstep:1,ystep:5,yl:'x (cm)',xl:'t (s)'},C);
+    ax.clip(); plotPts(ctx,ax,S.hist.filter(p=>p[0]>=t0),C.signal,2.5); ax.unclip(); dot(ctx,ax.X(S.t),ax.Y(x),5,C.signal);
+  }};
+};
+
+/* fasor e condições iniciais (convenção seno: x é a projeção vertical) */
+SIMS.fasor=function(el){
+  const P=el.dataset.mode==='param';
+  const {controls,views}=scaffold(el,P?'Senoide e movimento circular':'Condições iniciais e fasor',P?'x(t) = A sen(ωt + θ₀)':'MHS e movimento circular');
+  const S={t:0,run:true}; const reset=()=>{S.t=0;};
+  let wn,x0,v0,Ap,Tp,thp;
+  if(P){ Ap=slider(controls,{label:'Amplitude A',min:0.5,max:5,step:0.1,value:3,fmt:v=>fmt(v,1)+' cm',on:reset});
+    Tp=slider(controls,{label:'Período T',min:0.5,max:6,step:0.1,value:3,fmt:v=>fmt(v,1)+' s',on:reset});
+    thp=slider(controls,{label:'Fase inicial θ₀',min:-180,max:180,step:15,value:30,fmt:v=>v+'°',on:reset});
+    wn={get v(){return TAU/Tp.v;}}; x0={get v(){return Ap.v*Math.sin(deg(thp.v));}}; v0={get v(){return Ap.v*wn.v*Math.cos(deg(thp.v));}}; }
+  else { wn=slider(controls,{label:'ω₀',min:1,max:8,step:0.1,value:2,fmt:v=>fmt(v,1)+' rad/s',on:reset});
+    x0=slider(controls,{label:'Posição inicial x₀',min:-5,max:5,step:0.1,value:3,fmt:v=>fmt(v,1)+' cm',on:reset});
+    v0=slider(controls,{label:'Velocidade inicial v₀',min:-30,max:30,step:0.5,value:8,fmt:v=>fmt(v,1)+' cm/s',on:reset}); }
+  const ro=P?readouts(controls,[['A','A'],['f','f'],['vm','ω'],['p','x(0)']]):readouts(controls,[['A','A'],['p','θ₀'],['vm','v máx'],['am','a máx']]);
+  pauseBtns(controls,S,reset);
+  const v2=row(views,'views two'); const c1=canvas(v2,'','Fasor girando'); const c2=canvas(v2,'','Posição, velocidade e aceleração');
+  if(!P) legend(views,[['--signal','x(t)'],['--excite','v(t)/ω₀'],['--crit','a(t)/ω₀²']]);
+  return {canvases:[c1,c2],frame(dt,C){
+    const w=wn.v, A=Math.hypot(x0.v,v0.v/w), th0=Math.atan2(w*x0.v,v0.v);
+    if(P){ ro.A.textContent=fmt(A,2)+' cm'; ro.f.textContent=fmt(w/TAU,3)+' Hz'; ro.vm.textContent=fmt(w,2)+' rad/s'; ro.p.textContent=fmt(x0.v,2)+' cm'; }
+    else { ro.A.textContent=fmt(A,2)+' cm'; ro.p.textContent=fmt(th0,3)+' rad ('+fmt(th0*180/Math.PI,0)+'°)'; ro.vm.textContent=fmt(A*w,1)+' cm/s'; ro.am.textContent=fmt(A*w*w,1)+' cm/s²'; }
+    if(S.run&&!reduce) S.t+=dt; if(S.t>12) S.t=0;
+    const ph=w*S.t+th0;
+    let {ctx,w:W,h:H}=fit(c1); const R=Math.min(W,H)*0.36, cx=W/2, cy=H/2, sc=R/Math.max(A,5.5);
+    ctx.strokeStyle=C.line; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(cx,cy,A*sc,0,TAU); ctx.stroke(); ctx.beginPath(); ctx.moveTo(cx-R*1.3,cy); ctx.lineTo(cx+R*1.3,cy); ctx.moveTo(cx,cy-R*1.3); ctx.lineTo(cx,cy+R*1.3); ctx.stroke();
+    ctx.strokeStyle=C.violet; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(cx,cy,Math.min(26,A*sc*0.4),0,-th0,th0>0); ctx.stroke();
+    const ex=cx+A*sc*Math.cos(ph), ey=cy-A*sc*Math.sin(ph);
+    ctx.strokeStyle=C.signal; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(ex,ey); ctx.stroke(); dot(ctx,ex,ey,4,C.signal);
+    ctx.setLineDash([3,3]); ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(ex,ey); ctx.lineTo(cx,ey); ctx.stroke(); ctx.setLineDash([]); dot(ctx,cx,ey,6,C.signal);
+    ctx.font=MONO; ctx.fillStyle=C.muted; ctx.textAlign='left'; ctx.fillText('x',cx+5,cy-R*1.3+10); ctx.fillStyle=C.violet; ctx.fillText('θ₀',cx+8,cy+16);
+    ({ctx,w:W,h:H}=fit(c2)); const T=12, mm=Math.max(A,1)*1.15;
+    const ax=axes(ctx,W,H,{x0:0,x1:T,y0:-mm,y1:mm,xstep:2,yl:'cm',xl:'t (s)'},C);
+    plotFn(ctx,ax,t=>A*Math.sin(w*t+th0),0,T,C.signal,2.4); if(!P){ plotFn(ctx,ax,t=>A*Math.cos(w*t+th0),0,T,C.excite,1.8); plotFn(ctx,ax,t=>-A*Math.sin(w*t+th0),0,T,C.crit,1.5,[4,3]); }
+    vline(ctx,ax,S.t,C.muted,[2,3]); dot(ctx,ax.X(S.t),ax.Y(A*Math.sin(ph)),5,C.signal); dot(ctx,ax.X(0),ax.Y(x0.v),4,C.ink);
+  }};
+};
+
+/* pêndulo: linear x real */
+function ellipK(k){ let a=1,b=Math.sqrt(1-k*k); for(let i=0;i<25;i++){ const an=(a+b)/2; b=Math.sqrt(a*b); a=an; } return Math.PI/(2*a); }
+SIMS.pendulo=function(el){
+  const {controls,views}=scaffold(el,'Pêndulo: modelo linear x real','limite de pequenas oscilações');
+  const S={t:0,st:[0,0],hist:[]}; const reset=()=>{S.t=0; S.st=[deg(th0.v),0]; S.hist=[];};
+  const L=slider(controls,{label:'Comprimento L',min:0.2,max:2,step:0.05,value:1,fmt:v=>fmt(v,2)+' m',on:reset});
+  const th0=slider(controls,{label:'Amplitude θ₀ (solto do repouso)',min:5,max:170,step:5,value:30,fmt:v=>v+'°',on:reset});
+  const ro=readouts(controls,[['T0','T linear'],['T','T real'],['r','erro']]);
+  buttons(controls,[{label:'Reiniciar',on:reset}]); reset();
+  const v2=row(views,'views two'); const c1=canvas(v2,'','Dois pêndulos'); const c2=canvas(v2,'','θ(t) linear e real');
+  legend(views,[['--signal','real (sen θ)'],['--excite','linear (sen θ ≈ θ)']]);
+  return {canvases:[c1,c2],frame(dt,C){
+    const g=9.81, w=Math.sqrt(g/L.v), a0=deg(th0.v), T0=TAU/w, T=T0*2/Math.PI*ellipK(Math.sin(a0/2));
+    ro.T0.textContent=fmt(T0,3)+' s'; ro.T.textContent=fmt(T,3)+' s'; ro.r.textContent='+'+fmt((T/T0-1)*100,1)+' %';
+    if(!reduce){ const n=Math.ceil(dt/0.002); for(let i=0;i<n;i++) rk4(S.st,(t,s)=>[s[1],-w*w*Math.sin(s[0])],0,dt/n); S.t+=dt; }
+    const thl=a0*Math.sin(w*S.t+Math.PI/2); S.hist.push([S.t,S.st[0],thl]); while(S.hist.length&&S.hist[0][0]<S.t-8) S.hist.shift();
+    let {ctx,w:W,h:H}=fit(c1); const len=H*0.62, py=20;
+    [[W*0.3,S.st[0],C.signal,'real'],[W*0.7,thl,C.excite,'linear']].forEach(([px,th,col,lab])=>{ ctx.fillStyle=C.ink; ctx.fillRect(px-20,py-4,40,4); const bx=px+len*Math.sin(th), by=py+len*Math.cos(th); ctx.strokeStyle=C.muted; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(bx,by); ctx.stroke(); dot(ctx,bx,by,10,col); ctx.fillStyle=C.muted; ctx.font=MONO; ctx.textAlign='center'; ctx.fillText(lab,px,H-8); });
+    ({ctx,w:W,h:H}=fit(c2)); const t0=Math.max(0,S.t-8), ym=Math.max(th0.v,10)*1.15;
+    const ax=axes(ctx,W,H,{x0:t0,x1:t0+8,y0:-ym,y1:ym,xstep:2,yl:'θ (°)',xl:'t (s)'},C);
+    ax.clip(); plotPts(ctx,ax,S.hist.map(p=>[p[0],p[1]*180/Math.PI]),C.signal,2.2); plotPts(ctx,ax,S.hist.map(p=>[p[0],p[2]*180/Math.PI]),C.excite,1.8); ax.unclip();
+  }};
+};
+
+/* energia no MHS */
+SIMS.energia=function(el){
+  const {controls,views}=scaffold(el,'Energia no MHS','sistema conservativo');
+  const S={t:0,run:true,hist:[]}; const reset=()=>{S.t=0;S.hist=[];};
+  const m=slider(controls,{label:'Massa m',min:0.1,max:3,step:0.1,value:0.5,fmt:v=>fmt(v,1)+' kg',on:reset});
+  const k=slider(controls,{label:'Rigidez k',min:20,max:400,step:5,value:200,fmt:v=>fmt(v,0)+' N/m',on:reset});
+  const A=slider(controls,{label:'Amplitude A',min:1,max:10,step:0.5,value:5,fmt:v=>fmt(v,1)+' cm',on:reset});
+  const ro=readouts(controls,[['E','E = ½kA²'],['K','K agora'],['U','U agora'],['v','v máx']]);
+  pauseBtns(controls,S,reset);
+  const v2=row(views,'views two'); const c1=canvas(v2,'','Energia em função de x'); const c2=canvas(v2,'','K e U no tempo');
+  legend(views,[['--excite','K (cinética)'],['--signal','U (potencial elástica)'],['--ink','E (total)']]);
+  return {canvases:[c1,c2],frame(dt,C){
+    const w=Math.sqrt(k.v/m.v), Am=A.v/100, E=0.5*k.v*Am*Am; if(S.run&&!reduce) S.t+=dt;
+    const x=Am*Math.sin(w*S.t), U=0.5*k.v*x*x, K=E-U;
+    ro.E.textContent=fmt(E,3)+' J'; ro.K.textContent=fmt(K,3)+' J'; ro.U.textContent=fmt(U,3)+' J'; ro.v.textContent=fmt(Am*w,2)+' m/s';
+    if(S.run){ S.hist.push([S.t,K,U]); while(S.hist.length&&S.hist[0][0]<S.t-4) S.hist.shift(); }
+    let {ctx,w:W,h:H}=fit(c1); const ymax=Math.max(0.5*k.v*0.11*0.11,E*1.25,0.02);
+    const ax=axes(ctx,W,H,{x0:-11,x1:11,y0:0,y1:ymax,xstep:5,yl:'J',xl:'x (cm)',t:28},C);
+    plotFn(ctx,ax,xc=>0.5*k.v*(xc/100)**2,-11,11,C.signal,2.2);
+    ctx.strokeStyle=C.ink; ctx.setLineDash([5,4]); ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(ax.X(-A.v),ax.Y(E)); ctx.lineTo(ax.X(A.v),ax.Y(E)); ctx.stroke(); ctx.setLineDash([]);
+    const px=ax.X(x*100); ctx.lineWidth=6; ctx.strokeStyle=C.excite; ctx.beginPath(); ctx.moveTo(px,ax.Y(U)); ctx.lineTo(px,ax.Y(E)); ctx.stroke();
+    ctx.strokeStyle=C.signal; ctx.beginPath(); ctx.moveTo(px,ax.Y(0)); ctx.lineTo(px,ax.Y(U)); ctx.stroke(); dot(ctx,px,ax.Y(U),5,C.ink);
+    // bloquinho no topo
+    ctx.fillStyle=C.panel; ctx.strokeStyle=C.ink; ctx.lineWidth=1.5; ctx.fillRect(px-9,4,18,16); ctx.strokeRect(px-9,4,18,16);
+    ({ctx,w:W,h:H}=fit(c2)); const t0=Math.max(0,S.t-4);
+    const a2=axes(ctx,W,H,{x0:t0,x1:t0+4,y0:0,y1:ymax,xstep:1,yl:'J',xl:'t (s)'},C);
+    a2.clip(); plotPts(ctx,a2,S.hist.map(p=>[p[0],p[1]]),C.excite,2); plotPts(ctx,a2,S.hist.map(p=>[p[0],p[2]]),C.signal,2);
+    ctx.strokeStyle=C.ink; ctx.setLineDash([5,4]); ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(a2.L,a2.Y(E)); ctx.lineTo(a2.L+a2.W,a2.Y(E)); ctx.stroke(); ctx.setLineDash([]); a2.unclip();
+  }};
+};
+
+/* poço de potencial genérico: pequenas oscilações */
+SIMS.poco=function(el){
+  const {controls,views}=scaffold(el,'Qualquer poço vira MHS para pequenas amplitudes','U(x) ≈ ½U″(x_eq)(x − x_eq)²');
+  const P={
+    pend:{name:'Cosseno: U = 1 − cos x',U:x=>1-Math.cos(x),dU:x=>Math.sin(x),xe:0,k:1,Ec:2,xr:[-3.4,3.4],ym:2.2,left:E=>-Math.acos(1-E)},
+    morse:{name:'Ligação atômica (Morse)',U:x=>(1-Math.exp(-(x-1)))**2,dU:x=>2*(1-Math.exp(-(x-1)))*Math.exp(-(x-1)),xe:1,k:2,Ec:1,xr:[0.2,6],ym:1.3,left:E=>1-Math.log(1+Math.sqrt(E))},
+    duplo:{name:'Poço duplo: U = (x² − 1)²',U:x=>(x*x-1)**2,dU:x=>4*x*(x*x-1),xe:1,k:8,Ec:1,xr:[-1.8,1.8],ym:1.4,left:E=>Math.sqrt(Math.max(0,1-Math.sqrt(E)))}
+  };
+  const S={st:[0,0],t:0,hist:[],T:NaN};
+  const sel=selectCtl(controls,{label:'Potencial',value:'pend',options:Object.entries(P).map(([k,v])=>[k,v.name]),on:()=>reset()});
+  const e=slider(controls,{label:'Energia (fração da barreira)',min:0.01,max:0.95,step:0.01,value:0.1,fmt:v=>fmt(v*100,0)+' %',on:()=>reset()});
+  const ro=readouts(controls,[['Th','T harmônico'],['T','T real'],['r','razão']]);
+  function reset(){ const p=P[sel.v], E=e.v*p.Ec; S.st=[p.left(E),0]; S.t=0; S.hist=[];
+    // período por integração: do retorno esquerdo até o direito (v volta a zero) = T/2
+    const s=[p.left(E),0]; let t=0; const h=0.002; let moving=false;
+    while(t<200){ rk4(s,(tt,q)=>[q[1],-p.dU(q[0])],0,h); t+=h; if(s[1]>1e-6) moving=true; if(moving&&s[1]<=0) break; }
+    S.T=2*t; }
+  reset();
+  const v2=row(views,'views two'); const c1=canvas(v2,'','Potencial e aproximação parabólica'); const c2=canvas(v2,'','x(t): real e harmônico');
+  legend(views,[['--signal','real'],['--excite','aproximação harmônica']]);
+  return {canvases:[c1,c2],frame(dt,C){
+    const p=P[sel.v], E=e.v*p.Ec, Th=TAU/Math.sqrt(p.k);
+    ro.Th.textContent=fmt(Th,3); ro.T.textContent=fmt(S.T,3); ro.r.textContent=fmt(S.T/Th,3);
+    if(!reduce){ const n=Math.ceil(dt/0.002); for(let i=0;i<n;i++) rk4(S.st,(t,q)=>[q[1],-p.dU(q[0])],0,dt/n); S.t+=dt; }
+    const xl=p.left(E), Ah=p.xe-xl, xh=p.xe-Ah*Math.cos(Math.sqrt(p.k)*S.t);
+    S.hist.push([S.t,S.st[0],xh]); while(S.hist.length&&S.hist[0][0]<S.t-14) S.hist.shift();
+    let {ctx,w:W,h:H}=fit(c1);
+    const ax=axes(ctx,W,H,{x0:p.xr[0],x1:p.xr[1],y0:0,y1:p.ym,yl:'U',xl:'x'},C);
+    ax.clip(); plotFn(ctx,ax,p.U,p.xr[0],p.xr[1],C.signal,2.4); plotFn(ctx,ax,x=>0.5*p.k*(x-p.xe)**2,p.xr[0],p.xr[1],C.excite,1.6,[5,4]); ax.unclip();
+    ctx.strokeStyle=C.ink; ctx.lineWidth=1.3; ctx.setLineDash([4,3]); ctx.beginPath(); ctx.moveTo(ax.L,ax.Y(E)); ctx.lineTo(ax.L+ax.W,ax.Y(E)); ctx.stroke(); ctx.setLineDash([]);
+    dot(ctx,ax.X(S.st[0]),ax.Y(p.U(S.st[0])),7,C.signal);
+    ({ctx,w:W,h:H}=fit(c2)); const t0=Math.max(0,S.t-14); const lo=Math.min(xl,2*p.xe-xl)-0.15*Ah, hi=p.xe+(p.xe-lo);
+    const allx=S.hist.map(q=>q[1]); const top=Math.max(hi,...allx)+0.05, bot=Math.min(lo,...allx)-0.05;
+    const a2=axes(ctx,W,H,{x0:t0,x1:t0+14,y0:bot,y1:top,xstep:2,yl:'x',xl:'t'},C);
+    a2.clip(); plotPts(ctx,a2,S.hist.map(q=>[q[0],q[2]]),C.excite,1.6); plotPts(ctx,a2,S.hist.map(q=>[q[0],q[1]]),C.signal,2.3); a2.unclip();
+  }};
+};
+
+function freeResp(wn,z,x0,v0){
+  if(z<1-1e-6){ const wd=wn*Math.sqrt(1-z*z), B=(v0+z*wn*x0)/wd; return t=>Math.exp(-z*wn*t)*(x0*Math.cos(wd*t)+B*Math.sin(wd*t)); }
+  if(z<=1+1e-6){ return t=>(x0+(v0+wn*x0)*t)*Math.exp(-wn*t); }
+  const q=wn*Math.sqrt(z*z-1), s1=-z*wn+q, s2=-z*wn-q, C1=(v0-s2*x0)/(s1-s2), C2=x0-C1; return t=>C1*Math.exp(s1*t)+C2*Math.exp(s2*t);
+}
+const ampFactor=(r,z)=>1/Math.sqrt((1-r*r)**2+(2*z*r)**2);
+const phaseLag=(r,z)=>Math.atan2(2*z*r,1-r*r);
+const TRf=(r,z)=>Math.sqrt(1+(2*z*r)**2)*ampFactor(r,z);
+
+/* ================= montagem de controles ================= */
+SIMS.molas=function(el){
+  const {controls,views}=scaffold(el,'Associação de molas','MHS');
+  const S={t:0};
+  const cfg=selectCtl(controls,{label:'Associação',value:'p',options:[['p','Paralelo'],['s','Série']]});
+  const k1=slider(controls,{label:'k₁',min:50,max:1000,step:10,value:300,fmt:v=>fmt(v,0)+' N/m'});
+  const k2=slider(controls,{label:'k₂',min:50,max:1000,step:10,value:600,fmt:v=>fmt(v,0)+' N/m'});
+  const m=slider(controls,{label:'Massa m',min:0.5,max:10,step:0.5,value:2,fmt:v=>fmt(v,1)+' kg'});
+  const ro=readouts(controls,[['k','k equivalente'],['f','fn'],['T','Tn']]);
+  const c1=canvas(views,'','Molas e massa oscilando');
+  return {canvases:[c1],frame(dt,C){
+    const par=cfg.v==='p', keq=par?k1.v+k2.v:1/(1/k1.v+1/k2.v), w=Math.sqrt(keq/m.v), f=w/TAU;
+    ro.k.textContent=fmt(keq,0)+' N/m'; ro.f.textContent=fmt(f,2)+' Hz'; ro.T.textContent=fmt(1/f,3)+' s';
+    if(!reduce) S.t+=dt; const x=Math.cos(w*S.t);
+    const {ctx,w:W,h:H}=fit(c1); const cx=W/2, top=24, eq=H*0.66, size=30+10*Math.cbrt(m.v), my=eq+x*H*0.07;
+    ground(ctx,cx-90,cx+90,top,C,true);
+    const lab=(t,x,y)=>{ ctx.fillStyle=C.muted; ctx.font=MONO; ctx.textAlign='left'; ctx.fillText(t,x,y); };
+    if(par){ drawSpring(ctx,cx-30,top,cx-30,my-size/2,8,10,C.signal); drawSpring(ctx,cx+30,top,cx+30,my-size/2,8,10,C.excite); lab('k₁',cx-62,(top+my)/2); lab('k₂',cx+44,(top+my)/2); block(ctx,cx,my,110,size,C,'m'); }
+    else { const mid=top+(my-size/2-top)*k2.v/(k1.v+k2.v); drawSpring(ctx,cx,top,cx,mid,5,10,C.signal); ctx.fillStyle=C.ink; ctx.fillRect(cx-12,mid-2,24,4); drawSpring(ctx,cx,mid,cx,my-size/2,5,10,C.excite); lab('k₁',cx+18,(top+mid)/2); lab('k₂',cx+18,(mid+my)/2-size/4); block(ctx,cx,my,70,size,C,'m'); }
+    ctx.fillStyle=C.muted; ctx.textAlign='center'; ctx.fillText('oscilando em fn (tempo real)',cx,H-10);
+  }};
+};
+
+/* 5 · pêndulo linear x não linear */
+SIMS.portico=function(el){
+  const {controls,views}=scaffold(el,'Pórtico de um pavimento','MHS');
+  const S={t:0};
+  const I=slider(controls,{label:'I de cada coluna',min:1,max:30,step:0.5,value:8,fmt:v=>fmt(v,1)+'·10⁻⁶ m⁴'});
+  const h=slider(controls,{label:'Altura h',min:2.5,max:6,step:0.1,value:3,fmt:v=>fmt(v,1)+' m'});
+  const m=slider(controls,{label:'Massa da laje',min:1000,max:20000,step:500,value:6000,fmt:v=>fmt(v,0)+' kg'});
+  const dm=slider(controls,{label:'Massa adicional',min:0,max:10000,step:500,value:0,fmt:v=>fmt(v,0)+' kg'});
+  const br=checkbox(controls,{label:'Contraventamento',value:false});
+  const kb=slider(controls,{label:'Rigidez do contraventamento',min:0.5,max:10,step:0.5,value:2,fmt:v=>fmt(v,1)+' MN/m'});
+  const ro=readouts(controls,[['kc','k colunas'],['k','k total'],['f','fn'],['T','Tn']]);
+  const c1=canvas(views,'','Pórtico oscilando');
+  return {canvases:[c1],frame(dt,C){
+    const E=200e9, kc=2*12*E*I.v*1e-6/h.v**3, k=kc+(br.v?kb.v*1e6:0), M=m.v+dm.v, w=Math.sqrt(k/M), f=w/TAU;
+    ro.kc.textContent=fmt(kc/1e6,2)+' MN/m'; ro.k.textContent=fmt(k/1e6,2)+' MN/m'; ro.f.textContent=fmt(f,2)+' Hz'; ro.T.textContent=fmt(1/f,3)+' s';
+    if(!reduce) S.t+=dt; const u=Math.sin(w*S.t);
+    const {ctx,w:W,h:H}=fit(c1); const base=H-30, span=Math.min(W*0.5,320), hp=Math.min(H-80,(h.v/6)*(H-80)+40), x0=W/2-span/2, x1=W/2+span/2, top=base-hp, d=u*span*0.08;
+    ground(ctx,x0-40,x1+40,base,C,false);
+    const col=(xb)=>{ ctx.strokeStyle=C.signal; ctx.lineWidth=4; ctx.beginPath(); for(let i=0;i<=20;i++){ const s=i/20, y=base-s*hp, x=xb+d*(3*s*s-2*s*s*s); i?ctx.lineTo(x,y):ctx.moveTo(x,y);} ctx.stroke(); };
+    col(x0); col(x1);
+    if(br.v){ ctx.strokeStyle=C.excite; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x0,base); ctx.lineTo(x1+d,top); ctx.moveTo(x1,base); ctx.lineTo(x0+d,top); ctx.stroke(); }
+    const th=12+Math.min(20,M/1500); ctx.fillStyle=C.panel; ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.fillRect(x0+d-14,top-th,span+28,th); ctx.strokeRect(x0+d-14,top-th,span+28,th);
+    if(dm.v>0){ const bw=20+dm.v/400; block(ctx,W/2+d,top-th-14,bw,24,C,''); }
+    ctx.fillStyle=C.muted; ctx.font=MONO; ctx.textAlign='center'; ctx.fillText('deslocamento exagerado · tempo real',W/2,H-8);
+  }};
+};
+
+/* 7 · amortecido (regimes) */
+SIMS.amortecido=function(el){
+  const {controls,views}=scaffold(el,'Regimes de amortecimento','MHA');
+  const S={t:0};
+  const fn=slider(controls,{label:'fn',min:0.3,max:2,step:0.05,value:1,fmt:v=>fmt(v,2)+' Hz'});
+  const z=slider(controls,{label:'ζ',min:0,max:3,step:0.01,value:0.15,fmt:v=>fmt(v,2)});
+  const ro=readouts(controls,[['wd','ωd'],['s','raízes (1/s)']]);
+  const ch=chip(controls);
+  const v2=row(views,'views two'); const c2=canvas(v2,'','Raízes no plano complexo'); const c1=canvas(v2,'','Resposta x(t)');
+  legend(views,[['--signal','ζ escolhido'],['--muted','ζ = 1 (referência)']]);
+  return {canvases:[c1,c2],frame(dt,C){
+    const wn=TAU*fn.v, Z=z.v; if(!reduce) S.t+=dt; const Tw=8; if(S.t>Tw) S.t=0;
+    let s1,s2,lab;
+    if(Z<1){ const wd=wn*Math.sqrt(1-Z*Z); ro.wd.textContent=fmt(wd,2)+' rad/s'; s1=[-Z*wn,wd]; s2=[-Z*wn,-wd]; ro.s.textContent=fmt(-Z*wn,2)+' ± '+fmt(wd,2)+'i'; lab=Z===0?['warn','sem amortecimento']:['info','subamortecido']; }
+    else { const q=wn*Math.sqrt(Z*Z-1); s1=[-Z*wn+q,0]; s2=[-Z*wn-q,0]; ro.wd.textContent='não oscila'; ro.s.textContent=fmt(s1[0],2)+' e '+fmt(s2[0],2); lab=Math.abs(Z-1)<0.01?['good','crítico']:['warn','superamortecido']; }
+    ch.set(lab[0],lab[1]);
+    let {ctx,w:W,h:H}=fit(c1); const ax=axes(ctx,W,H,{x0:0,x1:Tw,y0:-1.1,y1:1.1,xstep:1,ystep:0.5,yl:'x/x₀',xl:'t (s)'},C);
+    plotFn(ctx,ax,freeResp(wn,1,1,0),0,Tw,C.muted,1.5,[5,4]);
+    if(Z<1&&Z>0){ plotFn(ctx,ax,t=>Math.exp(-Z*wn*t),0,Tw,C.excite,1,[2,3]); plotFn(ctx,ax,t=>-Math.exp(-Z*wn*t),0,Tw,C.excite,1,[2,3]); }
+    const f=freeResp(wn,Z,1,0); plotFn(ctx,ax,f,0,Tw,C.signal,2.5,null,800); dot(ctx,ax.X(S.t),ax.Y(f(S.t)),5,C.signal);
+    ({ctx,w:W,h:H}=fit(c2)); const R=Math.max(wn*1.3, Z*wn*2.2+1);
+    const bx=axes(ctx,W,H,{x0:-R,x1:R*0.3,y0:-wn*1.3,y1:wn*1.3,yl:'Im',xl:'Re',l:40},C);
+    ctx.strokeStyle=C.line; ctx.setLineDash([3,3]); ctx.beginPath(); ctx.arc(bx.X(0),bx.Y(0),Math.abs(bx.X(wn)-bx.X(0)),Math.PI/2,1.5*Math.PI); ctx.stroke(); ctx.setLineDash([]);
+    [s1,s2].forEach(s=>{ const px=bx.X(s[0]),py=bx.Y(s[1]); ctx.strokeStyle=C.crit; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(px-6,py-6); ctx.lineTo(px+6,py+6); ctx.moveTo(px+6,py-6); ctx.lineTo(px-6,py+6); ctx.stroke(); });
+  }};
+};
+
+/* 8 · retroanálise */
+SIMS.retroanalise=function(el){
+  const {controls,views}=scaffold(el,'Retroanálise de um registro','MHA');
+  const S={}; let reveal=false;
+  function novo(){ S.fn=0.8+Math.random()*1.7; S.z=0.01+Math.random()*0.07; S.A=30+Math.random()*30; S.pts=[]; const wn=TAU*S.fn, f=freeResp(wn,S.z,S.A,0); for(let t=0;t<=8;t+=1/30){ S.pts.push([t,f(t)+(Math.random()-0.5)*1.2]); } reveal=false; ro.real.textContent='?'; }
+  const gf=slider(controls,{label:'Seu palpite fn',min:0.5,max:3,step:0.01,value:1.5,fmt:v=>fmt(v,2)+' Hz'});
+  const gz=slider(controls,{label:'Seu palpite ζ',min:0,max:0.1,step:0.001,value:0.03,fmt:v=>fmt(v*100,1)+' %'});
+  const ro=readouts(controls,[['err','erro RMS'],['real','valores reais']]);
+  buttons(controls,[{label:'Revelar',primary:true,on:()=>{reveal=true;}},{label:'Novo registro',on:()=>novo()}]);
+  const c1=canvas(views,'','Registro medido e modelo'); legend(views,[['--ink','medição (30 quadros/s)'],['--excite','modelo com seu palpite']]);
+  novo();
+  return {canvases:[c1],frame(dt,C){
+    const f=freeResp(TAU*gf.v,gz.v,S.A,0); let e=0; S.pts.forEach(p=>{ e+=(p[1]-f(p[0]))**2; }); e=Math.sqrt(e/S.pts.length);
+    ro.err.textContent=fmt(e,1)+' mm'; if(reveal) ro.real.textContent=fmt(S.fn,2)+' Hz · '+fmt(S.z*100,1)+' %';
+    const {ctx,w:W,h:H}=fit(c1); const ym=Math.ceil(S.A/10)*10+10;
+    const ax=axes(ctx,W,H,{x0:0,x1:8,y0:-ym,y1:ym,xstep:0.5,ystep:10,yl:'x (mm)',xl:'t (s)'},C);
+    ctx.fillStyle=C.ink; S.pts.forEach(p=>{ ctx.fillRect(ax.X(p[0])-1.5,ax.Y(p[1])-1.5,3,3); });
+    plotFn(ctx,ax,f,0,8,C.excite,1.8,null,800);
+  }};
+};
+
+/* 9 · acomodação */
+const tsCache={};
+function settleNorm(z){ // tempo de acomodação 2% normalizado (ts·ωn), resposta livre a partir do repouso
+  const key=z.toFixed(3); if(tsCache[key]!==undefined) return tsCache[key];
+  const f=freeResp(1,z,1,0); let last=0; const tmax=Math.max(60,12/Math.max(z,0.02)*(z>1?2*z*z:1)); const dtt=tmax/20000;
+  for(let t=0;t<=tmax;t+=dtt){ if(Math.abs(f(t))>0.02) last=t; }
+  return tsCache[key]=last;
+}
+SIMS.acomodacao=function(el){
+  const {controls,views}=scaffold(el,'Ultrapassagem e tempo de acomodação','MHA');
+  const fn=slider(controls,{label:'fn',min:0.2,max:2,step:0.05,value:0.5,fmt:v=>fmt(v,2)+' Hz'});
+  const z=slider(controls,{label:'ζ',min:0.05,max:3,step:0.01,value:0.3,fmt:v=>fmt(v,2)});
+  const ro=readouts(controls,[['mp','ultrapassagem'],['ts','ts medido (2%)'],['ta','4/ζωn']]);
+  const c1=canvas(views,'','Retorno ao equilíbrio'); const c2=canvas(views,'short','Tempo de acomodação em função de ζ');
+  let curve=null;
+  return {canvases:[c1,c2],frame(dt,C){
+    const wn=TAU*fn.v, Z=z.v, f=freeResp(wn,Z,1,0), tsN=settleNorm(Z), ts=tsN/wn;
+    const mp=Z<1?Math.exp(-Math.PI*Z/Math.sqrt(1-Z*Z)):0;
+    ro.mp.textContent=fmt(mp*100,1)+' %'; ro.ts.textContent=fmt(ts,2)+' s'; ro.ta.textContent=Z<1?fmt(4/(Z*wn),2)+' s':'não se aplica';
+    const Tw=Math.max(ts*1.3,4/wn*2);
+    let {ctx,w:W,h:H}=fit(c1); const ax=axes(ctx,W,H,{x0:0,x1:Tw,y0:-1,y1:1.1,ystep:0.25,yl:'x/x₀',xl:'t (s)'},C);
+    ctx.fillStyle=C.signalSoft; ctx.fillRect(ax.L,ax.Y(0.02),ax.W,ax.Y(-0.02)-ax.Y(0.02));
+    plotFn(ctx,ax,f,0,Tw,C.signal,2.5,null,800); vline(ctx,ax,ts,C.crit,[5,4],'ts');
+    if(!curve){ curve=[]; for(let zz=0.05;zz<=3.0001;zz+=0.01) curve.push([zz,settleNorm(+zz.toFixed(2))]); }
+    ({ctx,w:W,h:H}=fit(c2)); const ax2=axes(ctx,W,H,{x0:0,x1:3,y0:0,y1:20,xstep:0.5,ystep:5,yl:'ts·ωn',xl:'ζ'},C);
+    ax2.clip(); plotPts(ctx,ax2,curve,C.excite,2); ax2.unclip(); dot(ctx,ax2.X(Z),ax2.Y(Math.min(tsN,20)),5,C.crit);
+  }};
+};
+
+/* 10 · batimento */
+SIMS.batimento=function(el){
+  const {controls,views}=scaffold(el,'Batimento e ressonância sem amortecimento','MHF');
+  const S={t:0};
+  const fn=slider(controls,{label:'fn',min:0.5,max:2,step:0.05,value:1,fmt:v=>fmt(v,2)+' Hz',on:()=>S.t=0});
+  const r=slider(controls,{label:'r = f / fn',min:0.5,max:1.5,step:0.01,value:0.9,fmt:v=>fmt(v,2),on:()=>S.t=0});
+  const ro=readouts(controls,[['fb','batimento'],['Tb','período do envelope'],['mx','pico x/Xst']]);
+  const c1=canvas(views,'','Resposta a partir do repouso'); legend(views,[['--signal','x(t)/Xst'],['--excite','envelope']]);
+  return {canvases:[c1],frame(dt,C){
+    const wn=TAU*fn.v, w=r.v*wn, R=r.v; if(!reduce) S.t+=dt; const Tw=20; if(S.t>Tw) S.t=0;
+    let f,env,peak;
+    if(Math.abs(1-R)<1e-3){ f=t=>0.5*wn*t*Math.sin(wn*t); env=t=>0.5*wn*t; peak=0.5*wn*Tw; ro.fb.textContent='—'; ro.Tb.textContent='cresce sem limite'; }
+    else { const a=1/(1-R*R); f=t=>a*(Math.cos(w*t)-Math.cos(wn*t)); env=t=>Math.abs(2*a*Math.sin((wn-w)*t/2)); peak=Math.abs(2*a); ro.fb.textContent=fmt(Math.abs(wn-w)/TAU,3)+' Hz'; ro.Tb.textContent=fmt(TAU/Math.abs(wn-w),2)+' s'; }
+    ro.mx.textContent=fmt(peak,1);
+    const {ctx,w:W,h:H}=fit(c1); const ym=Math.min(Math.max(peak*1.15,2),80);
+    const ax=axes(ctx,W,H,{x0:0,x1:Tw,y0:-ym,y1:ym,xstep:2,yl:'x/Xst',xl:'t (s)'},C);
+    ax.clip(); plotFn(ctx,ax,env,0,Tw,C.excite,1.2,[4,3]); plotFn(ctx,ax,t=>-env(t),0,Tw,C.excite,1.2,[4,3]); plotFn(ctx,ax,f,0,Tw,C.signal,1.6,null,1500); ax.unclip();
+    vline(ctx,ax,S.t,C.muted,[2,3]);
+  }};
+};
+
+/* 11 · resposta em frequência */
+SIMS.respfreq=function(el){
+  const {controls,views}=scaffold(el,'Resposta em frequência','MHF');
+  const z=slider(controls,{label:'ζ',min:0.01,max:1,step:0.01,value:0.1,fmt:v=>fmt(v,2)});
+  const r=slider(controls,{label:'r = ω / ωn',min:0,max:3,step:0.01,value:1,fmt:v=>fmt(v,2)});
+  const ro=readouts(controls,[['a','X/Xst'],['p','fase φ'],['pk','pico'],['q','Q ≈ 1/2ζ']]);
+  const c1=canvas(views,'','Amplitude em função de r'); const c2=canvas(views,'short','Fase em função de r');
+  legend(views,[['--signal','ζ escolhido'],['--line','ζ = 0,05 · 0,1 · 0,2 · 0,5 · 1']]);
+  return {canvases:[c1,c2],frame(dt,C){
+    const Z=z.v, R=r.v, a=ampFactor(R,Z), p=phaseLag(R,Z)*180/Math.PI;
+    ro.a.textContent=fmt(a,2); ro.p.textContent=fmt(p,1)+'°'; ro.pk.textContent=Z<0.707?fmt(1/(2*Z*Math.sqrt(1-Z*Z)),2)+' em r = '+fmt(Math.sqrt(1-2*Z*Z),3):'sem pico'; ro.q.textContent=fmt(1/(2*Z),1);
+    let {ctx,w:W,h:H}=fit(c1); const ym=Math.min(Math.max(1/(2*Z)*1.15,3),30);
+    const ax=axes(ctx,W,H,{x0:0,x1:3,y0:0,y1:ym,xstep:0.5,yl:'X/Xst',xl:'r'},C);
+    ax.clip(); [0.05,0.1,0.2,0.5,1].forEach(zz=>plotFn(ctx,ax,x=>ampFactor(x,zz),0,3,C.line,1.2)); plotFn(ctx,ax,x=>ampFactor(x,Z),0,3,C.signal,2.6,null,600); ax.unclip();
+    dot(ctx,ax.X(R),ax.Y(Math.min(a,ym)),6,C.crit);
+    ({ctx,w:W,h:H}=fit(c2)); const ax2=axes(ctx,W,H,{x0:0,x1:3,y0:0,y1:180,xstep:0.5,ystep:45,yl:'φ (°)',xl:'r'},C);
+    plotFn(ctx,ax2,x=>phaseLag(x,Z)*180/Math.PI,0,3,C.signal,2.2,null,600); vline(ctx,ax2,1,C.muted,[3,3]); dot(ctx,ax2.X(R),ax2.Y(p),5,C.crit);
+  }};
+};
+
+/* 12 · máquina sobre apoio elástico (partida, faixa, transmissibilidade) */
+SIMS.maquina=function(el){
+  const {controls,views}=scaffold(el,'Máquina sobre apoio elástico','MHF');
+  const S={t:0,x:0,v:0,ph:0,hist:[],ymax:1.5,sweep:false};
+  const reset=()=>{S.t=0;S.x=0;S.v=0;S.ph=0;S.hist=[];S.ymax=1.5;};
+  const m=slider(controls,{label:'Massa',min:200,max:3000,step:50,value:1000,fmt:v=>fmt(v,0)+' kg',on:reset});
+  const k=slider(controls,{label:'Rigidez k',min:50,max:1500,step:10,value:300,fmt:v=>fmt(v,0)+' kN/m',on:reset});
+  const z=slider(controls,{label:'ζ',min:1,max:30,step:0.5,value:5,fmt:v=>fmt(v,1)+' %',on:reset});
+  const f=slider(controls,{label:'Frequência da excitação',min:0.5,max:12,step:0.05,value:1.5,fmt:v=>fmt(v,2)+' Hz',on:()=>{stop();}});
+  const band=selectCtl(controls,{label:'Faixa a evitar (ilustrativa)',value:'1.5',options:[['1.2','fn/1,2 a 1,2·fn'],['1.5','fn/1,5 a 1,5·fn'],['2','fn/2 a 2·fn']]});
+  const btn=buttons(controls,[{label:'Simular partida (0,5 → 8 Hz)',primary:true,on:()=>{ if(S.sweep){stop();return;} f.v=0.5; reset(); S.sweep=true; btn[0].el.textContent='Parar partida'; }},{label:'Reiniciar',on:()=>{stop();reset();}}]);
+  function stop(){ S.sweep=false; btn[0].el.textContent='Simular partida (0,5 → 8 Hz)'; }
+  const ro=readouts(views,[['fn','fn'],['rpm','rotação'],['r','r = f/fn'],['a','amplificação'],['tr','TR']]);
+  const ch=chip(views);
+  const c1=canvas(views,'','Amplificação e transmissibilidade'); legend(views,[['--signal','X/Xst'],['--violet','TR'],['--excite-soft','faixa a evitar']]);
+  const c2=canvas(views,'short','Resposta no tempo');
+  return {canvases:[c1,c2],frame(dt,C){
+    const M=m.v, K=k.v*1000, Z=z.v/100, wn=Math.sqrt(K/M), fn=wn/TAU;
+    if(S.sweep){ let ff=f.v+dt*0.5; if(ff>=8){ff=8; stop();} f.v=ff; }
+    const R=f.v/fn, a=ampFactor(R,Z), b=+band.v;
+    ro.fn.textContent=fmt(fn,2)+' Hz'; ro.rpm.textContent=fmt(f.v*60,0)+' rpm'; ro.r.textContent=fmt(R,2); ro.a.textContent=fmt(a,2)+'×'; ro.tr.textContent=fmt(TRf(R,Z),2);
+    if(Math.abs(R-1)<0.06) ch.set('crit','Ressonância'); else if(f.v>fn/b&&f.v<fn*b) ch.set('warn','Dentro da faixa a evitar'); else ch.set('good','Fora da faixa');
+    if(!reduce){ const c=2*Z*Math.sqrt(K*M), Om=TAU*f.v, n=Math.max(1,Math.ceil(dt/0.0007)), h=dt/n; const st=[S.x,S.v,S.ph];
+      for(let i=0;i<n;i++) rk4(st,(t,s)=>[s[1],(K*Math.sin(s[2])-c*s[1]-K*s[0])/M,Om],0,h);
+      S.x=st[0]; S.v=st[1]; S.ph=st[2]; S.t+=dt; S.hist.push([S.t,S.x]); while(S.hist.length&&S.hist[0][0]<S.t-6) S.hist.shift(); }
+    let {ctx,w:W,h:H}=fit(c1); const fmax=12, ym=Math.max(3,Math.min(1/(2*Z),40)*1.12);
+    const ax=axes(ctx,W,H,{x0:0,x1:fmax,y0:0,y1:ym,xstep:2,yl:'fator',xl:'frequência (Hz)'},C);
+    ctx.fillStyle=C.exciteSoft; const b0=fn/b, b1=Math.min(fmax,fn*b); if(b1>b0) ctx.fillRect(ax.X(b0),ax.T,ax.X(b1)-ax.X(b0),ax.H);
+    ax.clip(); plotFn(ctx,ax,x=>ampFactor(x/fn,Z),0,fmax,C.signal,2.5,null,500); plotFn(ctx,ax,x=>TRf(x/fn,Z),0,fmax,C.violet,1.8,[6,4],500); ax.unclip();
+    vline(ctx,ax,fn,C.ink,[5,4],'fn'); dot(ctx,ax.X(f.v),ax.Y(Math.min(a,ym)),6,C.crit);
+    ({ctx,w:W,h:H}=fit(c2)); let mx=0; S.hist.forEach(p=>mx=Math.max(mx,Math.abs(p[1]))); const tgt=Math.max(1.5,mx*1.15); S.ymax+=(tgt-S.ymax)*0.05; if(tgt>S.ymax) S.ymax=tgt;
+    const t0=Math.max(0,S.t-6); const ax2=axes(ctx,W,H,{x0:t0,x1:t0+6,y0:-S.ymax,y1:S.ymax,xstep:1,yl:'x/Xst',xl:'t (s)'},C);
+    ax2.clip(); plotPts(ctx,ax2,S.hist,C.signal,1.8); ax2.unclip();
+  }};
+};
+
+/* 13 · desbalanceamento */
+SIMS.desbalanceamento=function(el){
+  const {controls,views}=scaffold(el,'Rotor desbalanceado e balanceamento','MHF');
+  const S={ang:0};
+  const rpm=slider(controls,{label:'Rotação',min:0,max:3000,step:10,value:1500,fmt:v=>fmt(v,0)+' rpm'});
+  const M=slider(controls,{label:'Massa da máquina M',min:50,max:1000,step:10,value:250,fmt:v=>fmt(v,0)+' kg'});
+  const k=slider(controls,{label:'Rigidez do apoio',min:0.1,max:5,step:0.05,value:1,fmt:v=>fmt(v,2)+' MN/m'});
+  const z=slider(controls,{label:'ζ',min:1,max:30,step:0.5,value:5,fmt:v=>fmt(v,1)+' %'});
+  const u=slider(controls,{label:'Desbalanceamento m₀e',min:1,max:50,step:1,value:20,fmt:v=>fmt(v,0)+' g·m'});
+  const pc=slider(controls,{label:'Correção: m_c·e_c',min:0,max:150,step:1,value:0,fmt:v=>v+' % de m₀e'});
+  const ac=slider(controls,{label:'Correção: ângulo',min:0,max:355,step:5,value:180,fmt:v=>v+'°'});
+  const v2=row(views,'views two'); const c1=canvas(v2,'','Rotor visto de frente'); const c2=canvas(v2,'','MX/m₀e em função da rotação');
+  legend(views,[['--crit','massa original'],['--good','correção'],['--violet','resultante']]);
+  const ro=readouts(views,[['fn','fn'],['r','r'],['res','desbal. residual'],['F','força'],['X','amplitude X']]);
+  return {canvases:[c1,c2],frame(dt,C){
+    const wn=Math.sqrt(k.v*1e6/M.v), fn=wn/TAU, w=rpm.v*TAU/60, R=w/wn, Z=z.v/100;
+    const th=ac.v*Math.PI/180, p=pc.v/100, rx=1+p*Math.cos(th), ry=p*Math.sin(th), res=Math.hypot(rx,ry), ue=u.v/1000*res;
+    const X=ue/M.v*R*R*ampFactor(R,Z);
+    ro.fn.textContent=fmt(fn*60,0)+' rpm'; ro.r.textContent=fmt(R,2); ro.res.textContent=fmt(res*100,0)+' %'; ro.F.textContent=fmt(ue*w*w,0)+' N'; ro.X.textContent=fmt(X*1000,3)+' mm';
+    if(!reduce) S.ang+=dt*Math.min(w,TAU*1.2)*0.5;
+    let {ctx,w:W,h:H}=fit(c1); const cx=W/2, cy=H/2, Rr=Math.min(W,H)*0.34;
+    const off=Math.max(-12,Math.min(12,X*1000*6))*Math.sin(S.ang);
+    ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.fillStyle=C.panel; ctx.beginPath(); ctx.arc(cx,cy+off,Rr,0,TAU); ctx.fill(); ctx.stroke(); dot(ctx,cx,cy+off,4,C.ink);
+    const put=(ang,rad,col,sz)=>{ dot(ctx,cx+rad*Math.cos(ang),cy+off-rad*Math.sin(ang),sz,col); };
+    put(S.ang,Rr*0.8,C.crit,7+u.v/10); if(p>0) put(S.ang+th,Rr*0.8,C.good,5+p*6);
+    const ra=Math.atan2(ry,rx)+S.ang; ctx.strokeStyle=C.violet; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(cx,cy+off); ctx.lineTo(cx+Rr*0.8*res*Math.cos(ra)/Math.max(1,res),cy+off-Rr*0.8*res*Math.sin(ra)/Math.max(1,res)); ctx.stroke();
+    ({ctx,w:W,h:H}=fit(c2)); const rpmMax=3000, ym=Math.max(2,Math.min(1/(2*Z),20)*1.1);
+    const ax=axes(ctx,W,H,{x0:0,x1:rpmMax,y0:0,y1:ym,xstep:500,yl:'MX/m₀e',xl:'rpm'},C);
+    ax.clip(); plotFn(ctx,ax,n=>{const rr=(n*TAU/60)/wn; return rr*rr*ampFactor(rr,Z);},0,rpmMax,C.signal,2.4,null,500); ax.unclip();
+    vline(ctx,ax,fn*60,C.ink,[5,4],'fn'); dot(ctx,ax.X(rpm.v),ax.Y(Math.min(R*R*ampFactor(R,Z),ym)),6,C.crit);
+  }};
+};
+
+/* 14 · impulso */
+SIMS.impulso=function(el){
+  const {controls,views}=scaffold(el,'Pulso curto x impulso ideal','MHF');
+  const m=slider(controls,{label:'Massa m',min:1,max:50,step:1,value:10,fmt:v=>fmt(v,0)+' kg'});
+  const k=slider(controls,{label:'Rigidez k',min:500,max:20000,step:100,value:4000,fmt:v=>fmt(v,0)+' N/m'});
+  const z=slider(controls,{label:'ζ',min:0,max:20,step:0.5,value:5,fmt:v=>fmt(v,1)+' %'});
+  const I=slider(controls,{label:'Impulso I',min:0.5,max:20,step:0.5,value:5,fmt:v=>fmt(v,1)+' N·s'});
+  const td=slider(controls,{label:'Duração do pulso',min:0.002,max:0.6,step:0.002,value:0.02,fmt:v=>fmt(v*1000,0)+' ms'});
+  const ro=readouts(controls,[['Tn','Tn'],['rt','td / Tn'],['pk','pico (pulso)'],['pi','pico (ideal)']]);
+  const c1=canvas(views,'','Resposta ao pulso e ao impulso ideal'); legend(views,[['--signal','pulso retangular de mesma área'],['--excite','impulso ideal'],['--crit','força aplicada (escala livre)']]);
+  let key='', cache=null;
+  return {canvases:[c1],frame(dt,C){
+    const wn=Math.sqrt(k.v/m.v), Tn=TAU/wn, Z=z.v/100, wd=wn*Math.sqrt(1-Z*Z), F=I.v/td.v, Tw=Math.max(3*Tn,td.v*1.5);
+    const kk=[m.v,k.v,z.v,I.v,td.v].join();
+    if(kk!==key){ key=kk; const pts=[]; const st=[0,0]; const n=3000, h=Tw/n, h1=Math.min(h,td.v/60); let pk=0, t=0; const c=2*Z*Math.sqrt(k.v*m.v);
+      const der=(tt,s)=>[s[1],((tt<td.v?F:0)-c*s[1]-k.v*s[0])/m.v];
+      while(t<td.v-1e-12){ const hh=Math.min(h1,td.v-t); pts.push([t,st[0]]); rk4(st,der,t,hh); t+=hh; pk=Math.max(pk,Math.abs(st[0])); }
+      while(t<=Tw){ pts.push([t,st[0]]); pk=Math.max(pk,Math.abs(st[0])); rk4(st,der,t,h); t+=h; }
+      const ideal=t=>I.v/(m.v*wd)*Math.exp(-Z*wn*t)*Math.sin(wd*t); let pi=0; for(let i=0;i<=n;i++) pi=Math.max(pi,Math.abs(ideal(i*h)));
+      cache={pts,pk,pi,ideal}; }
+    ro.Tn.textContent=fmt(Tn,3)+' s'; ro.rt.textContent=fmt(td.v/Tn,3); ro.pk.textContent=fmt(cache.pk*1000,1)+' mm'; ro.pi.textContent=fmt(cache.pi*1000,1)+' mm';
+    const {ctx,w:W,h:H}=fit(c1); const ym=Math.max(cache.pk,cache.pi)*1000*1.2;
+    const ax=axes(ctx,W,H,{x0:0,x1:Tw,y0:-ym,y1:ym,yl:'x (mm)',xl:'t (s)'},C);
+    ctx.fillStyle=C.crit; ctx.globalAlpha=0.18; ctx.fillRect(ax.X(0),ax.Y(ym*0.9),ax.X(td.v)-ax.X(0),ax.Y(0)-ax.Y(ym*0.9)); ctx.globalAlpha=1;
+    plotFn(ctx,ax,t=>cache.ideal(t)*1000,0,Tw,C.excite,1.8,[5,3],800); plotPts(ctx,ax,cache.pts.map(p=>[p[0],p[1]*1000]),C.signal,2.4);
+  }};
+};
+
+/* 15 · corda */
+SIMS.corda=function(el){
+  const {controls,views}=scaffold(el,'Ondas estacionárias numa corda','Ondas');
+  const S={t:0};
+  const L=slider(controls,{label:'Comprimento L',min:0.3,max:2,step:0.05,value:1.2,fmt:v=>fmt(v,2)+' m'});
+  const T=slider(controls,{label:'Tração T',min:0.2,max:100,step:0.1,value:0.98,fmt:v=>fmt(v,2)+' N'});
+  const mu=slider(controls,{label:'Densidade linear μ',min:0.2,max:10,step:0.1,value:1.5,fmt:v=>fmt(v,1)+' g/m'});
+  const n=slider(controls,{label:'Modo n',min:1,max:8,step:1,value:1,fmt:v=>String(v)});
+  const comp=checkbox(controls,{label:'Mostrar as duas ondas viajantes',value:false});
+  const ro=readouts(controls,[['v','velocidade v'],['lam','λn'],['f','fn']]);
+  const c1=canvas(views,'','Corda vibrando'); legend(views,[['--signal','corda (soma)'],['--excite','onda para a direita'],['--violet','onda para a esquerda']]);
+  return {canvases:[c1],frame(dt,C){
+    const v=Math.sqrt(T.v/(mu.v/1000)), lam=2*L.v/n.v, f=n.v*v/(2*L.v);
+    ro.v.textContent=fmt(v,1)+' m/s'; ro.lam.textContent=fmt(lam,3)+' m'; ro.f.textContent=fmt(f,1)+' Hz';
+    if(!reduce) S.t+=dt; const wv=TAU*0.5; // animação em câmera lenta
+    const {ctx,w:W,h:H}=fit(c1); const x0=30,x1=W-30, yc=H/2-8, A=H*0.18, kx=n.v*Math.PI;
+    ctx.fillStyle=C.ink; ctx.fillRect(x0-6,yc-30,6,60); ctx.fillRect(x1,yc-30,6,60);
+    const draw=(fy,col,wid,dash)=>{ ctx.strokeStyle=col; ctx.lineWidth=wid; ctx.setLineDash(dash||[]); ctx.beginPath(); for(let i=0;i<=300;i++){ const s=i/300, x=x0+s*(x1-x0), y=yc-fy(s); i?ctx.lineTo(x,y):ctx.moveTo(x,y);} ctx.stroke(); ctx.setLineDash([]); };
+    const ph=wv*S.t;
+    if(comp.v){ draw(s=>A/2*Math.sin(kx*s-ph),C.excite,1.5,[5,3]); draw(s=>A/2*Math.sin(kx*s+ph),C.violet,1.5,[5,3]); }
+    draw(s=>A*Math.sin(kx*s)*Math.cos(ph),C.signal,3);
+    for(let i=0;i<=n.v;i++){ dot(ctx,x0+i/n.v*(x1-x0),yc,4,C.crit); }
+    ctx.fillStyle=C.muted; ctx.font=MONO; ctx.textAlign='center'; ctx.fillText('nós em vermelho · animação em câmera lenta',W/2,H-10);
+  }};
+};
+
+/* ================= figuras estáticas ================= */
+
+/* ===== v2: simuladores de dois graus de liberdade ===== */
+/* complexos mínimos */
+const Cx=(re,im)=>({re,im:im||0});
+const cadd=(a,b)=>Cx(a.re+b.re,a.im+b.im), csub=(a,b)=>Cx(a.re-b.re,a.im-b.im);
+const cmul=(a,b)=>Cx(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re);
+const cdiv=(a,b)=>{const d=b.re*b.re+b.im*b.im; return Cx((a.re*b.re+a.im*b.im)/d,(a.im*b.re-a.re*b.im)/d);};
+const cabs=a=>Math.hypot(a.re,a.im);
+/* resolve [[a,b],[c,d]]·[x,y] = [e,f] */
+function solve2(a,b,c,d,e,f){ const det=csub(cmul(a,d),cmul(b,c)); return [cdiv(csub(cmul(e,d),cmul(b,f)),det), cdiv(csub(cmul(a,f),cmul(e,c)),det)]; }
+
+/* prédio de dois pavimentos (shear building) com excitação pela base */
+function shear2(m1,m2,k1,k2,c1,c2,w){
+  // [k1+k2-w²m1+iw(c1+c2), -(k2+iwc2); -(k2+iwc2), k2-w²m2+iwc2] X = [k1+iwc1; 0] Xb
+  const A=Cx(k1+k2-w*w*m1,w*(c1+c2)), B=Cx(-k2,-w*c2), D=Cx(k2-w*w*m2,w*c2), E=Cx(k1,w*c1);
+  return solve2(A,B,B,D,E,Cx(0));
+}
+function modes2(m1,m2,k1,k2){ // autovalores de M⁻¹K
+  const a=(k1+k2)/m1, b=k2/m1, c=k2/m2, d=k2/m2; const tr=a+d, det=a*d-b*c; const s=Math.sqrt(Math.max(0,tr*tr/4-det));
+  const l1=tr/2-s, l2=tr/2+s; return [Math.sqrt(l1),Math.sqrt(l2),(a-l1)/b,(a-l2)/b]; // ω1, ω2, forma (x2/x1) de cada modo
+}
+SIMS.predio2=function(el){
+  const {controls,views}=scaffold(el,'Prédio de dois pavimentos sobre a mesa vibratória','2 GL');
+  const S={t:0};
+  const m=slider(controls,{label:'Massa de cada pavimento',min:0.3,max:3,step:0.05,value:1,fmt:v=>fmt(v,2)+' kg'});
+  const k1=slider(controls,{label:'Rigidez do 1º andar k₁',min:100,max:3000,step:10,value:400,fmt:v=>fmt(v,0)+' N/m'});
+  const k2=slider(controls,{label:'Rigidez do 2º andar k₂',min:100,max:3000,step:10,value:400,fmt:v=>fmt(v,0)+' N/m'});
+  const z=slider(controls,{label:'Amortecimento (cada andar)',min:0.5,max:15,step:0.5,value:2,fmt:v=>fmt(v,1)+' %'});
+  const f=slider(controls,{label:'Frequência da mesa',min:0.2,max:10,step:0.02,value:2,fmt:v=>fmt(v,2)+' Hz'});
+  const ro=readouts(views,[['f1','1º modo'],['f2','2º modo'],['a1','|X₁/X_b|'],['a2','|X₂/X_b| (topo)']]);
+  const ch=chip(views);
+  const c0=canvas(views,'','Animação do prédio'); const c1=canvas(views,'','Amplificação dos dois pavimentos em função da frequência');
+  legend(views,[['--signal','topo (2º pavimento)'],['--violet','1º pavimento'],['--crit','frequência atual']]);
+  return {canvases:[c0,c1],frame(dt,C){
+    const M=m.v,K1=k1.v,K2=k2.v,Z=z.v/100; const [w1,w2,s1,s2]=modes2(M,M,K1,K2);
+    const c1v=2*Z*Math.sqrt(K1*M), c2v=2*Z*Math.sqrt(K2*M); const w=TAU*f.v;
+    const [X1,X2]=shear2(M,M,K1,K2,c1v,c2v,w); const A1=cabs(X1),A2=cabs(X2);
+    ro.f1.textContent=fmt(w1/TAU,2)+' Hz'; ro.f2.textContent=fmt(w2/TAU,2)+' Hz'; ro.a1.textContent=fmt(A1,2); ro.a2.textContent=fmt(A2,2);
+    const near=Math.min(Math.abs(w/w1-1),Math.abs(w/w2-1)); if(near<0.06) ch.set('crit','Ressonância: '+(Math.abs(w/w1-1)<Math.abs(w/w2-1)?'1º':'2º')+' modo'); else if(A2>2) ch.set('warn','Topo amplifica mais de 2×'); else ch.set('good','Topo dentro do critério (≤ 2×)');
+    S.t+=dt;
+    /* animação */
+    let {ctx,w:W,h:H}=fit(c0); const base=H-28, hf=(H-60)/2, cx=W/2, half=Math.min(90,W*0.18);
+    const Xb=1, sc=Math.min(14,W*0.03)/Math.max(1,A2,A1)*1.0;
+    const ph=w*S.t, xb=Xb*Math.sin(ph)*sc, x1=(X1.re*Math.sin(ph)+X1.im*Math.cos(ph))*sc, x2=(X2.re*Math.sin(ph)+X2.im*Math.cos(ph))*sc;
+    ground(ctx,cx-half-50,cx+half+50,base+10,C,false);
+    ctx.fillStyle=C.exciteSoft; ctx.fillRect(cx-half-30+xb,base,2*half+60,10);
+    const lv=[[xb,base],[x1,base-hf],[x2,base-2*hf]];
+    ctx.strokeStyle=C.ink; ctx.lineWidth=3;
+    for(let i=0;i<2;i++){ const [xa,ya]=lv[i],[xc,yc]=lv[i+1]; [-half,half].forEach(s=>{ ctx.beginPath(); ctx.moveTo(cx+s+xa,ya); ctx.bezierCurveTo(cx+s+xa,ya-hf*0.45,cx+s+xc,yc+hf*0.45,cx+s+xc,yc); ctx.stroke(); }); }
+    [[x1,base-hf,C.violet],[x2,base-2*hf,C.signal]].forEach(([x,y,col])=>{ ctx.fillStyle=col; ctx.fillRect(cx-half-8+x,y-7,2*half+16,14); });
+    ctx.fillStyle=C.muted; ctx.font=MONO; ctx.textAlign='left'; ctx.fillText('mesa: amplitude X_b',8,H-6);
+    /* FRF */
+    ({ctx,w:W,h:H}=fit(c1)); const fmax=10; const pk=Math.min(60,Math.max(4,1/(2*Z)*1.6));
+    const ax=axes(ctx,W,H,{x0:0,x1:fmax,y0:0,y1:pk,xstep:1,yl:'|X/X_b|',xl:'frequência (Hz)'},C);
+    ax.clip();
+    plotFn(ctx,ax,ff=>cabs(shear2(M,M,K1,K2,c1v,c2v,TAU*ff)[0]),0.01,fmax,C.violet,2,null,700);
+    plotFn(ctx,ax,ff=>cabs(shear2(M,M,K1,K2,c1v,c2v,TAU*ff)[1]),0.01,fmax,C.signal,2.6,null,700);
+    ctx.strokeStyle=C.muted; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(ax.X(0),ax.Y(2)); ctx.lineTo(ax.X(fmax),ax.Y(2)); ctx.stroke(); ctx.setLineDash([]);
+    ax.unclip(); vline(ctx,ax,f.v,C.crit,[3,3]); vline(ctx,ax,w1/TAU,C.muted,[2,5],'f₁'); vline(ctx,ax,w2/TAU,C.muted,[2,5],'f₂');
+  }};
+};
+
+/* amortecedor de massa sintonizado sobre estrutura com excitação pela base */
+SIMS.ams=function(el){
+  const {controls,views}=scaffold(el,'Amortecedor de massa sintonizado (AMS)','2 GL');
+  const fn=slider(controls,{label:'Frequência natural da estrutura',min:1,max:5,step:0.05,value:2.5,fmt:v=>fmt(v,2)+' Hz'});
+  const zs=slider(controls,{label:'ζ da estrutura',min:0.5,max:10,step:0.5,value:2,fmt:v=>fmt(v,1)+' %'});
+  const mu=slider(controls,{label:'Razão de massas μ = m_a/m',min:0,max:0.2,step:0.005,value:0.05,fmt:v=>fmt(v*100,1)+' %'});
+  const tun=slider(controls,{label:'Sintonia f_a/f_n',min:0.6,max:1.4,step:0.005,value:1,fmt:v=>fmt(v,3)});
+  const za=slider(controls,{label:'ζ do amortecedor',min:0,max:30,step:0.5,value:2,fmt:v=>fmt(v,1)+' %'});
+  buttons(controls,[{label:'Sintonia ótima (Den Hartog)',primary:true,on:()=>{ const u=mu.v||0.05; mu.v=u; tun.v=1/(1+u); za.v=Math.round(Math.sqrt(3*u/(8*Math.pow(1+u,3)))*200)/2; }}]);
+  const ro=readouts(views,[['sem','pico sem AMS'],['com','pico com AMS'],['red','redução']]);
+  const c1=canvas(views,'','Amplificação do topo com e sem o amortecedor');
+  legend(views,[['--line','sem AMS'],['--signal','com AMS'],['--violet','deslocamento relativo do AMS']]);
+  return {canvases:[c1],frame(dt,C){
+    const m=1, wn=TAU*fn.v, k=m*wn*wn, c=2*zs.v/100*Math.sqrt(k*m), u=mu.v, ma=u*m, wa=wn*tun.v, ka=ma*wa*wa, ca=2*za.v/100*Math.sqrt(Math.max(ka*ma,0));
+    const resp=w=>{ if(u<=0){ const x=cdiv(Cx(k,w*c),Cx(k-w*w*m,w*c)); return [x,Cx(0)]; }
+      // estrutura (1) ligada à base por k,c; AMS (2) ligado à estrutura por ka,ca
+      const A=Cx(k+ka-w*w*m,w*(c+ca)), B=Cx(-ka,-w*ca), D=Cx(ka-w*w*ma,w*ca); const [x1,x2]=solve2(A,B,B,D,Cx(k,w*c),Cx(0)); return [x1,csub(x2,x1)]; };
+    const sem=w=>cabs(cdiv(Cx(k,w*c),Cx(k-w*w*m,w*c)));
+    const fmax=fn.v*2; let pS=0,pC=0; for(let i=1;i<=600;i++){ const w=TAU*fmax*i/600; pS=Math.max(pS,sem(w)); pC=Math.max(pC,cabs(resp(w)[0])); }
+    ro.sem.textContent=fmt(pS,1)+'×'; ro.com.textContent=fmt(pC,1)+'×'; ro.red.textContent=fmt((1-pC/pS)*100,0)+' %';
+    let {ctx,w:W,h:H}=fit(c1); const ym=Math.min(60,pS*1.1);
+    const ax=axes(ctx,W,H,{x0:0,x1:fmax,y0:0,y1:ym,yl:'|X/X_b|',xl:'frequência da base (Hz)'},C);
+    ax.clip(); plotFn(ctx,ax,ff=>sem(TAU*ff),0.01,fmax,C.line,2,null,700);
+    if(u>0) plotFn(ctx,ax,ff=>cabs(resp(TAU*ff)[1]),0.01,fmax,C.violet,1.4,[5,4],700);
+    plotFn(ctx,ax,ff=>cabs(resp(TAU*ff)[0]),0.01,fmax,C.signal,2.6,null,700); ax.unclip();
+    vline(ctx,ax,fn.v,C.muted,[2,5],'f_n');
+  }};
+};
+
+/* ================= laço ================= */
+let last=performance.now();
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000); last=now; 
+  for(const s of running){ if(active&&!active.contains(s.el)) continue; if(!s.canvases.some(visible)) continue; const C=palette(s.el); try{ s.frame(dt,C); }catch(err){ console.error(err); } }
+  requestAnimationFrame(frame);
+}
+
+/* ================= v2: testes conceituais, progresso, busca, acessibilidade ================= */
+document.querySelectorAll('.ct').forEach(ct=>{
+  const opts=[...ct.querySelectorAll('.opts button')], why=ct.querySelector('.why');
+  opts.forEach(b=>b.addEventListener('click',()=>{
+    if(ct.classList.contains('answered')) return; ct.classList.add('answered');
+    const ok=b.dataset.ok==='1'; b.classList.add(ok?'right':'wrong');
+    opts.forEach(o=>{ if(o.dataset.ok==='1') o.classList.add('right'); o.disabled=true; });
+    why.hidden=false; why.querySelector('.verdict').textContent=ok?'Isso mesmo.':'Ainda não.';
+  }));
+  const again=ct.querySelector('.again'); if(again) again.addEventListener('click',()=>{ ct.classList.remove('answered'); opts.forEach(o=>{ o.disabled=false; o.classList.remove('right','wrong'); }); why.hidden=true; });
+});
+const DK='oo-estudadas';
+const getDone=()=>{ try{ return JSON.parse(localStorage.getItem(DK)||'[]'); }catch(e){ return []; } };
+const setDone=a=>{ try{ localStorage.setItem(DK,JSON.stringify(a)); }catch(e){} };
+document.querySelectorAll('[data-done]').forEach(b=>{ const n=+b.dataset.done;
+  const upd=()=>{ const on=getDone().includes(n); b.setAttribute('aria-pressed',on); b.textContent=on?'✓ Aula marcada como estudada (clique para desfazer)':'Marcar esta aula como estudada'; };
+  upd(); b.addEventListener('click',()=>{ let d=getDone(); d=d.includes(n)?d.filter(x=>x!==n):[...d,n]; setDone(d); upd(); }); });
+const skip=document.querySelector('.skip'); if(skip) skip.addEventListener('click',e=>{ e.preventDefault(); const t=(active&&active.querySelector('h1,h2'))||document.querySelector('main'); if(t){ t.setAttribute('tabindex','-1'); t.focus(); } });
+const SIDX=window.SEARCH_INDEX, sq=document.getElementById('q');
+if(SIDX&&sq){
+  const out=document.getElementById('results'), cnt=document.getElementById('rcount');
+  const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  SIDX.forEach(e=>{ e.n=norm(e.t+' '+e.p+' '+e.x); });
+  const escH=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const run=()=>{ const terms=norm(sq.value).split(/\s+/).filter(w=>w.length>1);
+    if(!terms.length){ out.innerHTML=''; cnt.textContent=''; return; }
+    const hits=SIDX.filter(e=>terms.every(w=>e.n.includes(w))).slice(0,60);
+    cnt.textContent=hits.length+(hits.length===60?'+':'')+' resultado'+(hits.length===1?'':'s');
+    out.innerHTML=hits.map(e=>{ let x=e.x; const i=norm(x).indexOf(terms[0]); if(i>60) x='…'+x.slice(i-50); x=escH(x.slice(0,220));
+      return '<li><a href="'+e.u+'"><small>'+escH(e.p)+'</small><b>'+escH(e.t)+'</b><span>'+x+'</span></a></li>'; }).join(''); };
+  sq.addEventListener('input',run); const q0=new URLSearchParams(location.search).get('q'); if(q0){ sq.value=q0; run(); } sq.focus();
+}
+const goSec=new URLSearchParams(location.search).get('s');
+showTab(location.hash.slice(1));
+if(goSec&&document.getElementById(goSec)){ const g=document.getElementById(goSec); window.addEventListener('load',()=>setTimeout(()=>g.scrollIntoView({block:'start'}),60)); }
+else { window.scrollTo(0,0); window.addEventListener('load',()=>window.scrollTo(0,0)); }
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

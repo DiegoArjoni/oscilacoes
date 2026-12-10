@@ -69,6 +69,19 @@
 </section>
 
 <section class="blk">
+  <h2><small>Dois graus de liberdade</small>Quando um modelo de uma massa não basta</h2>
+  <p>A estrutura do projeto tem dois pavimentos. Tratando cada pavimento como uma massa e cada andar como uma mola lateral (modelo de “prédio de cisalhamento”), com a base em movimento:</p>
+  <div class="formula">\[m_1\ddot x_1 = -k_1(x_1 - x_b) + k_2(x_2 - x_1), \qquad m_2\ddot x_2 = -k_2(x_2 - x_1)\]</div>
+  <p>Procurando movimentos em que tudo oscila com a mesma frequência, chega-se a duas frequências naturais e dois <b>modos</b>. Para pavimentos e andares iguais (\(m\), \(k\)):</p>
+  <div class="formula key">\[\omega_{1,2} = \sqrt{\frac{3 \mp \sqrt5}{2}}\,\sqrt{\frac km} \approx 0{,}618\sqrt{\frac km}\ \text{e}\ 1{,}618\sqrt{\frac km}\]</div>
+  <ul>
+    <li><b>1º modo:</b> os dois pavimentos andam para o mesmo lado, o de cima 1,62 vez mais. Costuma dominar a resposta a sismos.</li>
+    <li><b>2º modo:</b> os pavimentos andam em sentidos opostos. Frequência 2,6 vezes maior.</li>
+  </ul>
+  <p>Consequência para o projeto: a faixa do sismo deve ser comparada com <b>as duas</b> frequências. Com \(m = 1\) kg e \(k = 400\) N/m por andar, \(f_1 = 2{,}0\) Hz e \(f_2 = 5{,}2\) Hz. Quadruplicar a rigidez só do andar de cima leva a 2,2 e 9,3 Hz: \(f_2\) sobe muito e \(f_1\) quase nada. Quadruplicar a do andar de baixo leva a 2,8 e 7,3 Hz. Para afastar \(f_1\), o andar de baixo é o que mais importa. Confira no simulador.</p>
+  <div class="sim" data-sim="predio2"></div>
+</section>
+<section class="blk">
   <h2><small>6 · Para estudar</small>Bibliografia</h2>
   <ul class="bib">
     <li>GRILLO, N. L. <em>Introdução ao estudo de vibrações mecânicas</em>. Blucher, 2021. <span class="badge">Minha Biblioteca</span><span class="where">Exercícios resolvidos de vibração livre e forçada com um grau de liberdade.</span></li>

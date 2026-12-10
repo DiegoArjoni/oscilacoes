@@ -90,6 +90,26 @@
 </section>
 
 <section class="blk">
+  <h2><small>Absorvedor dinâmico</small>Amortecedor de massa sintonizado (AMS)</h2>
+  <p>Uma terceira estratégia, além de mudar \(k\) ou aumentar ζ: prender à estrutura uma massa pequena \(m_a\), com mola \(k_a\), <b>sintonizada</b> na frequência que se quer combater. O sistema passa a ter dois graus de liberdade.</p>
+  <div class="formula key">\[\omega_a = \sqrt{k_a/m_a} = \omega \quad\Rightarrow\quad \text{sem amortecimento, a estrutura fica parada nessa frequência}\]</div>
+  <p>A massa auxiliar oscila em oposição e aplica à estrutura uma força que cancela a excitação. O preço: aparecem duas novas ressonâncias, uma abaixo e outra acima. Com razão de massas \(\mu = m_a/m\), elas ficam em</p>
+  <div class="formula">\[\frac{\Omega}{\omega_n} = \sqrt{1 + \frac{\mu}{2} \pm \sqrt{\mu + \frac{\mu^2}{4}}}\qquad(\mu = 0{,}05:\ 0{,}89\ \text{e}\ 1{,}12)\]</div>
+  <p>Para excitação numa faixa larga (sismo, vento), o AMS recebe amortecimento próprio e uma sintonia um pouco abaixo de \(f_n\). A regra clássica de Den Hartog:</p>
+  <div class="formula key">\[\frac{f_a}{f_n} = \frac{1}{1 + \mu}, \qquad \zeta_a = \sqrt{\frac{3\mu}{8(1 + \mu)^3}}, \qquad \left.\frac{X}{X_{est}}\right|_{máx} \approx \sqrt{1 + \frac{2}{\mu}}\]</div>
+  <p>Com μ = 5 %: sintonia 0,952, \(\zeta_a \approx 0{,}13\) e pico ≈ 6,4, contra 25 de uma estrutura com ζ = 2 % sem AMS. É o princípio dos pêndulos gigantes no topo de arranha-céus e uma das estratégias do projeto semestral.</p>
+  <div class="sim" data-sim="ams"></div>
+</section>
+<section class="blk deep">
+  <h2><small>Sensores de vibração</small>Sismógrafo e acelerômetro</h2>
+  <p>Um sensor de vibração é um pequeno massa-mola preso à peça que vibra (excitação pela base). Ele mede o deslocamento relativo \(Z\), com \(Z/X_b = r^2M\):</p>
+  <ul>
+    <li><b>Sismógrafo</b> (\(r \gg 1\), \(f_n\) muito baixa): \(r^2M \to 1\), então \(Z \approx X_b\). Mede o <b>deslocamento</b> do solo.</li>
+    <li><b>Acelerômetro</b> (\(r \ll 1\), \(f_n\) muito alta): \(Z \approx \omega^2X_b/\omega_n^2\). Mede a <b>aceleração</b>. É o que existe no seu celular.</li>
+  </ul>
+  <p>Com ζ ≈ 0,7, a curva fica plana numa faixa mais larga, e a distorção de fase é quase linear com a frequência. Por isso muitos sensores são construídos perto desse amortecimento.</p>
+</section>
+<section class="blk">
   <h2><small>7 · Resumo</small>Formulário da aula</h2>
   <div class="tablewrap"><table class="t">
     <tr><th>Item</th><th>Expressão</th></tr>

@@ -96,11 +96,13 @@ a.card:hover{border-color:var(--signal);transform:translateY(-2px)}
 .prova b{font-family:var(--fd)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-bottom:12px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
-.extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
 .extra a{display:flex;flex-direction:column;gap:4px;background:var(--night);color:#fff;border-radius:10px;padding:18px 20px;text-decoration:none}
 .extra a b{font-family:var(--fd);font-size:20px}.extra a span{color:#B9C6CF;font-size:14.5px}
 .extra a:hover{outline:2px solid var(--signal)}
 @media (max-width:760px){.wk{grid-template-columns:1fr}.prova{margin-left:0}.extra{grid-template-columns:1fr}}
+.wk.done .d b::after{content:" ✓";color:var(--good,#2E8B57)}
+.prog{margin-top:14px;font-size:14.5px;color:var(--muted)}
 </style>
 <main>
 <section class="band" id="semanas">
@@ -111,11 +113,13 @@ a.card:hover{border-color:var(--signal);transform:translateY(-2px)}
     <div class="extra">
       <a href="projeto.html"><b>Projeto semestral →</b><span>Uma estrutura no Kit Mola que precisa resistir a um sismo de projeto: medir, modelar e estabilizar.</span></a>
       <a href="exercicios.html"><b>Todos os exercícios →</b><span>Enunciado, resposta e resolução de todas as aulas, com filtros e impressão com ou sem gabarito.</span></a>
+      <a href="busca.html"><b>Buscar no curso →</b><span>Encontre um assunto, uma fórmula ou um exercício em todas as aulas, laboratórios e no projeto.</span></a>
     </div>
+    <p class="prog" id="prog" hidden></p>
   </div>
 </section>
 <style>
-.how{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .how div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
 .how b{display:flex;align-items:center;gap:8px;font-family:var(--fd);font-size:16px}
 .how b i{font-style:normal;font-family:var(--fm);font-size:12px;background:var(--signal);color:var(--panel);border-radius:4px;padding:1px 7px}
@@ -132,6 +136,7 @@ a.card:hover{border-color:var(--signal);transform:translateY(-2px)}
       <div><b><i>3</i>Slides</b><p>A apresentação da aula, com tela cheia e setas do teclado.</p></div>
       <div><b><i>4</i>Exercícios</b><p>Livro, listas e inéditos, com resposta e resolução; imprima com ou sem gabarito.</p></div>
       <div><b><i>+</i>Laboratório</b><p>Roteiro da prática da semana, com tratamento de dados e questões para o relatório.</p></div>
+      <div><b><i>?</i>Antes e durante</b><p>Perguntas de preparação no início e perguntas conceituais com resposta imediata no fim de cada aula.</p></div>
     </div>
   </div>
 </section>
@@ -175,7 +180,7 @@ footer{padding:22px 0 34px;color:var(--muted);font-size:13px;border-top:1px soli
   </div>
 </section>
 </main>
-<footer><div class="wrap">Oscilações e Ondas Mecânicas · Instituto Mauá de Tecnologia · 2027</div></footer>
+<footer><div class="wrap">Oscilações e Ondas Mecânicas · Instituto Mauá de Tecnologia · 2027 · <a href="novidades.html" style="color:inherit">versão {{VER}}</a></div></footer>
 
 <script>
 {
@@ -212,6 +217,9 @@ function frame(now){ const dt=Math.min(.05,(now-last)/1000); last=now; t+=dt; dr
 const ro=new ResizeObserver(layout); ro.observe(svg); layout();
 if(!reduce) requestAnimationFrame(frame);
 }
+</script>
+<script>
+try{ const d=JSON.parse(localStorage.getItem('oo-estudadas')||'[]'); if(d.length){ document.querySelectorAll('.wk[data-n]').forEach(w=>{ if(d.includes(+w.dataset.n)) w.classList.add('done'); }); const p=document.getElementById('prog'); p.hidden=false; p.textContent='Você marcou '+d.length+' de 15 aulas como estudadas (registro só neste navegador).'; } }catch(e){}
 </script>
 </body>
 </html>

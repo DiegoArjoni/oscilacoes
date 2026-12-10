@@ -6,6 +6,30 @@ let katex; try { katex = require('katex'); } catch (e) { katex = require('/opt/n
 const { FIG } = require('./lib/figs.js');
 const C = require('./lib/course.js');
 const PUB = !!process.env.PUBLIC;
+const A = require('./lib/ativ.js');
+const VER = process.env.VER || '2.0';
+const EVTXT = {
+  'EV-001': ['Resolução de problemas complexos', 'Modelar sistemas e estruturas como osciladores de um grau de liberdade: frequência natural, período, amplitude, fase e energia.'],
+  'EV-002': ['Pensamento crítico e analítico', 'Analisar oscilações amortecidas, classificar os regimes e quantificar a dissipação de energia.'],
+  'EV-003': ['Resolução de problemas complexos', 'Avaliar a resposta a excitações harmônicas, rotativas e impulsivas e propor mudanças de massa, rigidez, amortecimento ou balanceamento.'],
+  'EV-004': ['Pensamento crítico e analítico', 'Descrever a propagação de ondas e a formação de ondas estacionárias, relacionando-as às frequências naturais de sistemas contínuos.'],
+  'EV-005': ['Análise de dados e tomada de decisão', 'Determinar parâmetros a partir de medições e de solução numérica, comparando com o modelo analítico.'],
+  'EV-006': ['Colaboração multidisciplinar', 'Desenvolver em equipe a análise vibratória de um sistema, integrando abordagens analítica, numérica e experimental.'],
+  'EV-007': ['Comunicação eficaz', 'Comunicar resultados de forma clara, oral e escrita, justificando decisões com base em dados.'] };
+const EVAULA = n => n <= 3 ? ['EV-001'] : n <= 6 ? ['EV-002'] : n <= 11 ? ['EV-003'] : n === 12 ? ['EV-004'] : n === 13 ? ['EV-003', 'EV-006'] : ['EV-003', 'EV-004'];
+const EVLAB = w => w.lab.projeto ? (w.n === 14 ? ['EV-006', 'EV-007'] : ['EV-006', 'EV-005']) : ['EV-005'];
+const evBox = list => `<div class="v2box evs"><b class="t">Competências Mauá desta semana</b>${list.map(k => `<div class="ev"><code>${k}</code><span><b>${EVTXT[k][0]}.</b> ${EVTXT[k][1]}</span></div>`).join('')}</div>`;
+const LET = 'ABCD';
+function ctHtml(list, slide) {
+  return list.map((c, i) => `<div class="ct"><p class="q">${slide ? '' : `<b>Teste ${i + 1}.</b> `}${c.q}</p><ol class="opts">${c.o.map((o, j) => `<li><button type="button" data-ok="${j === c.ok ? 1 : 0}"><b>${LET[j]}</b>${o}</button></li>`).join('')}</ol><div class="why" hidden><span class="verdict"></span>Resposta: <b>${LET[c.ok]}</b>. ${c.why}</div><button type="button" class="again">Tentar de novo</button>${slide ? '<p class="pi">Vote sozinho · discuta com o colega ao lado · vote de novo.</p>' : ''}</div>`).join('');
+}
+function ctPrint(list, n) {
+  return `<section class="blk"><h2><small>Teste seu entendimento</small>Perguntas conceituais</h2>${list.map((c, i) => `<div class="ex"><div class="k"><b>T${n}.${i + 1}</b></div><p>${c.q}</p><p>${c.o.map((o, j) => `(${LET[j]}) ${o}`).join(' &nbsp; ')}</p></div>`).join('')}<p class="note">Respostas: ${list.map((c, i) => `T${n}.${i + 1}: ${LET[c.ok]} — ${c.why}`).join(' ')}</p></section>`;
+}
+const SIDX = [];
+const GR = { omega: 'ω', Omega: 'Ω', zeta: 'ζ', pi: 'π', gamma: 'γ', delta: 'δ', lambda: 'λ', mu: 'μ', theta: 'θ', varphi: 'φ', phi: 'φ', rho: 'ρ', tau: 'τ', sqrt: '√', cdot: '·', times: '×', approx: '≈', le: '≤', ge: '≥', lt: '<', gt: '>', sum: 'Σ', int: '∫' };
+const tex = t => t.replace(/\\([a-zA-Z]+)/g, (m, c) => GR[c] !== undefined ? GR[c] : ' ').replace(/[{}^_$]/g, '').replace(/\\[,;!]/g, ' ');
+const txt = h => h.replace(/<math[\s\S]*?<\/math>/g, ' ').replace(/\\\[([\s\S]*?)\\\]/g, (m, t) => tex(t)).replace(/\\\(([\s\S]*?)\\\)/g, (m, t) => tex(t)).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
 const OUT = path.join(__dirname, process.env.OUT || (PUB ? 'site2' : 'site2-priv'));
 const R = p => fs.readFileSync(path.join(__dirname, p), 'utf8');
 const ex = p => fs.existsSync(path.join(__dirname, p));
@@ -31,13 +55,14 @@ function gotoOptions(cur) {
 function pager(prev, next) {
   return `<nav class="pager" aria-label="Página anterior e seguinte">${prev ? `<a href="${prev.href}"><small>← Anterior</small><b>${esc(prev.t)}</b></a>` : '<span></span>'}${next ? `<a class="nx" href="${next.href}"><small>Seguinte →</small><b>${esc(next.t)}</b></a>` : ''}</nav>`;
 }
-function page({ title, search, headTitle, sub, tabs, gotoCur, body }) {
+function page({ title, search, headTitle, sub, tabs, gotoCur, body, raw }) {
   let head = R('lib/head.html').replace('{{TITLE}}', esc(title)).replace('{{SEARCH}}', esc(search))
     .replace('{{HEAD}}', esc(headTitle)).replace('{{SUB}}', esc(sub)).replace('{{GOTO}}', gotoOptions(gotoCur))
     .replace('{{TABS}}', tabs || '');
   if (!tabs) head = head.replace('<div class="bar-in">', '<div class="bar-in notabs">');
-  const tail = R('lib/tail.html').replace('/*HELPERS*/', R('lib/helpers.js')).replace('/*SIMS_OLD*/', R('lib/sims_old.js'));
-  return head + math(figs(body)) + tail;
+  const tail = R('lib/tail.html').replace('/*HELPERS*/', R('lib/helpers.js')).replace('/*SIMS_OLD*/', R('lib/sims_old.js') + '\n' + R('lib/sims_new.js'));
+  const foot = `<footer class="sitefoot no-print"><div class="wrap"><span>${C.head} · Instituto Mauá de Tecnologia · 2027</span><span><a href="busca.html">Buscar no curso</a> · <a href="novidades.html">Versão ${VER}</a></span></div></footer>`;
+  return head + math(figs(body.replace('<main>', '<main id="main">'))) + (raw || '') + foot + tail;
 }
 const TABS = `<nav class="tabs" aria-label="Partes do kit"><a href="#conteudo"><i>1</i>Conteúdo</a><a href="#apostila"><i>2</i>Apostila A4</a><a href="#slides"><i>3</i>Slides</a><a href="#exercicios"><i>4</i>Exercícios</a></nav>`;
 
@@ -133,19 +158,29 @@ const ALLEX = [];
 for (const w of W) {
   const d = `a${pad(w.n)}`;
   if (!ex(`${d}/conteudo.html`)) { console.log('sem conteúdo:', d); continue; }
-  const cont = R(`${d}/conteudo.html`);
+  const cont0 = R(`${d}/conteudo.html`);
+  const at = A[w.n] || {};
+  let ks = 0; const contId = cont0.replace(/<section class="blk([^"]*)">/g, (m, c) => `<section class="blk${c}" id="s-${++ks}">`);
+  const top = `<div class="v2grid">${evBox(EVAULA(w.n))}${at.apl ? `<div class="v2box apl"><b class="t">Onde isso aparece</b><dl><dt>Civil</dt><dd>${at.apl.civil}</dd><dt>Mecânica</dt><dd>${at.apl.mec}</dd></dl></div>` : ''}${at.pre ? `<div class="v2box pre"><b class="t">Antes da aula</b><ol>${at.pre.map(x => `<li>${x}</li>`).join('')}</ol></div>` : ''}</div>`;
+  const ctSec = at.ct ? `<section class="blk" id="s-ct"><h2><small>Teste seu entendimento</small>Perguntas conceituais</h2><p>Escolha uma alternativa antes de ler a explicação. Em sala, estas perguntas são usadas para votar, discutir em pares e votar de novo.</p><div class="ctset">${ctHtml(at.ct)}</div></section>` : '';
+  const insBefore = (html, sec) => { const m = /<section class="blk[^"]*"( id="[^"]*")?>\s*<h2><small>[^<]*(Para estudar|Bibliografia)/.exec(html); return m ? html.slice(0, m.index) + sec + html.slice(m.index) : html + sec; };
+  const cont = insBefore(contId.replace('</header>', '</header>' + top), ctSec);
+  const contPrint = insBefore(cont0.replace('</header>', '</header>' + top), at.ct ? ctPrint(at.ct, w.n) : '');
+  for (const m of contId.matchAll(/<section class="blk[^"]*" id="(s-\d+)">\s*<h2>([\s\S]*?)<\/h2>([\s\S]*?)<\/section>/g))
+    SIDX.push({ t: txt(m[2].replace(/<small>[\s\S]*?<\/small>/, '')), p: `Aula ${w.n} · ${w.titulo}`, u: `aula${pad(w.n)}.html?s=${m[1]}#conteudo`, x: txt(m[3]).slice(0, 1500) });
   const exs = ex(`${d}/exercicios.html`) ? parseEx(R(`${d}/exercicios.html`)) : [];
   ALLEX.push({ w, exs });
-  const slides = ex(`${d}/slides.html`) ? R(`${d}/slides.html`) : autoSlides(cont, w);
+  exs.forEach((e, i) => SIDX.push({ t: `Exercício ${w.n}.${i + 1}${e.ctx ? ' · ' + e.ctx : ''}`, p: `Aula ${w.n} · ${w.titulo}`, u: `exercicios.html?aula=${w.n}&s=ex-${pad(w.n)}-${i + 1}`, x: txt(enunOf(e)).slice(0, 300) }));
+  const slides = (ex(`${d}/slides.html`) ? R(`${d}/slides.html`) : autoSlides(cont0, w)) + (at.ct || []).map(c => `<section class="slide"><h2><small>Pergunta para a turma</small>Teste conceitual</h2>${ctHtml([c], true)}</section>`).join('');
   const exInt = exs.length ? `<div class="exintro"><p class="lead">Exercícios da aula ${w.n}: ${exs.length} questões, do livro-texto, das listas da Física II e inéditas. Clique em “Ver resposta” ou “Ver resolução” em cada uma, ou imprima a lista do jeito que precisar.</p></div>${PRINTBAR}<div class="exgroup">${renderEx(w.n, exs)}</div>` : '<p>Sem exercícios nesta aula.</p>';
   const apEx = exs.length ? `<section class="blk"><h2><small>Exercícios</small>Lista da aula</h2><p>Respostas no fim da apostila; resoluções na versão online.</p>${exs.map((e, i) => `<div class="ex"><div class="k"><b>${w.n}.${i + 1}</b>${e.fonte === 'novo' ? '' : `<span>${esc(e.ref)}</span>`}</div>${enunOf(e)}</div>`).join('')}</section>
 <section class="blk"><h2>Respostas</h2><div class="anslist">${exs.map((e, i) => `<p><b>${w.n}.${i + 1}</b> ${e.resp}</p>`).join('')}</div></section>` : '';
-  const ap = `<div class="cover-meta"><span>${C.head}</span><span>Engenharia Civil · Engenharia Mecânica</span><span>1º semestre de 2027</span><span>Aula ${w.n}</span></div>${toPrint(cont)}${apEx}`;
+  const ap = `<div class="cover-meta"><span>${C.head}</span><span>Engenharia Civil · Engenharia Mecânica</span><span>1º semestre de 2027</span><span>Aula ${w.n}</span></div>${toPrint(contPrint)}${apEx}`;
   const prev = w.n > 1 ? { href: `aula${pad(w.n - 1)}.html`, t: `Aula ${w.n - 1} · ${W[w.n - 2].titulo}` } : null;
   const next = w.n < W.length ? { href: `aula${pad(w.n + 1)}.html`, t: `Aula ${w.n + 1} · ${W[w.n].titulo}` } : null;
   const labLink = `<div class="callout no-print"><b class="t">Prática desta semana</b><p><a href="lab${pad(w.n)}.html">Lab ${w.n} · ${esc(w.lab.titulo)} →</a></p></div>`;
   const body = `<main>
-<section class="tab" id="conteudo"><div class="wrap">${cont}${labLink}${pager(prev, next)}</div></section>
+<section class="tab" id="conteudo"><div class="wrap">${cont}<div class="donebar no-print"><button type="button" data-done="${w.n}">Marcar esta aula como estudada</button></div>${labLink}${pager(prev, next)}</div></section>
 <section class="tab" id="apostila">
   <div class="ap-tools no-print"><p>Versão para impressão em folhas A4 (<span id="apCount">paginando…</span>). Baixe o PDF pronto ou gere um novo pelo navegador (em “Destino”, escolha “Salvar como PDF”; margens: nenhuma).</p>
   <div class="btnrow"><a class="btn primary" href="pdf/aula${pad(w.n)}-apostila.pdf" download>Baixar PDF</a><button type="button" id="apPrint">Imprimir / salvar como PDF</button></div>
@@ -171,9 +206,12 @@ for (const w of W) {
   if (!ex(f)) { console.log('sem lab:', w.n); continue; }
   const prev = w.n > 1 ? { href: `lab${pad(w.n - 1)}.html`, t: `Lab ${w.n - 1} · ${W[w.n - 2].lab.titulo}` } : null;
   const next = w.n < W.length ? { href: `lab${pad(w.n + 1)}.html`, t: `Lab ${w.n + 1} · ${W[w.n].lab.titulo}` } : null;
+  let kl = 0; const labHtml = R(f).replace(/<section class="blk([^"]*)">/g, (m, c) => `<section class="blk${c}" id="s-${++kl}">`).replace('</header>', '</header>' + evBox(EVLAB(w)));
+  for (const m of labHtml.matchAll(/<section class="blk[^"]*" id="(s-\d+)">\s*<h2>([\s\S]*?)<\/h2>([\s\S]*?)<\/section>/g))
+    SIDX.push({ t: txt(m[2].replace(/<small>[\s\S]*?<\/small>/, '')), p: `Lab ${w.n} · ${w.lab.titulo}`, u: `lab${pad(w.n)}.html?s=${m[1]}`, x: txt(m[3]).slice(0, 1500) });
   const body = `<main><div class="wrap">
 <div class="btnrow no-print" style="justify-content:space-between;align-items:center"><span class="meta"><span>Semana ${w.n} · ${w.datas}</span><span>2 h/aula · em equipe</span>${w.lab.projeto ? '<span>Projeto semestral (T3)</span>' : '<span>Relatório (T2)</span>'}</span><button type="button" data-print="page" class="primary">Imprimir roteiro</button></div>
-${R(f)}
+${labHtml}
 <div class="callout no-print"><b class="t">Teoria desta semana</b><p><a href="aula${pad(w.n)}.html">Aula ${w.n} · ${esc(w.titulo)} →</a>${w.lab.projeto ? ' · <a href="projeto.html">Página do projeto →</a>' : ''}</p></div>
 ${pager(prev, next)}</div></main>`;
   fs.writeFileSync(path.join(OUT, `lab${pad(w.n)}.html`), page({
@@ -183,6 +221,8 @@ ${pager(prev, next)}</div></main>`;
 
 /* projeto */
 if (ex('projeto/conteudo.html')) {
+  for (const m of R('projeto/conteudo.html').matchAll(/<section class="blk[^"]*"( id="([^"]*)")?>\s*<h2>([\s\S]*?)<\/h2>([\s\S]*?)<\/section>/g))
+    SIDX.push({ t: txt(m[3].replace(/<small>[\s\S]*?<\/small>/, '')), p: 'Projeto semestral', u: 'projeto.html' + (m[2] ? '?s=' + m[2] : ''), x: txt(m[4]).slice(0, 1500) });
   fs.writeFileSync(path.join(OUT, 'projeto.html'), page({
     title: 'Projeto semestral · Estrutura sismorresistente', search: `Projeto semestral de ${C.head}: construir com o Kit Mola uma estrutura pré-definida, medir suas frequências naturais e estabilizá-la para que um sismo de projeto não a derrube. Etapas, entregas, ensaios e rubrica.`,
     headTitle: 'Projeto semestral · Estrutura sismorresistente', sub: 'T3 · 30 % da média dos trabalhos · em equipe', gotoCur: 'projeto.html',
@@ -204,17 +244,22 @@ ${ALLEX.filter(a => a.exs.length).map(a => `<section class="exgroup" data-aula="
     headTitle: 'Exercícios do curso', sub: 'Enunciado, resposta e resolução · filtre e imprima', gotoCur: 'exercicios.html', body: body.replace(/id="exercicios"/, '') }).replace('body.print-ex .tab:not(#exercicios)', 'body.print-ex .tab:not(#exercicios)'));
 }
 
+/* busca */
+fs.writeFileSync(path.join(OUT, 'busca.html'), page({ title: 'Buscar no curso', search: `Busca em todas as aulas, laboratórios, projeto e exercícios de ${C.head}.`, headTitle: 'Buscar no curso', sub: 'Aulas, laboratórios, projeto e exercícios', gotoCur: '',
+  body: `<main><div class="wrap"><label class="sr" for="q">Buscar</label><input id="q" class="searchbox" type="search" placeholder="Ex.: transmissibilidade, decremento, corda, Nussenzveig 4.12…" autocomplete="off"><p class="note" id="rcount" aria-live="polite"></p><ul class="results" id="results"></ul></div></main>`, raw: `<script>window.SEARCH_INDEX=${JSON.stringify(SIDX).replace(/</g, '\\u003c')};</script>` }));
+if (ex('lib/novidades.html')) fs.writeFileSync(path.join(OUT, 'novidades.html'), page({ title: 'Novidades e versões', search: `Histórico de versões do material de ${C.head}.`, headTitle: 'Novidades e versões', sub: `Versão atual: ${VER}`, gotoCur: '', body: `<main><div class="wrap">${R('lib/novidades.html')}</div></main>` }));
+
 /* página inicial */
 {
   const ET = { 1: '--e1', 2: '--e2', 3: '--e3', 4: '--e4', 0: '--muted' };
   let rows = '';
   for (const w of W) {
-    rows += `<div class="wk" style="--c:var(${ET[w.etapa]})"><div class="d"><b>Semana ${w.n}</b><span>${w.datas}</span></div>
+    rows += `<div class="wk" data-n="${w.n}" style="--c:var(${ET[w.etapa]})"><div class="d"><b>Semana ${w.n}</b><span>${w.datas}</span></div>
 <a class="it" href="aula${pad(w.n)}.html"><small>${w.tipo === 'E' ? 'Exercícios' : 'Teoria'}</small><b>${esc(w.titulo)}</b><span>${esc(w.resumo)}</span></a>
 <a class="it lab" href="lab${pad(w.n)}.html"><small>${w.lab.projeto ? 'Laboratório · projeto' : 'Laboratório'}</small><b>${esc(w.lab.titulo)}</b><span>${esc(w.lab.resumo)}</span></a></div>`;
     for (const p of C.provas.filter(p => p.apos === w.n)) rows += `<div class="prova"><b>${p.nome}</b> · ${p.datas} · ${esc(p.txt)}</div>`;
   }
-  const tpl = R('lib/index_tpl.html').replace('{{SEMANAS}}', rows);
+  const tpl = R('lib/index_tpl.html').replace('{{SEMANAS}}', rows).replace(/\{\{VER\}\}/g, VER);
   fs.writeFileSync(path.join(OUT, 'index.html'), tpl);
 }
 console.log('ok →', OUT);

@@ -58,13 +58,57 @@ a{color:var(--signal)}
 .tabs a[aria-current=page] i{background:var(--signal);border-color:var(--signal);color:var(--panel)}
 .tab{display:none;scroll-margin-top:240px}.tab.on{display:block}
 .wrap{max-width:1080px;margin:0 auto;padding:32px max(16px,3vw) 72px;display:flex;flex-direction:column;gap:30px}
+
+/* ===== v2 ===== */
+.skip{position:absolute;left:-9999px;top:8px;z-index:99;background:var(--signal);color:#fff;padding:8px 14px;border-radius:6px}
+.skip:focus{left:12px}
+:focus-visible{outline:2.5px solid var(--signal);outline-offset:2px}
+.v2box{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:18px 0;background:var(--panel)}
+.v2box>b.t{display:block;font-family:var(--f-mono);font-size:.74em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.v2grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+.v2grid .v2box{margin:0}
+.evs{display:flex;flex-direction:column;gap:6px}
+.evs .ev{display:flex;gap:10px;align-items:baseline;font-size:.92em}
+.evs .ev code{flex:none;font-family:var(--f-mono);font-size:.82em;background:var(--signal-soft);color:var(--signal);padding:2px 7px;border-radius:5px}
+.apl dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:.92em}
+.apl dt{font-weight:600}.apl dd{margin:0}
+.pre ol{margin:0;padding-left:1.2em;font-size:.94em}
+.ctset{display:grid;gap:16px}
+.ct{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--paper)}
+.ct .q{font-weight:600;margin:0 0 10px}
+.ct .opts{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ct .opts button{width:100%;text-align:left;justify-content:flex-start;font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.ct .opts button:hover:not(:disabled){border-color:var(--signal)}
+.ct .opts button b{font-family:var(--f-mono);margin-right:8px;color:var(--muted)}
+.ct .opts button.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.ct .opts button.wrong{border-color:var(--crit);background:color-mix(in srgb,var(--crit) 12%,transparent)}
+.ct .opts button:disabled{cursor:default;opacity:1}
+.ct .why{margin-top:10px;font-size:.94em}.ct .why .verdict{font-weight:700;margin-right:6px}
+.ct .again{margin-top:8px;font-size:.85em}
+.ct .pi{font-size:.8em;color:var(--muted);margin:8px 0 0}
+.donebar{display:flex;justify-content:center;margin:26px 0 8px}
+.donebar button[aria-pressed=true]{border-color:var(--good);color:var(--good)}
+.sitefoot{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 28px;font-size:.84em;color:var(--muted)}
+.sitefoot .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+.sitefoot a{color:var(--muted)}
+.searchbox{width:100%;font:inherit;font-size:1.1em;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.results{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
+.results li a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--panel)}
+.results li a:hover{border-color:var(--signal)}
+.results small{display:block;font-family:var(--f-mono);font-size:.74em;color:var(--muted);margin-bottom:3px}
+.results span{display:block;font-size:.88em;color:var(--muted);margin-top:3px}
+.results mark{background:var(--signal-soft);color:inherit}
+.deep{border-left:4px solid var(--violet);padding-left:14px}
+.deep>h2 small::after{content:" · aprofundamento";color:var(--violet)}
+@media print{.ct .opts button{border:none;padding:2px 0;background:none}.donebar,.sitefoot,.skip{display:none!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
 <header class="bar"><div class="bar-in">
   <div class="topnav">
     <a class="home" href="index.html">← Início</a>
-    <nav class="links" aria-label="Navegação do curso"><a href="index.html#semanas">Semanas</a><a href="projeto.html">Projeto</a><a href="exercicios.html">Exercícios</a>
+    <nav class="links" aria-label="Navegação do curso"><a href="index.html#semanas">Semanas</a><a href="projeto.html">Projeto</a><a href="exercicios.html">Exercícios</a><a href="busca.html">Buscar</a>
       <label class="goto"><span class="sr">Ir para</span><select id="goto" aria-label="Ir para outra página do curso">{{GOTO}}</select></label></nav>
   </div>
   <div class="idt"><b>{{HEAD}}</b><span>{{SUB}}</span></div>
@@ -78,7 +122,7 @@ a{color:var(--signal)}
 .ah .lead{font-size:1.08em;color:var(--muted);max-width:68ch}
 .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:6px 0 0;padding:0;list-style:none}
 .goals li{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--signal);border-radius:4px;padding:9px 12px;font-size:.92em}
-section.blk{display:flex;flex-direction:column;gap:14px}
+section.blk{scroll-margin-top:200px;display:flex;flex-direction:column;gap:14px}
 section.blk>h2{font-size:1.6em;line-height:1.15;font-weight:700;padding-top:6px}
 section.blk>h2 small{display:block;font-family:var(--f-mono);font-size:.46em;font-weight:500;color:var(--signal);letter-spacing:.04em;margin-bottom:4px}
 h3{font-size:1.15em;font-weight:600}
@@ -134,7 +178,7 @@ svg .mut{stroke:var(--muted)}svg text.mut{fill:var(--muted)}
 svg .ink{stroke:var(--ink)}svg text.ink,svg .ink.fill{fill:var(--ink)}
 svg .spring{fill:none;stroke:var(--signal);stroke-width:2.2;stroke-linejoin:round}
 svg .spring.heavy{stroke-width:4}
-svg .blk{fill:var(--panel);stroke:var(--ink);stroke-width:2}
+svg .blk{scroll-margin-top:200px;fill:var(--panel);stroke:var(--ink);stroke-width:2}
 svg .bob{fill:var(--signal);stroke:var(--ink);stroke-width:1.5}
 svg .water{fill:var(--signal-soft)}
 /* exemplos e exercícios */
