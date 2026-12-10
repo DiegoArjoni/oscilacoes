@@ -4,6 +4,7 @@
 const fs = require('fs'), path = require('path');
 let katex; try { katex = require('katex'); } catch (e) { katex = require('/opt/npm-tools/node_modules/katex'); }
 const { FIG } = require('./lib/figs.js');
+require('./lib/figs_lab.js');
 const C = require('./lib/course.js');
 const PUB = !!process.env.PUBLIC;
 const A = require('./lib/ativ.js');
@@ -60,7 +61,7 @@ function page({ title, search, headTitle, sub, tabs, gotoCur, body, raw }) {
     .replace('{{HEAD}}', esc(headTitle)).replace('{{SUB}}', esc(sub)).replace('{{GOTO}}', gotoOptions(gotoCur))
     .replace('{{TABS}}', tabs || '');
   if (!tabs) head = head.replace('<div class="bar-in">', '<div class="bar-in notabs">');
-  const tail = R('lib/tail.html').replace('/*HELPERS*/', R('lib/helpers.js')).replace('/*SIMS_OLD*/', R('lib/sims_old.js') + '\n' + R('lib/sims_new.js'));
+  const tail = R('lib/tail.html').replace('/*HELPERS*/', R('lib/helpers.js')).replace('/*SIMS_OLD*/', R('lib/sims_old.js') + '\n' + R('lib/sims_new.js') + '\n' + R('lib/sims_lab.js'));
   const foot = `<footer class="sitefoot no-print"><div class="wrap"><span>${C.head} · Instituto Mauá de Tecnologia · 2027</span><span><a href="busca.html">Buscar no curso</a> · <a href="novidades.html">Versão ${VER}</a></span></div></footer>`;
   return head + math(figs(body.replace('<main>', '<main id="main">'))) + (raw || '') + foot + tail;
 }
@@ -206,7 +207,7 @@ for (const w of W) {
   if (!ex(f)) { console.log('sem lab:', w.n); continue; }
   const prev = w.n > 1 ? { href: `lab${pad(w.n - 1)}.html`, t: `Lab ${w.n - 1} · ${W[w.n - 2].lab.titulo}` } : null;
   const next = w.n < W.length ? { href: `lab${pad(w.n + 1)}.html`, t: `Lab ${w.n + 1} · ${W[w.n].lab.titulo}` } : null;
-  let kl = 0; const labHtml = R(f).replace(/<section class="blk([^"]*)">/g, (m, c) => `<section class="blk${c}" id="s-${++kl}">`).replace('</header>', '</header>' + evBox(EVLAB(w)));
+  let kl = 0; const labHtml = R(f).replace(/<section class="blk([^"]*)">/g, (m, c) => `<section class="blk${c}" id="s-${++kl}">`).replace('</header>', '</header>' + evBox(EVLAB(w)) + `<section class="blk"><h2><small>Antes de ir ao laboratório</small>O que você vai montar e medir</h2><figure><!--fig:lab${pad(w.n)}--><figcaption>Esquema da montagem.</figcaption></figure><div class="sim no-print" data-sim="lab${pad(w.n)}"></div><p class="note no-print">O simulador gera dados parecidos com os do experimento, com ruído e parâmetros sorteados a cada visita. Use-o para planejar as medidas e treinar a análise; ele não substitui a medida real.</p></section>`);
   for (const m of labHtml.matchAll(/<section class="blk[^"]*" id="(s-\d+)">\s*<h2>([\s\S]*?)<\/h2>([\s\S]*?)<\/section>/g))
     SIDX.push({ t: txt(m[2].replace(/<small>[\s\S]*?<\/small>/, '')), p: `Lab ${w.n} · ${w.lab.titulo}`, u: `lab${pad(w.n)}.html?s=${m[1]}`, x: txt(m[3]).slice(0, 1500) });
   const body = `<main><div class="wrap">

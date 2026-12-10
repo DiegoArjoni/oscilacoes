@@ -6,9 +6,12 @@ Versões novas ficam em teste numa pasta própria até serem aprovadas.
 | Versão | Situação | Endereço | Commit |
 |---|---|---|---|
 | 1.0 | em uso pelos alunos | `/` (raiz) | `a8874f5` |
-| 2.0 | em teste | `/v2/` | este commit |
+| 2.x | em teste | `/v2/` | último commit |
 
 Para promover a v2: copiar o conteúdo de `v2/` para a raiz (e, se quiser manter a anterior acessível, mover a raiz atual para `v1/`).
+
+## 2.1 · dezembro de 2026
+Cada laboratório ganhou o esquema da montagem e um simulador do experimento (dados com ruído, tabela de pontos e os gráficos de ajuste do relatório). Correção na questão 2 do Lab 3.
 
 ## 2.0 · dezembro de 2026
 Revisão didática, de conteúdo e do site. Detalhes em `v2/novidades.html`.

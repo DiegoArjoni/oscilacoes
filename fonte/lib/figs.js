@@ -265,7 +265,7 @@ FIG.scotch = () => {
 };
 FIG.n_a1_graf = () => plot({ w: 600, h: 240, x: [0, 1.6, 0.2], y: [-3.5, 3.5, 1], xl: 't (s)', yl: 'x (cm)', aria: 'x(t) com amplitude 3 cm, período 0,8 s e x(0) negativo descendo', curves: [{ f: t => 3 * Math.sin(TAU / 0.8 * t + Math.PI + Math.PI / 6), cls: 'c1' }], dots: [{ x: 0, y: -1.5, cls: 'c3' }] });
 
-module.exports = { FIG, plot };
+module.exports = { FIG, plot, spring, hatchH, hatchV, arrowDefs };
 
 // ======== figuras das aulas 3 a 15 ========
 const M_ = (r, z) => 1 / Math.sqrt((1 - r * r) ** 2 + (2 * z * r) ** 2);
