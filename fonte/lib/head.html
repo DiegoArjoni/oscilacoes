@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("oo-tema");if(t&&t!=="auto")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+
 <title>{{TITLE}}</title>
 <meta name="claude:search" content="{{SEARCH}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -102,13 +104,14 @@ a{color:var(--signal)}
 .deep>h2 small::after{content:" · aprofundamento";color:var(--violet)}
 @media print{.ct .opts button{border:none;padding:2px 0;background:none}.donebar,.sitefoot,.skip{display:none!important}}
 </style>
+<style>/*THEMES*/</style>
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
 <header class="bar"><div class="bar-in">
   <div class="topnav">
     <a class="home" href="index.html">← Início</a>
-    <nav class="links" aria-label="Navegação do curso"><a href="index.html#semanas">Semanas</a><a href="projeto.html">Projeto</a><a href="exercicios.html">Exercícios</a><a href="busca.html">Buscar</a>
+    <nav class="links" aria-label="Navegação do curso"><a href="index.html#semanas">Semanas</a><a href="projeto.html">Projeto</a><a href="exercicios.html">Exercícios</a><a href="busca.html">Buscar</a><span class="theme-slot"></span>
       <label class="goto"><span class="sr">Ir para</span><select id="goto" aria-label="Ir para outra página do curso">{{GOTO}}</select></label></nav>
   </div>
   <div class="idt"><b>{{HEAD}}</b><span>{{SUB}}</span></div>

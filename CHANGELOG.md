@@ -10,6 +10,9 @@ Versões novas ficam em teste numa pasta própria até serem aprovadas.
 
 Para promover a v2: copiar o conteúdo de `v2/` para a raiz (e, se quiser manter a anterior acessível, mover a raiz atual para `v1/`).
 
+## 2.2 · dezembro de 2026
+Seletor de temas em todas as páginas (14 temas, escolha guardada no navegador; slides e apostila ficam no padrão claro).
+
 ## 2.1 · dezembro de 2026
 Cada laboratório ganhou o esquema da montagem e um simulador do experimento (dados com ruído, tabela de pontos e os gráficos de ajuste do relatório). Correção na questão 2 do Lab 3.
 

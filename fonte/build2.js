@@ -63,7 +63,7 @@ function page({ title, search, headTitle, sub, tabs, gotoCur, body, raw }) {
   if (!tabs) head = head.replace('<div class="bar-in">', '<div class="bar-in notabs">');
   const tail = R('lib/tail.html').replace('/*HELPERS*/', R('lib/helpers.js')).replace('/*SIMS_OLD*/', R('lib/sims_old.js') + '\n' + R('lib/sims_new.js') + '\n' + R('lib/sims_lab.js'));
   const foot = `<footer class="sitefoot no-print"><div class="wrap"><span>${C.head} · Instituto Mauá de Tecnologia · 2027</span><span><a href="busca.html">Buscar no curso</a> · <a href="novidades.html">Versão ${VER}</a></span></div></footer>`;
-  return head + math(figs(body.replace('<main>', '<main id="main">'))) + (raw || '') + foot + tail;
+  return head.replace('/*THEMES*/', R('lib/themes.css')) + math(figs(body.replace('<main>', '<main id="main">'))) + (raw || '') + foot + `<script>${R('lib/themes.js')}</script>` + tail;
 }
 const TABS = `<nav class="tabs" aria-label="Partes do kit"><a href="#conteudo"><i>1</i>Conteúdo</a><a href="#apostila"><i>2</i>Apostila A4</a><a href="#slides"><i>3</i>Slides</a><a href="#exercicios"><i>4</i>Exercícios</a></nav>`;
 
@@ -262,7 +262,7 @@ if (ex('lib/revisao.html')) fs.writeFileSync(path.join(OUT, 'revisao.html'), pag
 <a class="it lab" href="lab${pad(w.n)}.html"><small>${w.lab.projeto ? 'Laboratório · projeto' : 'Laboratório'}</small><b>${esc(w.lab.titulo)}</b><span>${esc(w.lab.resumo)}</span></a></div>`;
     for (const p of C.provas.filter(p => p.apos === w.n)) rows += `<div class="prova"><b>${p.nome}</b> · ${p.datas} · ${esc(p.txt)}</div>`;
   }
-  const tpl = R('lib/index_tpl.html').replace('{{SEMANAS}}', rows).replace(/\{\{VER\}\}/g, VER);
+  const tpl = R('lib/index_tpl.html').replace('{{SEMANAS}}', rows).replace(/\{\{VER\}\}/g, VER).replace('/*THEMES*/', R('lib/themes.css')).replace('/*THEMESJS*/', R('lib/themes.js'));
   fs.writeFileSync(path.join(OUT, 'index.html'), tpl);
 }
 console.log('ok →', OUT);

@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("oo-tema");if(t&&t!=="auto")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+
 <title>Aula 12 · Ondas mecânicas</title>
 <meta name="claude:search" content="Kit da aula 12 de Oscilações e Ondas Mecânicas: Ondas progressivas, velocidade, energia, superposição e ondas estacionárias. Traz conteúdo com simuladores, apostila A4, slides e exercícios com resposta e resolução, como uma apostila interativa de engenharia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -102,13 +104,76 @@ a{color:var(--signal)}
 .deep>h2 small::after{content:" · aprofundamento";color:var(--violet)}
 @media print{.ct .opts button{border:none;padding:2px 0;background:none}.donebar,.sitefoot,.skip{display:none!important}}
 </style>
+<style>/* ===== temas (v2.2) · data-theme no <html>; sem atributo = padrão seguindo o sistema ===== */
+:root{--f-display:"Archivo","Helvetica Neue",Arial,sans-serif;--f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--night:#13202A;--night-ink:#FFFFFF;--night-muted:#B9C6CF;--night-accent:#72A6FF;--night-accent2:#F0A43A;--night-line:rgba(255,255,255,.3);--night-btn:#1D5BD6;--night-btn-ink:#FFFFFF;--deco:none;--deco-size:auto}
+:root[data-theme]{--fd:var(--f-display);--fb:var(--f-body);--fm:var(--f-mono)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+/* claros */
+:root[data-theme=minimal]{color-scheme:light;--paper:#FFFFFF;--panel:#FFFFFF;--ink:#141414;--muted:#6B6B6B;--grid:transparent;--line:#E4E4E4;--signal:#2F55D4;--signal-soft:rgba(47,85,212,.08);--excite:#B86E00;--excite-soft:rgba(184,110,0,.10);--good:#2E7D45;--crit:#C93A31;--crit-soft:rgba(201,58,49,.08);--violet:#6E48C4;
+  --f-display:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--f-body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--night:#141414;--night-accent:#9BB3FF;--night-btn:#2F55D4}
+:root[data-theme=papel]{color-scheme:light;--paper:#F4EEDF;--panel:#FBF7EC;--ink:#2B2118;--muted:#6E5E4C;--grid:#EAE1CB;--line:#D6C8A8;--signal:#1F5C99;--signal-soft:rgba(31,92,153,.10);--excite:#A9561B;--excite-soft:rgba(169,86,27,.12);--good:#3D7A3A;--crit:#A7322A;--crit-soft:rgba(167,50,42,.10);--violet:#6D4C9F;
+  --f-display:"Source Serif 4",Georgia,serif;--f-body:"Source Serif 4",Georgia,serif;--night:#3B2E22;--night-muted:#D9CDB6;--night-accent:#E8C27A;--night-accent2:#F3A36B;--night-btn:#A9561B}
+:root[data-theme=floral]{color-scheme:light;--paper:#FBF2F1;--panel:#FFFFFF;--ink:#3A2430;--muted:#8A6672;--grid:transparent;--line:#EBCFD4;--signal:#C2477A;--signal-soft:rgba(194,71,122,.10);--excite:#C77A1E;--excite-soft:rgba(199,122,30,.12);--good:#4F8A5B;--crit:#B3262E;--crit-soft:rgba(179,38,46,.09);--violet:#8C5BB5;
+  --f-display:"Source Serif 4",Georgia,serif;--night:#5A2D45;--night-muted:#F1D5DF;--night-accent:#FFB3CF;--night-accent2:#FFD38A;--night-btn:#C2477A;
+  --deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg opacity='.16'%3E%3Cg transform='translate(36 40)'%3E%3Cg fill='%23E68AA8'%3E%3Ccircle cx='0' cy='-9' r='7'/%3E%3Ccircle cx='8.6' cy='-2.8' r='7'/%3E%3Ccircle cx='5.3' cy='7.3' r='7'/%3E%3Ccircle cx='-5.3' cy='7.3' r='7'/%3E%3Ccircle cx='-8.6' cy='-2.8' r='7'/%3E%3C/g%3E%3Ccircle r='4' fill='%23E8B04A'/%3E%3Cpath d='M10 14 q14 6 22 -2 q-12 -6 -22 2z' fill='%238DB38F'/%3E%3C/g%3E%3Cg transform='translate(116 112) rotate(30) scale(.7)'%3E%3Cg fill='%23C9A0D9'%3E%3Ccircle cx='0' cy='-9' r='7'/%3E%3Ccircle cx='8.6' cy='-2.8' r='7'/%3E%3Ccircle cx='5.3' cy='7.3' r='7'/%3E%3Ccircle cx='-5.3' cy='7.3' r='7'/%3E%3Ccircle cx='-8.6' cy='-2.8' r='7'/%3E%3C/g%3E%3Ccircle r='4' fill='%23E8B04A'/%3E%3C/g%3E%3Ccircle cx='120' cy='34' r='2.5' fill='%23E68AA8'/%3E%3Ccircle cx='30' cy='128' r='2' fill='%238DB38F'/%3E%3C/g%3E%3C/svg%3E");--deco-size:160px 160px}
+:root[data-theme=oceano]{color-scheme:light;--paper:#EEF6F7;--panel:#FFFFFF;--ink:#0F2A33;--muted:#4E6C75;--grid:#DCEBEE;--line:#B9D3D9;--signal:#0E7C86;--signal-soft:rgba(14,124,134,.10);--excite:#D0692E;--excite-soft:rgba(208,105,46,.12);--good:#2C8A57;--crit:#C23B3B;--crit-soft:rgba(194,59,59,.09);--violet:#5B5FC7;
+  --night:#0C3B47;--night-muted:#BFDDE3;--night-accent:#6FE0E8;--night-accent2:#FFB27A;--night-btn:#0E7C86}
+
+/* escuros */
+:root[data-theme=minimal-escuro]{color-scheme:dark;--paper:#0B0B0B;--panel:#131313;--ink:#EDEDED;--muted:#9A9A9A;--grid:transparent;--line:#2A2A2A;--signal:#8FB0FF;--signal-soft:rgba(143,176,255,.12);--excite:#F2B35A;--excite-soft:rgba(242,179,90,.14);--good:#6FD39A;--crit:#FF7A70;--crit-soft:rgba(255,122,112,.12);--violet:#C2A6FF;
+  --f-display:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--f-body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--night:#000000;--night-btn:#2F55D4}
+:root[data-theme=meia-noite]{color-scheme:dark;--paper:#0B1026;--panel:#121936;--ink:#E6E9FF;--muted:#9AA3D1;--grid:#151D3F;--line:#2A3366;--signal:#8AA8FF;--signal-soft:rgba(138,168,255,.13);--excite:#FFB86B;--excite-soft:rgba(255,184,107,.14);--good:#6EE7B7;--crit:#FF7A8A;--crit-soft:rgba(255,122,138,.12);--violet:#C4A7FF;
+  --night:#060A1C;--night-accent:#8AA8FF;--night-accent2:#FFB86B;--night-btn:#4F6BED}
+:root[data-theme=grafite]{color-scheme:dark;--paper:#1C1C1E;--panel:#262628;--ink:#E8E8E8;--muted:#A0A0A5;--grid:#232325;--line:#3A3A3D;--signal:#7FB2FF;--signal-soft:rgba(127,178,255,.12);--excite:#FFB55A;--excite-soft:rgba(255,181,90,.14);--good:#63D28F;--crit:#FF6B60;--crit-soft:rgba(255,107,96,.12);--violet:#BFA2FF;
+  --night:#111112;--night-btn:#3A6FD8}
+:root[data-theme=jardim]{color-scheme:dark;--paper:#1A1218;--panel:#241A22;--ink:#F3E6EC;--muted:#B89AA8;--grid:transparent;--line:#3D2C38;--signal:#F08DB4;--signal-soft:rgba(240,141,180,.13);--excite:#F2B866;--excite-soft:rgba(242,184,102,.14);--good:#8CCB98;--crit:#FF7B7B;--crit-soft:rgba(255,123,123,.12);--violet:#C9A2F0;
+  --f-display:"Source Serif 4",Georgia,serif;--night:#2A1724;--night-muted:#E2C7D3;--night-accent:#F08DB4;--night-accent2:#F2B866;--night-btn:#B8456F;
+  --deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg opacity='.13'%3E%3Cg transform='translate(36 40)'%3E%3Cg fill='%23F08DB4'%3E%3Ccircle cx='0' cy='-9' r='7'/%3E%3Ccircle cx='8.6' cy='-2.8' r='7'/%3E%3Ccircle cx='5.3' cy='7.3' r='7'/%3E%3Ccircle cx='-5.3' cy='7.3' r='7'/%3E%3Ccircle cx='-8.6' cy='-2.8' r='7'/%3E%3C/g%3E%3Ccircle r='4' fill='%23F2B866'/%3E%3Cpath d='M10 14 q14 6 22 -2 q-12 -6 -22 2z' fill='%238CCB98'/%3E%3C/g%3E%3Cg transform='translate(116 112) rotate(30) scale(.7)'%3E%3Cg fill='%23C9A2F0'%3E%3Ccircle cx='0' cy='-9' r='7'/%3E%3Ccircle cx='8.6' cy='-2.8' r='7'/%3E%3Ccircle cx='5.3' cy='7.3' r='7'/%3E%3Ccircle cx='-5.3' cy='7.3' r='7'/%3E%3Ccircle cx='-8.6' cy='-2.8' r='7'/%3E%3C/g%3E%3Ccircle r='4' fill='%23F2B866'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");--deco-size:160px 160px}
+:root[data-theme=terminal]{color-scheme:dark;--paper:#0A0F0A;--panel:#0F160F;--ink:#B8F5B8;--muted:#6FAE6F;--grid:#0F1A0F;--line:#3A6A3A;--signal:#39FF88;--signal-soft:rgba(57,255,136,.10);--excite:#FFD84A;--excite-soft:rgba(255,216,74,.12);--good:#7CFFB2;--crit:#FF5F56;--crit-soft:rgba(255,95,86,.12);--violet:#8EC9FF;
+  --f-display:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--f-body:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--night:#050805;--night-ink:#B8F5B8;--night-muted:#6FAE6F;--night-accent:#39FF88;--night-accent2:#FFD84A;--night-btn:#1E7A45;--night-btn-ink:#EFFFF2}
+
+/* especiais */
+:root[data-theme=planta]{color-scheme:dark;--paper:#0F3D6E;--panel:#134A82;--ink:#FFFFFF;--muted:#BFD6EE;--grid:#245689;--line:#4F7FB0;--signal:#9FE1FF;--signal-soft:rgba(159,225,255,.14);--excite:#FFD27A;--excite-soft:rgba(255,210,122,.16);--good:#A6F0B5;--crit:#FF9C9C;--crit-soft:rgba(255,156,156,.14);--violet:#E0C2FF;
+  --f-display:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--night:#0A2D52;--night-accent:#9FE1FF;--night-accent2:#FFD27A;--night-btn:#2E7BC4}
+:root[data-theme=contraste]{color-scheme:dark;--paper:#000000;--panel:#000000;--ink:#FFFFFF;--muted:#E6E6E6;--grid:transparent;--line:#FFFFFF;--signal:#FFE600;--signal-soft:rgba(255,230,0,.18);--excite:#00E5FF;--excite-soft:rgba(0,229,255,.18);--good:#4DFF88;--crit:#FF5C5C;--crit-soft:rgba(255,92,92,.2);--violet:#FF8CFF;
+  --night:#000000;--night-muted:#FFFFFF;--night-accent:#FFE600;--night-accent2:#00E5FF;--night-line:#FFFFFF;--night-btn:#FFE600;--night-btn-ink:#000000}
+:root[data-theme=contraste] a{text-decoration:underline!important}
+:root[data-theme=contraste] :focus-visible{outline:3px solid #FFE600!important}
+
+/* decoração (tema floral) sobre o fundo */
+:root[data-theme=floral] body,:root[data-theme=jardim] body{background-image:var(--deco)!important;background-size:var(--deco-size)!important}
+
+/* slides e apostila ficam sempre no visual padrão claro (projeção e impressão) */
+.slide,.sheet{color-scheme:light;--paper:#F3F5F6;--panel:#FFFFFF;--ink:#13202A;--muted:#55636E;--grid:#E1E7EB;--line:#C6D0D7;--signal:#1D5BD6;--signal-soft:rgba(29,91,214,.10);--excite:#B86A00;--excite-soft:rgba(199,119,0,.13);--good:#1F7F48;--crit:#C2362F;--crit-soft:rgba(194,54,47,.10);--violet:#7A4CC2;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;--f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+
+/* seletor */
+.theme-slot{display:inline-flex}
+.themebtn{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:14px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;min-height:34px}
+.themebtn:hover{border-color:var(--signal)}
+.themebtn .sw{width:14px;height:14px;border-radius:50%;background:conic-gradient(var(--signal) 0 33%,var(--excite) 0 66%,var(--paper) 0);border:1px solid var(--line)}
+.themepop{position:fixed;z-index:100;width:min(360px,calc(100vw - 24px));max-height:min(70vh,560px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.28);padding:12px;font-family:var(--f-body,system-ui)}
+.themepop[hidden]{display:none}
+.themepop h4{margin:10px 4px 6px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-family:var(--f-mono,monospace)}
+.themepop h4:first-child{margin-top:2px}
+.themepop button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-size:14.5px;padding:8px 10px;border-radius:8px;border:1px solid transparent;background:none;color:inherit;cursor:pointer}
+.themepop button:hover{border-color:var(--line)}
+.themepop button[aria-checked=true]{border-color:var(--signal);background:var(--signal-soft)}
+.themepop .dots{display:inline-flex;flex:none;border-radius:6px;overflow:hidden;border:1px solid rgba(128,128,128,.35)}
+.themepop .dots i{width:14px;height:22px}
+.themepop small{display:block;color:var(--muted);font-size:12px}
+.themefloat{position:fixed;right:14px;bottom:14px;z-index:90}
+@media print{.theme-slot,.themepop,.themefloat{display:none!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
 <header class="bar"><div class="bar-in">
   <div class="topnav">
     <a class="home" href="index.html">← Início</a>
-    <nav class="links" aria-label="Navegação do curso"><a href="index.html#semanas">Semanas</a><a href="projeto.html">Projeto</a><a href="exercicios.html">Exercícios</a><a href="busca.html">Buscar</a>
+    <nav class="links" aria-label="Navegação do curso"><a href="index.html#semanas">Semanas</a><a href="projeto.html">Projeto</a><a href="exercicios.html">Exercícios</a><a href="busca.html">Buscar</a><span class="theme-slot"></span>
       <label class="goto"><span class="sr">Ir para</span><select id="goto" aria-label="Ir para outra página do curso"><option value="">Ir para…</option><option value="index.html">Página inicial</option><optgroup label="Teoria"><option value="aula01.html">Aula 1 · Apresentação e movimento periódico</option><option value="aula02.html">Aula 2 · MHS: massa-mola e condições iniciais</option><option value="aula03.html">Aula 3 · Energia e frequência natural de estruturas e máquinas</option><option value="aula04.html">Aula 4 · Oscilações amortecidas</option><option value="aula05.html">Aula 5 · Oscilações amortecidas: identificação dos parâmetros</option><option value="aula06.html">Aula 6 · Exercícios de MHS e oscilações amortecidas</option><option value="aula07.html">Aula 7 · Oscilações forçadas</option><option value="aula08.html">Aula 8 · Oscilações forçadas e ressonância</option><option value="aula09.html">Aula 9 · Exercícios de oscilações forçadas</option><option value="aula10.html">Aula 10 · Transmissibilidade, isolamento e desbalanceamento</option><option value="aula11.html">Aula 11 · Excitação impulsiva</option><option value="aula12.html" selected>Aula 12 · Ondas mecânicas</option><option value="aula13.html">Aula 13 · Exercícios integradores</option><option value="aula14.html">Aula 14 · Revisão para a P2</option><option value="aula15.html">Aula 15 · Exercícios de revisão e dúvidas</option></optgroup><optgroup label="Laboratório"><option value="lab01.html">Lab 1 · Medição de períodos e incertezas</option><option value="lab02.html">Lab 2 · Constante elástica: método estático e dinâmico</option><option value="lab03.html">Lab 3 · Rigidez equivalente e frequência natural de uma estrutura</option><option value="lab04.html">Lab 4 · Projeto: lançamento e definição dos temas</option><option value="lab05.html">Lab 5 · Oscilações amortecidas: medindo o amortecimento</option><option value="lab06.html">Lab 6 · Oscilações amortecidas: comparação e modelo numérico</option><option value="lab07.html">Lab 7 · Projeto: modelo de um grau de liberdade</option><option value="lab08.html">Lab 8 · Oscilador forçado: curva de ressonância</option><option value="lab09.html">Lab 9 · Oscilador forçado: fase e amortecimento</option><option value="lab10.html">Lab 10 · Projeto: ensaio na mesa vibratória</option><option value="lab11.html">Lab 11 · Excitação impulsiva: ensaio de impacto</option><option value="lab12.html">Lab 12 · Ondas estacionárias numa corda</option><option value="lab13.html">Lab 13 · Projeto: estabilização e ensaio final</option><option value="lab14.html">Lab 14 · Projeto: apresentação e arguição</option><option value="lab15.html">Lab 15 · Atividades práticas complementares</option></optgroup><optgroup label="Outros"><option value="projeto.html">Projeto semestral</option><option value="exercicios.html">Todos os exercícios</option></optgroup></select></label></nav>
   </div>
   <div class="idt"><b>Aula 12 · Ondas mecânicas</b><span>Semana 12 · 10 a 15/05 · Ondas mecânicas</span></div>
@@ -679,7 +744,38 @@ a.btn.primary{background:var(--signal);color:var(--panel);border-color:var(--sig
 <div class="resp"><b class="t">Resposta</b><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msup><mrow><mo fence="true">(</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><msub><mi>v</mi><mn>2</mn></msub><mo>−</mo><msub><mi>v</mi><mn>1</mn></msub></mrow><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><msub><mi>v</mi><mn>2</mn></msub></mrow></mfrac></mstyle><mo fence="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">r = \left(\dfrac{v_2 - v_1}{v_1 + v_2}\right)^2</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mn>4</mn><msub><mi>v</mi><mn>1</mn></msub><msub><mi>v</mi><mn>2</mn></msub></mrow><mrow><mo stretchy="false">(</mo><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><msub><mi>v</mi><mn>2</mn></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">t = \dfrac{4v_1v_2}{(v_1 + v_2)^2}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>+</mo><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r + t = 1</annotation></semantics></math></span></p></div>
 <div class="sol"><b class="t">Resolução</b><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>μ</mi><msup><mi>ω</mi><mn>2</mn></msup><msup><mi>A</mi><mn>2</mn></msup><mi>v</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">(</mo><mi>T</mi><mi mathvariant="normal">/</mi><mi>v</mi><mo stretchy="false">)</mo><msup><mi>ω</mi><mn>2</mn></msup><msup><mi>A</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">P = \tfrac12\mu\omega^2A^2v = \tfrac12(T/v)\omega^2A^2</annotation></semantics></math></span>. Refletida: mesma corda, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msup><mi>ρ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">r = \rho^2</annotation></semantics></math></span>. Transmitida: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>v</mi><mn>1</mn></msub><mi mathvariant="normal">/</mi><msub><mi>v</mi><mn>2</mn></msub><mo stretchy="false">)</mo><msup><mi>τ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">t = (v_1/v_2)\tau^2</annotation></semantics></math></span>. A soma dá 1: a energia que chega à junção é toda refletida ou transmitida (a junção não armazena nem dissipa energia).</p></div>
 </article></div><p class="no-print"><a href="exercicios.html?aula=12">Ver todos os exercícios do curso →</a></p></div></section>
-</main><footer class="sitefoot no-print"><div class="wrap"><span>Oscilações e Ondas Mecânicas · Instituto Mauá de Tecnologia · 2027</span><span><a href="busca.html">Buscar no curso</a> · <a href="novidades.html">Versão 2.1</a></span></div></footer><style>
+</main><footer class="sitefoot no-print"><div class="wrap"><span>Oscilações e Ondas Mecânicas · Instituto Mauá de Tecnologia · 2027</span><span><a href="busca.html">Buscar no curso</a> · <a href="novidades.html">Versão 2.2</a></span></div></footer><script>/* ===== seletor de temas (v2.2) ===== */
+(function(){
+  const KEY='oo-tema';
+  const T=[
+    ['Padrão',[['auto','Padrão automático','segue o claro/escuro do sistema',['#F3F5F6','#1D5BD6','#0E151B']],['light','Padrão claro','papel milimetrado',['#F3F5F6','#1D5BD6','#B86A00']],['dark','Padrão escuro','papel milimetrado à noite',['#0E151B','#72A6FF','#F0A43A']]]],
+    ['Claros',[['minimal','Minimalista claro','branco, sem grade, fonte do sistema',['#FFFFFF','#141414','#2F55D4']],['papel','Papel','tons de livro, fonte serifada para leitura longa',['#F4EEDF','#1F5C99','#A9561B']],['floral','Floral','rosa, sálvia e flores no fundo',['#FBF2F1','#C2477A','#4F8A5B']],['oceano','Oceano','azul-petróleo e coral',['#EEF6F7','#0E7C86','#D0692E']]]],
+    ['Escuros',[['minimal-escuro','Minimalista escuro','preto, sem grade',['#0B0B0B','#EDEDED','#8FB0FF']],['meia-noite','Meia-noite','azul profundo',['#0B1026','#8AA8FF','#FFB86B']],['grafite','Grafite','cinza neutro',['#1C1C1E','#7FB2FF','#FFB55A']],['jardim','Jardim noturno','floral escuro',['#1A1218','#F08DB4','#8CCB98']],['terminal','Terminal','verde sobre preto, tudo monoespaçado',['#0A0F0A','#39FF88','#FFD84A']]]],
+    ['Especiais',[['planta','Planta técnica','azul de desenho técnico',['#0F3D6E','#FFFFFF','#9FE1FF']],['contraste','Alto contraste','máxima legibilidade',['#000000','#FFFFFF','#FFE600']]]]
+  ];
+  const get=()=>{ try{ return localStorage.getItem(KEY)||'auto'; }catch(e){ return 'auto'; } };
+  const apply=t=>{ const r=document.documentElement; if(!t||t==='auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme',t); try{ localStorage.setItem(KEY,t||'auto'); }catch(e){} };
+  const nameOf=t=>{ for(const g of T) for(const x of g[1]) if(x[0]===t) return x[1]; return 'Padrão automático'; };
+  const pop=document.createElement('div'); pop.className='themepop'; pop.hidden=true; pop.setAttribute('role','dialog'); pop.setAttribute('aria-label','Escolher tema');
+  pop.innerHTML=T.map(([g,list])=>'<h4>'+g+'</h4><div role="radiogroup" aria-label="'+g+'">'+list.map(([id,n,d,c])=>'<button type="button" role="radio" data-t="'+id+'"><span class="dots">'+c.map(x=>'<i style="background:'+x+'"></i>').join('')+'</span><span><b>'+n+'</b><small>'+d+'</small></span></button>').join('')+'</div>').join('');
+  document.body.appendChild(pop);
+  const btns=[];
+  const sync=()=>{ const t=get(); pop.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-checked',b.dataset.t===t)); btns.forEach(b=>{ b.querySelector('.nm').textContent='Tema: '+nameOf(t); }); };
+  let opener=null;
+  const close=()=>{ pop.hidden=true; if(opener){ opener.setAttribute('aria-expanded','false'); opener.focus(); opener=null; } };
+  const open=b=>{ opener=b; pop.hidden=false; b.setAttribute('aria-expanded','true'); const r=b.getBoundingClientRect(); const w=pop.offsetWidth, h=pop.offsetHeight;
+    let left=Math.min(Math.max(12,r.right-w),innerWidth-w-12), top=r.bottom+8; if(top+h>innerHeight-12) top=Math.max(12,r.top-h-8); pop.style.left=left+'px'; pop.style.top=top+'px';
+    (pop.querySelector('[aria-checked=true]')||pop.querySelector('button')).focus(); };
+  pop.addEventListener('click',e=>{ const b=e.target.closest('[data-t]'); if(!b) return; apply(b.dataset.t); sync(); close(); });
+  pop.addEventListener('keydown',e=>{ if(e.key==='Escape'){ e.preventDefault(); close(); return; } if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); const all=[...pop.querySelectorAll('[data-t]')]; const i=all.indexOf(document.activeElement); all[(i+(e.key==='ArrowDown'?1:-1)+all.length)%all.length].focus(); } });
+  document.addEventListener('click',e=>{ if(!pop.hidden&&!pop.contains(e.target)&&!btns.some(b=>b.contains(e.target))) close(); });
+  window.addEventListener('resize',()=>{ if(!pop.hidden) close(); });
+  const make=(slot,cls)=>{ const b=document.createElement('button'); b.type='button'; b.className='themebtn'+(cls?' '+cls:''); b.setAttribute('aria-haspopup','dialog'); b.setAttribute('aria-expanded','false'); b.innerHTML='<span class="sw" aria-hidden="true"></span><span class="nm"></span>'; b.addEventListener('click',()=>pop.hidden?open(b):close()); slot.appendChild(b); btns.push(b); };
+  const slots=document.querySelectorAll('.theme-slot'); if(slots.length) slots.forEach(s=>make(s)); else { const d=document.createElement('div'); d.className='themefloat'; document.body.appendChild(d); make(d); }
+  window.addEventListener('storage',e=>{ if(e.key===KEY){ apply(e.newValue); sync(); } });
+  sync();
+})();
+</script><style>
 /* ---------- apostila A4 ---------- */
 .ap-tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:22px max(16px,3vw) 0}
 .ap-tools p{font-size:.88em;color:var(--muted);max-width:70ch}
