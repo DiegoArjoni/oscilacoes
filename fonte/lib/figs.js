@@ -158,6 +158,15 @@ FIG.xt = () => { // x(t) anotado: amplitude, período e fase inicial
     texts: [{ x: 5.15, y: -1.27, t: '● x(0) = A sen θ₀', cls: 'c3' }, { x: 5.15, y: -1.52, t: 'tracejada: mesma onda com θ₀ = 0', cls: 'mut' }] });
 };
 
+FIG.leitura_x = () => { // registro para o exemplo integrado da aula 1
+  const A = 4, T = 0.8, w = TAU / T, th = 5 * Math.PI / 6, p1 = (2.5 * Math.PI - th) / w, p2 = p1 + 2 * T;
+  return plot({ w: 600, h: 270, x: [0, 2.4, 0.2], y: [-5.5, 5.5, 1], xl: 't (s)', yl: 'x (cm)', aria: 'Registro senoidal com amplitude 4 cm, período 0,8 s, começando em 2 cm e descendo',
+    curves: [{ f: t => A * Math.sin(w * t + th), cls: 'c1' }],
+    vlines: [{ x: p1, t: (Math.round(p1 * 1000) / 1000).toString().replace('.', ','), cls: 'mut', from: 0, to: 4, ty: -1.2 }, { x: p2, t: (Math.round(p2 * 1000) / 1000).toString().replace('.', ','), cls: 'mut', from: 0, to: 4, ty: -1.2 }],
+    hlines: [{ y: 4, t: '+4', cls: 'c2' }, { y: -4, t: '−4', cls: 'c2' }],
+    dots: [{ x: 0, y: 2, cls: 'c3', t: 'x(0) = 2 cm', dx: 10, dy: -8 }, { x: p1, y: 4, cls: 'c1' }, { x: p2, y: 4, cls: 'c1' }] });
+};
+
 FIG.xva = () => plot({ w: 600, h: 260, x: [0, 2, 0.25], y: [-1.3, 1.3, 0.5], xl: 't / T', yl: '', aria: 'Posição, velocidade e aceleração no MHS',
   curves: [{ f: t => Math.sin(TAU * t), cls: 'c1' }, { f: t => Math.cos(TAU * t), cls: 'c2' }, { f: t => -Math.sin(TAU * t), cls: 'c3', dash: 1 }],
   texts: [{ x: 0.27, y: 1.12, t: 'x/A', cls: 'c1' }, { x: 0.02, y: 1.12, t: 'v/(Aω₀)', cls: 'c2' }, { x: 0.78, y: 1.12, t: 'a/(Aω₀²)', cls: 'c3' }] });
