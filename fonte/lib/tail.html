@@ -88,7 +88,11 @@
   body.print-ex .exq{break-inside:avoid;border:0;border-bottom:.6pt solid #C6D0D7;border-radius:0;padding:8pt 0;box-shadow:none}
   body.print-ex .exq .btns{display:none!important}
   body.print-ex .exq .resp,body.print-ex .exq .sol{display:none!important}
-  body.pm-resp .exq .resp,body.pm-full .exq .resp,body.pm-full .exq .sol{display:block!important}
+  body.pm-full .exq .sol{display:block!important}
+  body.print-ex.pm-enun .exans{display:none!important}
+  body.print-ex .exl .enun-priv{display:none!important}
+  body.print-ex .exsec-h{break-after:avoid}
+  body.print-ex .exans{break-before:page}
   body.print-ex .exgroup>h2{break-after:avoid}
   body.print-ex .exq[hidden],body.print-ex .exgroup[hidden]{display:none!important}
   body.print-page .wrap{padding:0;max-width:none}
@@ -137,9 +141,10 @@ document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',
 const fAula=document.getElementById('fAula'), fFonte=document.getElementById('fFonte');
 function applyFilter(){
   const a=fAula?fAula.value:'', f=fFonte?fFonte.value:'';
-  let n=0; document.querySelectorAll('.exgroup').forEach(g=>{ const showG=!a||g.dataset.aula===a; let k=0;
-    g.querySelectorAll('.exq').forEach(ex=>{ const ok=showG&&(!f||ex.dataset.fonte===f); ex.hidden=!ok; if(ok) k++; });
-    g.hidden=k===0; n+=k; });
+  let n=0; document.querySelectorAll('.exq,.ansrow').forEach(ex=>{ const ok=(!a||ex.dataset.aula===a)&&(!f||ex.dataset.fonte===f); ex.hidden=!ok; if(ok&&ex.classList.contains('exq')) n++; });
+  document.querySelectorAll('.anslist h4').forEach(h=>{ let x=h.nextElementSibling, any=false; while(x&&x.tagName!=='H4'){ if(!x.hidden) any=true; x=x.nextElementSibling; } h.hidden=!any; });
+  document.querySelectorAll('.exgroup').forEach(g=>{ g.hidden=!g.querySelector('.exq:not([hidden]),.ansrow:not([hidden])'); });
+  document.querySelectorAll('.exsec').forEach(sc=>{ sc.hidden=!sc.querySelector('.exgroup:not([hidden])'); });
   const c=document.getElementById('fCount'); if(c) c.textContent=n+' exercício'+(n===1?'':'s');
 }
 if(fAula){ fAula.addEventListener('change',applyFilter); fFonte.addEventListener('change',applyFilter);

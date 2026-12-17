@@ -99,6 +99,62 @@ ${e.sol ? `<div class="sol"><b class="t">Resolução</b>${e.sol}</div>` : ''}
 </article>`;
   }).join('\n');
 }
+
+/* ---------- v2: exercícios em seções (propostos · livros · respostas) ---------- */
+const NZPAGE = n => { const [c, k] = n.split('.').map(Number); if (c === 3) return k <= 6 ? 91 : k <= 13 ? 92 : k <= 19 ? 93 : 94; if (c === 4) return k <= 8 ? 121 : k <= 13 ? 122 : k <= 17 ? 123 : 124; if (c === 5) return k <= 2 ? 150 : k <= 8 ? 151 : 152; return null; };
+function bookOf(ref) {
+  const r = (ref || '').replace(/&amp;/g, '&'); const i = r.lastIndexOf(' · '); const b = i >= 0 ? r.slice(0, i) : r, num = i >= 0 ? r.slice(i + 3).trim() : '';
+  if (/Nussenzveig/.test(b)) return { key: 'nz', ord: 1, name: 'Nussenzveig, Curso de Física Básica, v. 2', note: 'Disponível na Minha Biblioteca.', num, page: NZPAGE(num) };
+  if (/Young/.test(b)) return { key: 'yf', ord: 2, name: 'Young & Freedman, Física II, 14ª ed.', note: '', num, page: null };
+  if (/Halliday/.test(b)) return { key: 'hr', ord: 3, name: 'Halliday & Resnick, Física, 4ª ed.', note: '', num, page: null };
+  return { key: 'outro', ord: 9, name: b, note: '', num, page: null };
+}
+const numKey = n => n.split(/[.\-]/).map(x => (+x || 0).toString().padStart(4, '0')).join('.');
+function exSections(groups, global) {
+  // groups: [{w, exs}] ; cada exercício guarda o índice original para manter os ids e os links da busca
+  const prop = [], books = {};
+  groups.forEach(({ w, exs }) => {
+    let k = 0;
+    exs.forEach((e, i) => {
+      const id = `ex-${pad(w.n)}-${i + 1}`;
+      if (e.fonte === 'livro') { const b = bookOf(e.ref); (books[b.key] = books[b.key] || { ...b, items: [] }).items.push({ w, e, id, b }); }
+      else prop.push({ w, e, id, lab: `${w.n}.${++k}` });
+    });
+  });
+  const lvl = e => { const lv = NIV[e.nivel]; return lv ? `<span class="lvl ${lv[0]}">${lv[1]}</span>` : ''; };
+  const card = it => `<article class="exq" id="${it.id}" data-aula="${it.w.n}" data-fonte="${it.e.fonte}">
+<div class="k"><b>${it.lab}</b>${it.e.fonte === 'lista' ? `<span class="src lista">${esc(it.e.ref || 'Lista da Física II')}</span>` : ''}${lvl(it.e)}${it.e.ctx ? `<span>${esc(it.e.ctx)}</span>` : ''}</div>
+<div class="enun">${it.e.enun}</div>
+<div class="btns no-print"><button type="button" data-show="resp" aria-pressed="false">Ver resposta</button>${it.e.sol ? '<button type="button" data-show="sol" aria-pressed="false">Ver resolução</button>' : ''}</div>
+<div class="resp"><b class="t">Resposta</b>${it.e.resp}</div>
+${it.e.sol ? `<div class="sol"><b class="t">Resolução</b>${it.e.sol}</div>` : ''}
+</article>`;
+  const row = it => `<article class="exq exl" id="${it.id}" data-aula="${it.w.n}" data-fonte="livro">
+<div class="k"><b>${esc(it.b.num)}</b>${it.b.page ? `<span class="pg">p. ${it.b.page}</span>` : ''}${global ? `<span class="au">aula ${it.w.n}</span>` : ''}${lvl(it.e)}${it.e.ctx ? `<span>${esc(it.e.ctx)}</span>` : ''}${it.e.sol ? '<button type="button" class="no-print" data-show="sol" aria-pressed="false">Ver resolução</button>' : ''}</div>
+${!PUB ? `<details class="enun-priv no-print"><summary>resumo do enunciado (só na sua versão)</summary>${it.e.enun}</details>` : ''}
+${it.e.sol ? `<div class="sol"><b class="t">Resolução</b>${it.e.sol}</div>` : ''}
+</article>`;
+  const bookList = Object.values(books).sort((a, b) => a.ord - b.ord);
+  bookList.forEach(b => b.items.sort((x, y) => numKey(x.b.num) < numKey(y.b.num) ? -1 : 1));
+  let h = '';
+  if (prop.length) {
+    h += `<section class="exsec" id="sec-propostos"><h2 class="exsec-h">Problemas propostos</h2><p class="note no-print">Enunciados completos, com resposta e resolução.</p>`;
+    if (global) { const byA = {}; prop.forEach(it => (byA[it.w.n] = byA[it.w.n] || []).push(it)); h += Object.keys(byA).map(n => `<div class="exgroup" data-aula="${n}"><h3>Aula ${n} · ${esc(byA[n][0].w.titulo)}</h3>${byA[n].map(card).join('\n')}</div>`).join('\n'); }
+    else h += `<div class="exgroup">${prop.map(card).join('\n')}</div>`;
+    h += `</section>`;
+  }
+  if (bookList.length) {
+    h += `<section class="exsec" id="sec-livros"><h2 class="exsec-h">Exercícios dos livros</h2><p class="note">Os enunciados estão nos livros da bibliografia${PUB ? '' : ''}. Número do exercício e página, quando conhecida.</p>`;
+    h += bookList.map(b => `<div class="exgroup exbook"><h3>${esc(b.name)}</h3>${b.note ? `<p class="note">${b.note}</p>` : ''}${b.items.map(row).join('\n')}</div>`).join('\n');
+    h += `</section>`;
+  }
+  // respostas
+  const ans = [];
+  prop.forEach(it => ans.push(`<div class="ansrow" data-aula="${it.w.n}" data-fonte="${it.e.fonte}"><b>${it.lab}</b> ${it.e.resp}</div>`));
+  const ansB = bookList.map(b => `<h4>${esc(b.name)}</h4>` + b.items.map(it => `<div class="ansrow" data-aula="${it.w.n}" data-fonte="livro"><b>${esc(it.b.num)}</b>${global ? ` <span class="au">aula ${it.w.n}</span>` : ''} ${it.e.resp}</div>`).join('')).join('');
+  if (ans.length || ansB) h += `<section class="exsec exans" id="sec-respostas"><h2 class="exsec-h">Respostas</h2><div class="exgroup anslist">${ans.length ? `<h4>Problemas propostos</h4>${ans.join('')}` : ''}${ansB}</div></section>`;
+  return h;
+}
 const PRINTBAR = `<div class="extools no-print"><div class="grp"><span class="lbl">Imprimir:</span><button type="button" data-print="enun">Só enunciados</button><button type="button" data-print="resp">Com respostas</button><button type="button" data-print="full" class="primary">Com respostas e resolução</button></div><span class="printmsg" hidden>Este visualizador não permite imprimir. Abra a página no navegador.</span></div>`;
 
 /* ---------- apostila (a partir do conteúdo) ---------- */
@@ -173,7 +229,7 @@ for (const w of W) {
   ALLEX.push({ w, exs });
   exs.forEach((e, i) => SIDX.push({ t: `Exercício ${w.n}.${i + 1}${e.ctx ? ' · ' + e.ctx : ''}`, p: `Aula ${w.n} · ${w.titulo}`, u: `exercicios.html?aula=${w.n}&s=ex-${pad(w.n)}-${i + 1}`, x: txt(enunOf(e)).slice(0, 300) }));
   const slides = (ex(`${d}/slides.html`) ? R(`${d}/slides.html`) : autoSlides(cont0, w)) + (at.ct || []).map(c => `<section class="slide"><h2><small>Pergunta para a turma</small>Teste conceitual</h2>${ctHtml([c], true)}</section>`).join('');
-  const exInt = exs.length ? `<div class="exintro"><p class="lead">Exercícios da aula ${w.n}: ${exs.length} questões, do livro-texto, das listas da Física II e inéditas. Clique em “Ver resposta” ou “Ver resolução” em cada uma, ou imprima a lista do jeito que precisar.</p></div>${PRINTBAR}<div class="exgroup">${renderEx(w.n, exs)}</div>` : '<p>Sem exercícios nesta aula.</p>';
+  const exInt = exs.length ? `<div class="exintro"><p class="lead">Exercícios da aula ${w.n}: primeiro os problemas propostos, com enunciado; depois os exercícios dos livros da bibliografia, pelo número; no fim, as respostas de todos. Imprima do jeito que precisar.</p></div>${PRINTBAR}${exSections([{ w, exs }], false)}` : '<p>Sem exercícios nesta aula.</p>';
   const apEx = exs.length ? `<section class="blk"><h2><small>Exercícios</small>Lista da aula</h2><p>Respostas no fim da apostila; resoluções na versão online.</p>${exs.map((e, i) => `<div class="ex"><div class="k"><b>${w.n}.${i + 1}</b>${e.fonte === 'novo' ? '' : `<span>${esc(e.ref)}</span>`}</div>${enunOf(e)}</div>`).join('')}</section>
 <section class="blk"><h2>Respostas</h2><div class="anslist">${exs.map((e, i) => `<p><b>${w.n}.${i + 1}</b> ${e.resp}</p>`).join('')}</div></section>` : '';
   const ap = `<div class="cover-meta"><span>${C.head}</span><span>Engenharia Civil · Engenharia Mecânica</span><span>1º semestre de 2027</span><span>Aula ${w.n}</span></div>${toPrint(contPrint)}`; // v2: apostila só com conteúdo e exemplos resolvidos; exercícios ficam na aba Exercícios
@@ -234,11 +290,11 @@ if (ex('projeto/conteudo.html')) {
 {
   const total = ALLEX.reduce((s, a) => s + a.exs.length, 0);
   const body = `<main><div class="wrap">
-<div class="exintro"><h1 style="font-size:clamp(28px,4vw,40px)">Exercícios do curso</h1><p class="lead">${total} exercícios, organizados por aula. Cada um traz o enunciado, a resposta e a resolução. Filtre e imprima só o que precisar.</p></div>
+<div class="exintro"><h1 style="font-size:clamp(28px,4vw,40px)">Exercícios do curso</h1><p class="lead">${total} exercícios em três partes: problemas propostos (com enunciado, por aula), exercícios dos livros da bibliografia (pelo número e página) e as respostas de todos. Filtre por aula e imprima só o que precisar.</p></div>
 <div class="extools no-print"><div class="grp"><label class="lbl" for="fAula">Aula</label><select id="fAula"><option value="">Todas</option>${ALLEX.map(a => `<option value="${a.w.n}">Aula ${a.w.n} · ${esc(a.w.titulo)}</option>`).join('')}</select>
 <label class="lbl" for="fFonte">Origem</label><select id="fFonte"><option value="">Todas</option><option value="novo">Inéditos</option><option value="lista">Listas da Física II</option><option value="livro">Livro-texto</option></select><span class="lbl" id="fCount"></span></div>
 <div class="grp"><span class="lbl">Imprimir:</span><button type="button" data-print="enun">Só enunciados</button><button type="button" data-print="resp">Com respostas</button><button type="button" data-print="full" class="primary">Com respostas e resolução</button></div><span class="printmsg" hidden>Este visualizador não permite imprimir. Abra a página no navegador.</span></div>
-${ALLEX.filter(a => a.exs.length).map(a => `<section class="exgroup" data-aula="${a.w.n}"><h2>Aula ${a.w.n} · ${esc(a.w.titulo)}</h2>${renderEx(a.w.n, a.exs)}</section>`).join('\n')}
+${exSections(ALLEX.filter(a => a.exs.length), true)}
 </div></main>`;
   fs.writeFileSync(path.join(OUT, 'exercicios.html'), page({
     title: 'Exercícios · Oscilações e Ondas Mecânicas', search: `Todos os exercícios de ${C.head}, por aula, com resposta e resolução, filtros por aula e origem e impressão com ou sem gabarito.`,
