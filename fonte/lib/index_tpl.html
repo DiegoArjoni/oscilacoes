@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{var t=localStorage.getItem("oo-tema");if(t&&t!=="auto")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>document.documentElement.classList.add("vis-wait");try{var t=localStorage.getItem("oo-tema");if(t&&t!=="auto")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 
 <title>Oscilações e Ondas Mecânicas</title>
 <meta name="description" content="Página inicial da disciplina Oscilações e Ondas Mecânicas (Instituto Mauá de Tecnologia, 2027): kits de aula com conteúdo, simuladores, apostila, slides e exercícios.">
@@ -30,7 +30,8 @@ p{margin:0}a{color:var(--signal)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 max(18px,3vw)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style>/*THEMES*/</style>
+<style>/*THEMES*/
+html.vis-wait main,html.vis-wait .wrap{visibility:hidden}.vis-off{opacity:.45;cursor:not-allowed}.wk a.vis-off::after{content:"em breve";display:block;font-size:12px;color:var(--muted)}</style>
 </head>
 <body>
 
@@ -226,5 +227,6 @@ if(!reduce) requestAnimationFrame(frame);
 try{ const d=JSON.parse(localStorage.getItem('oo-estudadas')||'[]'); if(d.length){ document.querySelectorAll('.wk[data-n]').forEach(w=>{ if(d.includes(+w.dataset.n)) w.classList.add('done'); }); const p=document.getElementById('prog'); p.hidden=false; p.textContent='Você marcou '+d.length+' de 15 aulas como estudadas (registro só neste navegador).'; } }catch(e){}
 </script>
 <script>/*THEMESJS*/</script>
+<script>/*VISJS*/</script>
 </body>
 </html>

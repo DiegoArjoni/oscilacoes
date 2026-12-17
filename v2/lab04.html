@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{var t=localStorage.getItem("oo-tema");if(t&&t!=="auto")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>document.documentElement.classList.add("vis-wait");try{var t=localStorage.getItem("oo-tema");if(t&&t!=="auto")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 
 <title>Lab 4 · Projeto: lançamento e definição dos temas</title>
 <meta name="claude:search" content="Roteiro de laboratório da semana 4 de Oscilações e Ondas Mecânicas: Montagem da estrutura de referência no Kit Mola e primeiras medições. Inclui objetivos, material, procedimento, tratamento de dados e questões para o relatório.">
@@ -340,6 +340,12 @@ a.btn.primary{background:var(--signal);color:var(--panel);border-color:var(--sig
 .rubric td:first-child{font-weight:600;white-space:nowrap}
 @media (max-width:600px){p>.katex,li>.katex,td>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
 .datalog{margin-top:10px}.datalog .dl-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:.9em}.datalog .dl-h button{font-size:.8em;padding:3px 10px}.datalog .tablewrap{max-height:190px;overflow:auto}.datalog td,.datalog th{font-family:var(--f-mono);font-size:.82em;padding:3px 8px}
+html.vis-wait main{visibility:hidden}
+.vis-off{opacity:.45;cursor:not-allowed}.vis-off::after{content:" · em breve";font-size:.8em}
+.vis-msg{max-width:560px;margin:60px auto;text-align:center;display:flex;flex-direction:column;gap:12px}
+.pn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}.pn-row input[type=password]{flex:1;min-width:240px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.pn-grid{display:flex;flex-direction:column;gap:6px;margin:12px 0}.pn-wk{display:grid;grid-template-columns:110px 1fr 1fr;gap:8px 16px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.pn-wk label{display:flex;gap:8px;align-items:center;font-size:.93em}@media(max-width:700px){.pn-wk{grid-template-columns:1fr}}
 .checks{list-style:none;padding-left:0}.checks>li{position:relative;padding-left:30px;margin:6px 0}.checks>li::before{content:"";position:absolute;left:0;top:.25em;width:16px;height:16px;border:2px solid var(--signal);border-radius:4px}
 </style>
 <main id="main"><div class="wrap">
@@ -1680,6 +1686,36 @@ if(goSec&&document.getElementById(goSec)){ const g=document.getElementById(goSec
 else { window.scrollTo(0,0); window.addEventListener('load',()=>window.scrollTo(0,0)); }
 requestAnimationFrame(frame);
 }
+</script>
+<script>/* ===== visibilidade das páginas (lida de visibilidade.json, editada no painel do professor) ===== */
+(function(){
+  const root=document.documentElement;
+  const pageOf=h=>{ const m=/([a-z]+\d*)\.html(?:[?#].*)?$/.exec(h||''); return m?m[1]:(h===''||/\/$/.test(h)?'index':null); };
+  const me=pageOf(location.pathname)||'index';
+  const ALWAYS={index:1,creditos:1,novidades:1,busca:1,painel:1,revisao:1};
+  const done=()=>root.classList.remove('vis-wait');
+  if(me==='painel'){ done(); return; }
+  const t=setTimeout(done,2500);
+  fetch('visibilidade.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(V=>{
+    clearTimeout(t); window.OO_VIS=V;
+    const off=p=>p&&!ALWAYS[p]&&V[p]===false;
+    if(off(me)){
+      const main=document.querySelector('main'); document.querySelectorAll('.tabs,.tab-bar,nav.tabs').forEach(e=>e.remove());
+      if(main) main.innerHTML='<div class="wrap"><div class="vis-msg"><h1>Ainda não disponível</h1><p>Esta página será liberada pelo professor ao longo do semestre.</p><p><a href="index.html">← Voltar à página inicial</a></p></div></div>';
+      document.querySelectorAll('section.tab').forEach(s=>s.remove());
+    }
+    // links para páginas ocultas
+    document.querySelectorAll('a[href]').forEach(a=>{ const p=pageOf(a.getAttribute('href')); if(off(p)){ a.classList.add('vis-off'); a.setAttribute('aria-disabled','true'); a.setAttribute('title','Ainda não disponível'); a.addEventListener('click',e=>e.preventDefault()); } });
+    document.querySelectorAll('select option[value]').forEach(o=>{ if(off(pageOf(o.value))){ o.disabled=true; o.textContent+=' (em breve)'; } });
+    // exercícios e busca: tirar o que pertence a aulas ocultas
+    const aulaOff=n=>off('aula'+String(n).padStart(2,'0'));
+    document.querySelectorAll('[data-aula]').forEach(e=>{ if(me!=='index'&&aulaOff(e.dataset.aula)) e.remove(); });
+    const fA=document.getElementById('fAula'); if(fA) [...fA.options].forEach(o=>{ if(o.value&&aulaOff(o.value)) o.remove(); });
+    if(typeof applyFilter==='function') try{ applyFilter(); }catch(e){}
+    if(Array.isArray(window.SEARCH_INDEX)){ for(let i=window.SEARCH_INDEX.length-1;i>=0;i--){ const u=window.SEARCH_INDEX[i].u||''; const p=pageOf(u.split('?')[0]); const am=/aula=(\d+)/.exec(u); if(off(p)||(am&&aulaOff(am[1]))) window.SEARCH_INDEX.splice(i,1); } const q=document.getElementById('q'); if(q&&q.value) q.dispatchEvent(new Event('input')); }
+    done();
+  });
+})();
 </script>
 </body>
 </html>

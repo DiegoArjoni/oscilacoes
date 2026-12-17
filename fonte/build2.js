@@ -63,7 +63,7 @@ function page({ title, search, headTitle, sub, tabs, gotoCur, body, raw }) {
   if (!tabs) head = head.replace('<div class="bar-in">', '<div class="bar-in notabs">');
   const tail = R('lib/tail.html').replace('/*HELPERS*/', R('lib/helpers.js')).replace('/*SIMS_OLD*/', R('lib/sims_old.js') + '\n' + R('lib/sims_new.js') + '\n' + R('lib/sims_lab.js'));
   const foot = `<footer class="sitefoot no-print"><div class="wrap"><span>${C.head} · Instituto Mauá de Tecnologia · 2027</span><span><a href="busca.html">Buscar no curso</a> · <a href="creditos.html">Créditos</a> · <a href="novidades.html">Versão ${VER}</a></span></div></footer>`;
-  return head.replace('/*THEMES*/', R('lib/themes.css')) + math(figs(body.replace('<main>', '<main id="main">'))) + (raw || '') + foot + `<script>${R('lib/themes.js')}</script>` + tail;
+  return head.replace('/*THEMES*/', R('lib/themes.css')) + math(figs(body.replace('<main>', '<main id="main">'))) + (raw || '') + foot + `<script>${R('lib/themes.js')}</script>` + tail.replace('</body>', `<script>${R('lib/visib.js')}</script>\n</body>`);
 }
 const TABS = `<nav class="tabs" aria-label="Partes do kit"><a href="#conteudo"><i>1</i>Conteúdo</a><a href="#apostila"><i>2</i>Apostila A4</a><a href="#slides"><i>3</i>Slides</a><a href="#exercicios"><i>4</i>Exercícios</a></nav>`;
 
@@ -310,6 +310,10 @@ if (ex('lib/revisao.html')) fs.writeFileSync(path.join(OUT, 'revisao.html'), pag
 
 if (ex('lib/creditos.html')) fs.writeFileSync(path.join(OUT, 'creditos.html'), page({ title: 'Créditos · Oscilações e Ondas Mecânicas', search: `Créditos e agradecimentos do material de ${C.head}.`, headTitle: 'Créditos', sub: 'Agradecimentos e referências', gotoCur: '', body: `<main><div class="wrap">${R('lib/creditos.html')}</div></main>` }));
 
+{ const PN = { weeks: W.map(w => ({ n: w.n, p: pad(w.n), t: w.titulo, l: w.lab.titulo })), other: [['projeto', 'Projeto semestral'], ['exercicios', 'Todos os exercícios']] };
+  fs.writeFileSync(path.join(OUT, 'painel.html'), page({ title: 'Painel do professor', search: 'Painel do professor.', headTitle: 'Painel do professor', sub: 'Visibilidade das páginas · não ligado ao site', gotoCur: '', body: `<main><div class="wrap">${R('lib/painel.html')}</div></main>`, raw: `<script>window.PN_PAGES=${JSON.stringify(PN).replace(/</g, '\\u003c')};</script><script>${R('lib/painel.js')}</script>` }).replace('<head>', '<head><meta name="robots" content="noindex">'));
+  if (!fs.existsSync(path.join(OUT, 'visibilidade.json'))) { const v = {}; W.forEach(w => { v['aula' + pad(w.n)] = true; v['lab' + pad(w.n)] = true; }); v.projeto = true; v.exercicios = true; fs.writeFileSync(path.join(OUT, 'visibilidade.json'), JSON.stringify(v, null, 1) + '\n'); } }
+
 /* página inicial */
 {
   const ET = { 1: '--e1', 2: '--e2', 3: '--e3', 4: '--e4', 0: '--muted' };
@@ -320,7 +324,7 @@ if (ex('lib/creditos.html')) fs.writeFileSync(path.join(OUT, 'creditos.html'), p
 <a class="it lab" href="lab${pad(w.n)}.html"><small>${w.lab.projeto ? 'Laboratório · projeto' : 'Laboratório'}</small><b>${esc(w.lab.titulo)}</b><span>${esc(w.lab.resumo)}</span></a></div>`;
     for (const p of C.provas.filter(p => p.apos === w.n)) rows += `<div class="prova"><b>${p.nome}</b> · ${p.datas} · ${esc(p.txt)}</div>`;
   }
-  const tpl = R('lib/index_tpl.html').replace('{{SEMANAS}}', rows).replace(/\{\{VER\}\}/g, VER).replace('/*THEMES*/', R('lib/themes.css')).replace('/*THEMESJS*/', R('lib/themes.js'));
+  const tpl = R('lib/index_tpl.html').replace('{{SEMANAS}}', rows).replace(/\{\{VER\}\}/g, VER).replace('/*THEMES*/', R('lib/themes.css')).replace('/*THEMESJS*/', R('lib/themes.js')).replace('/*VISJS*/', R('lib/visib.js'));
   fs.writeFileSync(path.join(OUT, 'index.html'), tpl);
 }
 console.log('ok →', OUT);

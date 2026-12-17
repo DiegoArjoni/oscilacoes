@@ -1,0 +1,21 @@
+<header class="ah"><h1>Painel do professor</h1><p class="lead">Marque o que os alunos podem ver. Ao salvar, a escolha é publicada no GitHub e vale em 1 a 2 minutos. Esta página não tem link no site.</p></header>
+
+<section class="blk"><h2><small>1 · Acesso</small>Chave do GitHub</h2>
+<p>Para salvar, o painel precisa de uma chave de acesso do GitHub com permissão de escrita só neste repositório. Ela fica guardada apenas neste navegador.</p>
+<details><summary>Como criar a chave (uma vez só)</summary>
+<ol class="steps">
+  <li>No GitHub: <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
+  <li><b>Repository access:</b> “Only select repositories” → <code>oscilacoes</code>.</li>
+  <li><b>Permissions → Repository permissions → Contents:</b> “Read and write”.</li>
+  <li>Escolha a validade (por exemplo, até o fim do semestre), gere e cole a chave abaixo.</li>
+</ol></details>
+<div class="pn-row"><input id="tok" type="password" autocomplete="off" placeholder="github_pat_…"><button type="button" id="tokSave">Guardar chave</button><button type="button" id="tokClear">Esquecer chave</button></div>
+<p class="note" id="tokMsg"></p>
+</section>
+
+<section class="blk"><h2><small>2 · Visibilidade</small>Páginas liberadas</h2>
+<div class="pn-row"><button type="button" id="allOn">Liberar tudo</button><button type="button" id="allOff">Ocultar todas as aulas e laboratórios</button><label>Liberar até a semana <input id="upTo" type="number" min="1" max="15" value="1" style="width:4em"></label><button type="button" id="upToBtn">Aplicar</button></div>
+<div class="pn-grid" id="grid"></div>
+<div class="pn-row"><button type="button" class="primary" id="save">Salvar e publicar</button><span class="note" id="msg" aria-live="polite"></span></div>
+<p class="note">A página inicial, a busca, os créditos e as novidades ficam sempre visíveis. Exercícios de aulas ocultas somem também da página de exercícios e da busca. Observação: o site é público; ocultar uma página impede que o aluno chegue a ela pelo site, mas não é uma proteção de segurança.</p>
+</section>
