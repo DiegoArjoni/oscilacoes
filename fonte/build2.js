@@ -62,7 +62,7 @@ function page({ title, search, headTitle, sub, tabs, gotoCur, body, raw }) {
     .replace('{{TABS}}', tabs || '');
   if (!tabs) head = head.replace('<div class="bar-in">', '<div class="bar-in notabs">');
   const tail = R('lib/tail.html').replace('/*HELPERS*/', R('lib/helpers.js')).replace('/*SIMS_OLD*/', R('lib/sims_old.js') + '\n' + R('lib/sims_new.js') + '\n' + R('lib/sims_lab.js'));
-  const foot = `<footer class="sitefoot no-print"><div class="wrap"><span>${C.head} · Instituto Mauá de Tecnologia · 2027</span><span><a href="busca.html">Buscar no curso</a> · <a href="novidades.html">Versão ${VER}</a></span></div></footer>`;
+  const foot = `<footer class="sitefoot no-print"><div class="wrap"><span>${C.head} · Instituto Mauá de Tecnologia · 2027</span><span><a href="busca.html">Buscar no curso</a> · <a href="creditos.html">Créditos</a> · <a href="novidades.html">Versão ${VER}</a></span></div></footer>`;
   return head.replace('/*THEMES*/', R('lib/themes.css')) + math(figs(body.replace('<main>', '<main id="main">'))) + (raw || '') + foot + `<script>${R('lib/themes.js')}</script>` + tail;
 }
 const TABS = `<nav class="tabs" aria-label="Partes do kit"><a href="#conteudo"><i>1</i>Conteúdo</a><a href="#apostila"><i>2</i>Apostila A4</a><a href="#slides"><i>3</i>Slides</a><a href="#exercicios"><i>4</i>Exercícios</a></nav>`;
@@ -307,6 +307,8 @@ fs.writeFileSync(path.join(OUT, 'busca.html'), page({ title: 'Buscar no curso', 
 if (ex('lib/novidades.html')) fs.writeFileSync(path.join(OUT, 'novidades.html'), page({ title: 'Novidades e versões', search: `Histórico de versões do material de ${C.head}.`, headTitle: 'Novidades e versões', sub: `Versão atual: ${VER}`, gotoCur: '', body: `<main><div class="wrap">${R('lib/novidades.html')}</div></main>` }));
 
 if (ex('lib/revisao.html')) fs.writeFileSync(path.join(OUT, 'revisao.html'), page({ title: 'Revisão v2 · página do professor', search: 'Página de trabalho do professor.', headTitle: 'Revisão para a versão 2.0', sub: 'Página do professor · não ligada ao site', gotoCur: '', body: `<main><div class="wrap">${R('lib/revisao.html')}</div></main>` }).replace('<head>', '<head><meta name="robots" content="noindex">'));
+
+if (ex('lib/creditos.html')) fs.writeFileSync(path.join(OUT, 'creditos.html'), page({ title: 'Créditos · Oscilações e Ondas Mecânicas', search: `Créditos e agradecimentos do material de ${C.head}.`, headTitle: 'Créditos', sub: 'Agradecimentos e referências', gotoCur: '', body: `<main><div class="wrap">${R('lib/creditos.html')}</div></main>` }));
 
 /* página inicial */
 {
