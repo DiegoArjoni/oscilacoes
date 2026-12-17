@@ -15,7 +15,7 @@
 </section>
 
 <section class="slide">
-  <h2><small>A disciplina</small>Quatro etapas, um ingrediente a mais por vez</h2>
+  <h2><small>A disciplina</small>Quatro etapas, uma etapa a mais por vez</h2>
   <div class="cols">
     <div class="card"><span class="tag">1</span><h4>Harmônico simples</h4><p>massa + rigidez</p></div>
     <div class="card"><span class="tag">2</span><h4>Amortecido</h4><p>+ dissipação</p></div>
@@ -100,20 +100,59 @@
 </section>
 
 <section class="slide">
-  <h2><small>Na máquina</small>Scotch yoke</h2>
-  <div class="two w">
-    <figure><!--fig:scotch--></figure>
-    <p>O pino da manivela corre numa corrediça que só se move numa direção: rotação uniforme vira \(y = r\operatorname{sen}(\omega t + \theta_0)\), exatamente.</p>
-  </div>
+  <h2><small>Na máquina · rotação uniforme vira y = r sen(ωt + θ₀)</small>Scotch yoke</h2>
+  <div class="sim" data-sim="scotch"></div>
 </section>
 
 <section class="slide">
   <h2><small>Método</small>Lendo A, T e θ₀ num registro</h2>
   <ul class="big">
-    <li><b>A:</b> do eixo ao pico</li>
+    <li><b>A:</b> metade da distância pico–vale (ou do equilíbrio ao pico)</li>
     <li><b>T:</b> entre picos; meça vários ciclos e divida</li>
     <li><b>θ₀:</b> \(\operatorname{sen}\theta_0 = x(0)/A\); subindo → \(\cos\theta_0 \gt 0\), descendo → \(\cos\theta_0 \lt 0\)</li>
   </ul>
+</section>
+
+<section class="slide">
+  <h2><small>Exemplo · amplitude</small>Picos em 5,0 cm, vales em 1,0 cm</h2>
+  <figure><!--fig:leitura_amp--></figure>
+  <div class="q">Qual é a amplitude? Onde fica o equilíbrio?</div>
+</section>
+
+<section class="slide">
+  <h2><small>Exemplo · período</small>Seis picos</h2>
+  <figure><!--fig:leitura_per--></figure>
+  <div class="q">1º pico em 0,20 s, 6º em 2,20 s. Quanto valem T, f e ω?</div>
+</section>
+
+<section class="slide">
+  <h2><small>Exemplo · fase inicial</small>O mesmo x(0), duas fases</h2>
+  <figure><!--fig:leitura_fase--></figure>
+  <div class="q">\(A = 2{,}0\) cm e \(x(0) = -1{,}0\) cm. Quanto vale \(\theta_0\) subindo? E descendo?</div>
+</section>
+
+<section class="slide">
+  <h2><small>Exemplos · soluções</small>Amplitude, período e fase</h2>
+  <ul class="big">
+    <li><b>Amplitude:</b> \((5{,}0 - 1{,}0)/2 = 2{,}0\) cm; equilíbrio em 3,0 cm (não no zero!)</li>
+    <li><b>Período:</b> do 1º ao 6º pico são 5 ciclos: \(T = 2{,}00/5 = 0{,}40\) s; \(f = 2{,}5\) Hz; \(\omega = 15{,}7\) rad/s</li>
+    <li><b>Fase:</b> \(\operatorname{sen}\theta_0 = -0{,}5\); subindo \(\theta_0 = -\pi/6\), descendo \(\theta_0 = 7\pi/6\)</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2><small>Exemplo · tudo junto</small>Do gráfico à equação</h2>
+  <figure><!--fig:leitura_x--></figure>
+  <div class="q">Determine \(A\), \(T\), \(f\), \(\omega\) e \(\theta_0\) e escreva \(x(t)\).</div>
+</section>
+
+<section class="slide">
+  <h2><small>Exemplo · tudo junto · solução</small>Do gráfico à equação</h2>
+  <ul class="big">
+    <li>\(A = 4{,}0\) cm; picos em 1,0 s e 3,4 s, 2 ciclos: \(T = 1{,}2\) s, \(f = 0{,}83\) Hz, \(\omega = 5{,}24\) rad/s</li>
+    <li>\(\operatorname{sen}\theta_0 = 2/4 = 0{,}5\); descendo, \(\cos\theta_0 \lt 0\): \(\theta_0 = 5\pi/6\)</li>
+  </ul>
+  <div class="formula key">\[x(t) = 4{,}0\,\operatorname{sen}\!\left(5{,}24\,t + \tfrac{5\pi}{6}\right)\ \text{cm}\]</div>
 </section>
 
 <section class="slide">
