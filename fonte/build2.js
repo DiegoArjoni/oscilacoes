@@ -51,7 +51,7 @@ function gotoOptions(cur) {
   return `<option value="">Ir para…</option><option value="index.html">Página inicial</option>` +
     `<optgroup label="Teoria">${W.map(w => o(`aula${pad(w.n)}.html`, `Aula ${w.n} · ${w.titulo}`)).join('')}</optgroup>` +
     `<optgroup label="Laboratório">${W.map(w => o(`lab${pad(w.n)}.html`, `Lab ${w.n} · ${w.lab.titulo}`)).join('')}</optgroup>` +
-    `<optgroup label="Outros">${o('projeto.html', 'Projeto semestral')}${o('exercicios.html', 'Todos os exercícios')}</optgroup>`;
+    `<optgroup label="Outros">${o('projeto.html', 'Projeto semestral')}</optgroup>`;
 }
 function pager(prev, next) {
   return `<nav class="pager" aria-label="Página anterior e seguinte">${prev ? `<a href="${prev.href}"><small>← Anterior</small><b>${esc(prev.t)}</b></a>` : '<span></span>'}${next ? `<a class="nx" href="${next.href}"><small>Seguinte →</small><b>${esc(next.t)}</b></a>` : ''}</nav>`;
@@ -227,7 +227,7 @@ for (const w of W) {
     SIDX.push({ t: txt(m[2].replace(/<small>[\s\S]*?<\/small>/, '')), p: `Aula ${w.n} · ${w.titulo}`, u: `aula${pad(w.n)}.html?s=${m[1]}#conteudo`, x: txt(m[3]).slice(0, 1500) });
   const exs = ex(`${d}/exercicios.html`) ? parseEx(R(`${d}/exercicios.html`)) : [];
   ALLEX.push({ w, exs });
-  exs.forEach((e, i) => SIDX.push({ t: `Exercício ${w.n}.${i + 1}${e.ctx ? ' · ' + e.ctx : ''}`, p: `Aula ${w.n} · ${w.titulo}`, u: `exercicios.html?aula=${w.n}&s=ex-${pad(w.n)}-${i + 1}`, x: txt(enunOf(e)).slice(0, 300) }));
+  exs.forEach((e, i) => SIDX.push({ t: `Exercício ${w.n}.${i + 1}${e.ctx ? ' · ' + e.ctx : ''}`, p: `Aula ${w.n} · ${w.titulo}`, u: `aula${pad(w.n)}.html?s=ex-${pad(w.n)}-${i + 1}#exercicios`, x: txt(enunOf(e)).slice(0, 300) }));
   const slides = (ex(`${d}/slides.html`) ? R(`${d}/slides.html`) : autoSlides(cont0, w)) + (at.ct || []).map(c => `<section class="slide"><h2><small>Pergunta para a turma</small>Teste conceitual</h2>${ctHtml([c], true)}</section>`).join('');
   const exInt = exs.length ? `<div class="exintro"><p class="lead">Exercícios da aula ${w.n}: primeiro os problemas propostos, com enunciado; depois os exercícios dos livros da bibliografia, pelo número; no fim, as respostas de todos. Imprima do jeito que precisar.</p></div>${PRINTBAR}${exSections([{ w, exs }], false)}` : '<p>Sem exercícios nesta aula.</p>';
   const apEx = exs.length ? `<section class="blk"><h2><small>Exercícios</small>Lista da aula</h2><p>Respostas no fim da apostila; resoluções na versão online.</p>${exs.map((e, i) => `<div class="ex"><div class="k"><b>${w.n}.${i + 1}</b>${e.fonte === 'novo' ? '' : `<span>${esc(e.ref)}</span>`}</div>${enunOf(e)}</div>`).join('')}</section>
@@ -249,7 +249,7 @@ for (const w of W) {
   <div class="deckbar no-print"><p>Setas do teclado, botões ou deslize. “Tela cheia” para projetar.</p><div class="btnrow"><button id="slPrev" aria-label="Slide anterior">← Anterior</button><span class="cnt" id="slCount">1</span><button id="slNext" aria-label="Próximo slide">Próximo →</button><button id="slFull" class="primary">Tela cheia</button></div></div>
   <div class="deckshell"><div class="deck" data-foot="${C.head} · Aula ${w.n}">${slides}</div></div>
 </div></section>
-<section class="tab" id="exercicios"><div class="wrap">${exInt}<p class="no-print"><a href="exercicios.html?aula=${w.n}">Ver todos os exercícios do curso →</a></p></div></section>
+<section class="tab" id="exercicios"><div class="wrap">${exInt}</div></section>
 </main>`;
   fs.writeFileSync(path.join(OUT, `aula${pad(w.n)}.html`), page({
     title: `Aula ${w.n} · ${w.titulo}`, search: `Kit da aula ${w.n} de ${C.head}: ${w.resumo} Traz conteúdo com simuladores, apostila A4, slides e exercícios com resposta e resolução, como uma apostila interativa de engenharia.`,
@@ -296,7 +296,7 @@ if (ex('projeto/conteudo.html')) {
 <div class="grp"><span class="lbl">Imprimir:</span><button type="button" data-print="enun">Só enunciados</button><button type="button" data-print="resp">Com respostas</button><button type="button" data-print="full" class="primary">Com respostas e resolução</button></div><span class="printmsg" hidden>Este visualizador não permite imprimir. Abra a página no navegador.</span></div>
 ${exSections(ALLEX.filter(a => a.exs.length), true)}
 </div></main>`;
-  fs.writeFileSync(path.join(OUT, 'exercicios.html'), page({
+  if (0) fs.writeFileSync(path.join(OUT, 'exercicios.html'), page({
     title: 'Exercícios · Oscilações e Ondas Mecânicas', search: `Todos os exercícios de ${C.head}, por aula, com resposta e resolução, filtros por aula e origem e impressão com ou sem gabarito.`,
     headTitle: 'Exercícios do curso', sub: 'Enunciado, resposta e resolução · filtre e imprima', gotoCur: 'exercicios.html', body: body.replace(/id="exercicios"/, '') }).replace('body.print-ex .tab:not(#exercicios)', 'body.print-ex .tab:not(#exercicios)'));
 }
@@ -310,9 +310,9 @@ if (ex('lib/revisao.html')) fs.writeFileSync(path.join(OUT, 'revisao.html'), pag
 
 if (ex('lib/creditos.html')) fs.writeFileSync(path.join(OUT, 'creditos.html'), page({ title: 'Créditos · Oscilações e Ondas Mecânicas', search: `Créditos e agradecimentos do material de ${C.head}.`, headTitle: 'Créditos', sub: 'Agradecimentos e referências', gotoCur: '', body: `<main><div class="wrap">${R('lib/creditos.html')}</div></main>` }));
 
-{ const PN = { weeks: W.map(w => ({ n: w.n, p: pad(w.n), t: w.titulo, l: w.lab.titulo })), other: [['projeto', 'Projeto semestral'], ['exercicios', 'Todos os exercícios']] };
+{ const PN = { weeks: W.map(w => ({ n: w.n, p: pad(w.n), t: w.titulo, l: w.lab.titulo })), other: [['projeto', 'Projeto semestral']] };
   fs.writeFileSync(path.join(OUT, 'painel.html'), page({ title: 'Painel do professor', search: 'Painel do professor.', headTitle: 'Painel do professor', sub: 'Visibilidade das páginas · não ligado ao site', gotoCur: '', body: `<main><div class="wrap">${R('lib/painel.html')}</div></main>`, raw: `<script>window.PN_PAGES=${JSON.stringify(PN).replace(/</g, '\\u003c')};</script><script>${R('lib/painel.js')}</script>` }).replace('<head>', '<head><meta name="robots" content="noindex">'));
-  if (!fs.existsSync(path.join(OUT, 'visibilidade.json'))) { const v = {}; W.forEach(w => { v['sem' + pad(w.n)] = true; v['aula' + pad(w.n)] = true; v['lab' + pad(w.n)] = true; }); v.projeto = true; v.exercicios = true; fs.writeFileSync(path.join(OUT, 'visibilidade.json'), JSON.stringify(v, null, 1) + '\n'); } }
+  if (!fs.existsSync(path.join(OUT, 'visibilidade.json'))) { const v = {}; W.forEach(w => { v['sem' + pad(w.n)] = true; v['aula' + pad(w.n)] = true; v['lab' + pad(w.n)] = true; }); v.projeto = true; fs.writeFileSync(path.join(OUT, 'visibilidade.json'), JSON.stringify(v, null, 1) + '\n'); } }
 
 /* página inicial */
 {
