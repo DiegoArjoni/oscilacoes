@@ -394,12 +394,6 @@ document.querySelectorAll('.ct').forEach(ct=>{
   }));
   const again=ct.querySelector('.again'); if(again) again.addEventListener('click',()=>{ ct.classList.remove('answered'); opts.forEach(o=>{ o.disabled=false; o.classList.remove('right','wrong'); }); why.hidden=true; });
 });
-const DK='oo-estudadas';
-const getDone=()=>{ try{ return JSON.parse(localStorage.getItem(DK)||'[]'); }catch(e){ return []; } };
-const setDone=a=>{ try{ localStorage.setItem(DK,JSON.stringify(a)); }catch(e){} };
-document.querySelectorAll('[data-done]').forEach(b=>{ const n=+b.dataset.done;
-  const upd=()=>{ const on=getDone().includes(n); b.setAttribute('aria-pressed',on); b.textContent=on?'✓ Aula marcada como estudada (clique para desfazer)':'Marcar esta aula como estudada'; };
-  upd(); b.addEventListener('click',()=>{ let d=getDone(); d=d.includes(n)?d.filter(x=>x!==n):[...d,n]; setDone(d); upd(); }); });
 const skip=document.querySelector('.skip'); if(skip) skip.addEventListener('click',e=>{ e.preventDefault(); const t=(active&&active.querySelector('h1,h2'))||document.querySelector('main'); if(t){ t.setAttribute('tabindex','-1'); t.focus(); } });
 const SIDX=window.SEARCH_INDEX, sq=document.getElementById('q');
 if(SIDX&&sq){

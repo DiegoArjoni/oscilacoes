@@ -89,8 +89,6 @@ a{color:var(--signal)}
 .ct .again{margin-top:8px;font-size:.85em}
 .slide .ct{padding:12px 16px}.slide .ct .opts{gap:6px}.slide .ct .opts button{padding:6px 12px}.slide .ct .q{margin-bottom:8px}
 .ct .pi{font-size:.8em;color:var(--muted);margin:8px 0 0}
-.donebar{display:flex;justify-content:center;margin:26px 0 8px}
-.donebar button[aria-pressed=true]{border-color:var(--good);color:var(--good)}
 .sitefoot{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 28px;font-size:.84em;color:var(--muted)}
 .sitefoot .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
 .sitefoot a{color:var(--muted)}
@@ -103,7 +101,7 @@ a{color:var(--signal)}
 .results mark{background:var(--signal-soft);color:inherit}
 .deep{border-left:4px solid var(--violet);padding-left:14px}
 .deep>h2 small::after{content:" · aprofundamento";color:var(--violet)}
-@media print{.ct .opts button{border:none;padding:2px 0;background:none}.donebar,.sitefoot,.skip{display:none!important}}
+@media print{.ct .opts button{border:none;padding:2px 0;background:none}.sitefoot,.skip{display:none!important}}
 </style>
 <style>/* ===== temas (v2.2) · data-theme no <html>; sem atributo = padrão seguindo o sistema ===== */
 :root{--f-display:"Archivo","Helvetica Neue",Arial,sans-serif;--f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--night:#13202A;--night-ink:#FFFFFF;--night-muted:#B9C6CF;--night-accent:#72A6FF;--night-accent2:#F0A43A;--night-line:rgba(255,255,255,.3);--night-btn:#1D5BD6;--night-btn-ink:#FFFFFF;--deco:none;--deco-size:auto}
@@ -1708,12 +1706,6 @@ document.querySelectorAll('.ct').forEach(ct=>{
   }));
   const again=ct.querySelector('.again'); if(again) again.addEventListener('click',()=>{ ct.classList.remove('answered'); opts.forEach(o=>{ o.disabled=false; o.classList.remove('right','wrong'); }); why.hidden=true; });
 });
-const DK='oo-estudadas';
-const getDone=()=>{ try{ return JSON.parse(localStorage.getItem(DK)||'[]'); }catch(e){ return []; } };
-const setDone=a=>{ try{ localStorage.setItem(DK,JSON.stringify(a)); }catch(e){} };
-document.querySelectorAll('[data-done]').forEach(b=>{ const n=+b.dataset.done;
-  const upd=()=>{ const on=getDone().includes(n); b.setAttribute('aria-pressed',on); b.textContent=on?'✓ Aula marcada como estudada (clique para desfazer)':'Marcar esta aula como estudada'; };
-  upd(); b.addEventListener('click',()=>{ let d=getDone(); d=d.includes(n)?d.filter(x=>x!==n):[...d,n]; setDone(d); upd(); }); });
 const skip=document.querySelector('.skip'); if(skip) skip.addEventListener('click',e=>{ e.preventDefault(); const t=(active&&active.querySelector('h1,h2'))||document.querySelector('main'); if(t){ t.setAttribute('tabindex','-1'); t.focus(); } });
 const SIDX=window.SEARCH_INDEX, sq=document.getElementById('q');
 if(SIDX&&sq){

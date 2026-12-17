@@ -169,8 +169,6 @@ a.card:hover{border-color:var(--signal);transform:translateY(-2px)}
 .extra a b{font-family:var(--fd);font-size:20px}.extra a span{color:var(--night-muted);font-size:14.5px}
 .extra a:hover{outline:2px solid var(--signal)}
 @media (max-width:760px){.wk{grid-template-columns:1fr}.prova{margin-left:0}.extra{grid-template-columns:1fr}}
-.wk.done .d b::after{content:" ✓";color:var(--good,#2E8B57)}
-.prog{margin-top:14px;font-size:14.5px;color:var(--muted)}
 </style>
 <main>
 <section class="band" id="semanas">
@@ -212,7 +210,6 @@ a.card:hover{border-color:var(--signal);transform:translateY(-2px)}
       <a href="projeto.html"><b>Projeto semestral →</b></a>
       <a href="busca.html"><b>Buscar no curso →</b><span>Encontre um assunto, uma fórmula ou um exercício em todas as aulas, laboratórios e no projeto.</span></a>
     </div>
-    <p class="prog" id="prog" hidden></p>
   </div>
 </section>
 <style>
@@ -313,9 +310,6 @@ function frame(now){ const dt=Math.min(.05,(now-last)/1000); last=now; t+=dt; dr
 const ro=new ResizeObserver(layout); ro.observe(svg); layout();
 if(!reduce) requestAnimationFrame(frame);
 }
-</script>
-<script>
-try{ const d=JSON.parse(localStorage.getItem('oo-estudadas')||'[]'); if(d.length){ document.querySelectorAll('.wk[data-n]').forEach(w=>{ if(d.includes(+w.dataset.n)) w.classList.add('done'); }); const p=document.getElementById('prog'); p.hidden=false; p.textContent='Você marcou '+d.length+' de 15 aulas como estudadas (registro só neste navegador).'; } }catch(e){}
 </script>
 <script>/* ===== seletor de temas (v2.2) ===== */
 (function(){

@@ -237,7 +237,7 @@ for (const w of W) {
   const next = w.n < W.length ? { href: `aula${pad(w.n + 1)}.html`, t: `Aula ${w.n + 1} · ${W[w.n].titulo}` } : null;
   const labLink = `<div class="callout no-print"><b class="t">Prática desta semana</b><p><a href="lab${pad(w.n)}.html">Lab ${w.n} · ${esc(w.lab.titulo)} →</a></p></div>`;
   const body = `<main>
-<section class="tab" id="conteudo"><div class="wrap">${cont}<div class="donebar no-print"><button type="button" data-done="${w.n}">Marcar esta aula como estudada</button></div>${labLink}${pager(prev, next)}</div></section>
+<section class="tab" id="conteudo"><div class="wrap">${cont}${labLink}${pager(prev, next)}</div></section>
 <section class="tab" id="apostila">
   <div class="ap-tools no-print"><p>Versão para impressão em folhas A4 (<span id="apCount">paginando…</span>). Baixe o PDF pronto ou gere um novo pelo navegador (em “Destino”, escolha “Salvar como PDF”; margens: nenhuma).</p>
   <div class="btnrow"><a class="btn primary" href="pdf/aula${pad(w.n)}-apostila.pdf" download>Baixar PDF</a><button type="button" id="apPrint">Imprimir / salvar como PDF</button></div>
