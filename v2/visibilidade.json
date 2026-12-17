@@ -1,6 +1,6 @@
 {
  "sem01": true,
- "aula01": false,
+ "aula01": true,
  "lab01": false,
  "sem02": false,
  "aula02": false,
@@ -44,5 +44,6 @@
  "sem15": false,
  "aula15": false,
  "lab15": false,
- "projeto": false
+ "projeto": false,
+ "exercicios": false
 }
