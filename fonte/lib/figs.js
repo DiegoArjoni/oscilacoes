@@ -158,6 +158,27 @@ FIG.xt = () => { // x(t) anotado: amplitude, período e fase inicial
     texts: [{ x: 5.15, y: -1.27, t: '● x(0) = A sen θ₀', cls: 'c3' }, { x: 5.15, y: -1.52, t: 'tracejada: mesma onda com θ₀ = 0', cls: 'mut' }] });
 };
 
+FIG.leitura_amp = () => { // pico 5,2, vale 1,2, equilíbrio 3,2
+  const f = t => 3.2 + 2 * Math.sin(TAU * t / 1.2);
+  return plot({ w: 560, h: 230, x: [0, 3.6, 0.5], y: [0, 6.4, 1], xl: 't', yl: 'x (cm)', aria: 'Registro com picos em 5,2 cm, vales em 1,2 cm e equilíbrio em 3,2 cm',
+    curves: [{ f, cls: 'c1', to: 2.2 }],
+    hlines: [{ y: 5.2, t: 'picos 5,2', cls: 'c2' }, { y: 1.2, t: 'vales 1,2', cls: 'c2' }, { y: 3.2, t: 'equilíbrio 3,2', cls: 'mut' }],
+    vspans: [{ x: 2.35, a: 1.2, b: 5.2, t: '4,0', cls: 'c3' }, { x: 2.7, a: 3.2, b: 5.2, t: 'A', cls: 'c1' }] });
+};
+FIG.leitura_per = () => { // picos em 0,30 + 0,40 k
+  const w = TAU / 0.4, pk = [0, 1, 2, 3, 4, 5].map(k => 0.3 + 0.4 * k);
+  return plot({ w: 560, h: 220, x: [0, 2.6, 0.2], y: [-1.5, 1.75, 1], xl: 't (s)', yl: 'x', aria: 'Registro com seis picos, o primeiro em 0,30 s e o sexto em 2,30 s',
+    curves: [{ f: t => Math.sin(w * t - Math.PI), cls: 'c1' }],
+    dots: pk.map((x, i) => ({ x, y: 1, cls: 'c3', t: String(i + 1), dx: -3, dy: -8 })),
+    spans: [{ a: 0.3, b: 2.3, y: -1.3, t: '5 ciclos = 2,00 s', cls: 'c3', below: 1 }],
+    vlines: [{ x: 0.3, from: -1.3, to: 1, cls: 'mut' }, { x: 2.3, from: -1.3, to: 1, cls: 'mut' }] });
+};
+FIG.leitura_fase = () => plot({ w: 560, h: 240, x: [0, 1.2, 0.25], y: [-2.7, 2.7, 1], xl: 't / T', yl: 'x (cm)', aria: 'Duas curvas que passam por x = −1 cm em t = 0: uma subindo, com fase −π/6, e outra descendo, com fase 7π/6',
+  curves: [{ f: t => 2 * Math.sin(TAU * t - Math.PI / 6), cls: 'c1' }, { f: t => 2 * Math.sin(TAU * t + 7 * Math.PI / 6), cls: 'c3', dash: 1 }],
+  hlines: [{ y: -1, cls: 'mut', t: 'x(0) = −1' }],
+  dots: [{ x: 0, y: -1, cls: 'ink' }],
+  texts: [{ x: 0.33, y: 2.25, t: 'subindo: θ₀ = −π/6', cls: 'c1' }, { x: 0.36, y: -2.35, t: 'descendo: θ₀ = 7π/6', cls: 'c3' }] });
+
 FIG.leitura_x = () => { // registro para o exemplo integrado da aula 1
   const A = 4, T = 0.8, w = TAU / T, th = 5 * Math.PI / 6, p1 = (2.5 * Math.PI - th) / w, p2 = p1 + 2 * T;
   return plot({ w: 600, h: 270, x: [0, 2.4, 0.2], y: [-5.5, 5.5, 1], xl: 't (s)', yl: 'x (cm)', aria: 'Registro senoidal com amplitude 4 cm, período 0,8 s, começando em 2 cm e descendo',
