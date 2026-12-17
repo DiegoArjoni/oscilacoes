@@ -312,7 +312,7 @@ if (ex('lib/creditos.html')) fs.writeFileSync(path.join(OUT, 'creditos.html'), p
 
 { const PN = { weeks: W.map(w => ({ n: w.n, p: pad(w.n), t: w.titulo, l: w.lab.titulo })), other: [['projeto', 'Projeto semestral'], ['exercicios', 'Todos os exercícios']] };
   fs.writeFileSync(path.join(OUT, 'painel.html'), page({ title: 'Painel do professor', search: 'Painel do professor.', headTitle: 'Painel do professor', sub: 'Visibilidade das páginas · não ligado ao site', gotoCur: '', body: `<main><div class="wrap">${R('lib/painel.html')}</div></main>`, raw: `<script>window.PN_PAGES=${JSON.stringify(PN).replace(/</g, '\\u003c')};</script><script>${R('lib/painel.js')}</script>` }).replace('<head>', '<head><meta name="robots" content="noindex">'));
-  if (!fs.existsSync(path.join(OUT, 'visibilidade.json'))) { const v = {}; W.forEach(w => { v['aula' + pad(w.n)] = true; v['lab' + pad(w.n)] = true; }); v.projeto = true; v.exercicios = true; fs.writeFileSync(path.join(OUT, 'visibilidade.json'), JSON.stringify(v, null, 1) + '\n'); } }
+  if (!fs.existsSync(path.join(OUT, 'visibilidade.json'))) { const v = {}; W.forEach(w => { v['sem' + pad(w.n)] = true; v['aula' + pad(w.n)] = true; v['lab' + pad(w.n)] = true; }); v.projeto = true; v.exercicios = true; fs.writeFileSync(path.join(OUT, 'visibilidade.json'), JSON.stringify(v, null, 1) + '\n'); } }
 
 /* página inicial */
 {

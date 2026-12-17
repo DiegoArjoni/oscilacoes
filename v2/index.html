@@ -361,7 +361,9 @@ try{ const d=JSON.parse(localStorage.getItem('oo-estudadas')||'[]'); if(d.length
   const t=setTimeout(done,2500);
   fetch('visibilidade.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(V=>{
     clearTimeout(t); window.OO_VIS=V;
-    const off=p=>p&&!ALWAYS[p]&&V[p]===false;
+    const semOff=n=>V['sem'+String(n).padStart(2,'0')]===false;
+    const off=p=>{ if(!p||ALWAYS[p]) return false; if(V[p]===false) return true; const m=/^(aula|lab)(\d+)$/.exec(p); return !!(m&&semOff(+m[2])); };
+    document.querySelectorAll('.wk[data-n]').forEach(e=>{ if(semOff(e.dataset.n)) e.remove(); });
     if(off(me)){
       const main=document.querySelector('main'); document.querySelectorAll('.tabs,.tab-bar,nav.tabs').forEach(e=>e.remove());
       if(main) main.innerHTML='<div class="wrap"><div class="vis-msg"><h1>Ainda não disponível</h1><p>Esta página será liberada pelo professor ao longo do semestre.</p><p><a href="index.html">← Voltar à página inicial</a></p></div></div>';

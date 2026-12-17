@@ -12,22 +12,23 @@
   function render(){
     const g=$('grid'); g.innerHTML='';
     P.weeks.forEach(w=>{ const row=document.createElement('div'); row.className='pn-wk';
-      row.innerHTML='<b>Semana '+w.n+'</b>'+[['aula'+w.p,'Aula '+w.n+' · '+w.t],['lab'+w.p,'Lab '+w.n+' · '+w.l]].map(([k,t])=>'<label><input type="checkbox" data-k="'+k+'"'+(isOn(k)?' checked':'')+'> '+t+'</label>').join('');
+      const sk='sem'+w.p; if(!isOn(sk)) row.classList.add('pn-semoff');
+      row.innerHTML='<label class="pn-sem"><input type="checkbox" data-k="'+sk+'"'+(isOn(sk)?' checked':'')+'> <b>Semana '+w.n+'</b></label>'+[['aula'+w.p,'Aula '+w.n+' · '+w.t],['lab'+w.p,'Lab '+w.n+' · '+w.l]].map(([k,t])=>'<label><input type="checkbox" data-k="'+k+'"'+(isOn(k)?' checked':'')+'> '+t+'</label>').join('');
       g.appendChild(row); });
     const o=document.createElement('div'); o.className='pn-wk'; o.innerHTML='<b>Outros</b>'+P.other.map(([k,t])=>'<label><input type="checkbox" data-k="'+k+'"'+(isOn(k)?' checked':'')+'> '+t+'</label>').join(''); g.appendChild(o);
-    g.querySelectorAll('input').forEach(i=>i.onchange=()=>{ V[i.dataset.k]=i.checked; msg('Alterações não salvas.'); });
+    g.querySelectorAll('input').forEach(i=>i.onchange=()=>{ V[i.dataset.k]=i.checked; if(/^sem/.test(i.dataset.k)) i.closest('.pn-wk').classList.toggle('pn-semoff',!i.checked); msg('Alterações não salvas.'); });
   }
   const setAll=(on,filter)=>{ P.weeks.forEach(w=>['aula','lab'].forEach(x=>{ if(!filter||filter(w)) V[x+w.p]=on; })); render(); msg('Alterações não salvas.'); };
-  $('allOn').onclick=()=>{ setAll(true); P.other.forEach(([k])=>V[k]=true); render(); };
+  $('allOn').onclick=()=>{ P.weeks.forEach(w=>V['sem'+w.p]=true); setAll(true); P.other.forEach(([k])=>V[k]=true); render(); };
   $('allOff').onclick=()=>setAll(false);
-  $('upToBtn').onclick=()=>{ const n=+$('upTo').value||0; P.weeks.forEach(w=>['aula','lab'].forEach(x=>V[x+w.p]=w.n<=n)); render(); msg('Alterações não salvas.'); };
+  $('upToBtn').onclick=()=>{ const n=+$('upTo').value||0; P.weeks.forEach(w=>['sem','aula','lab'].forEach(x=>V[x+w.p]=w.n<=n)); render(); msg('Alterações não salvas.'); };
   fetch('visibilidade.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{ V=j||{}; render(); });
   $('save').onclick=async()=>{
     const t=tok(); if(!t){ msg('Guarde a chave do GitHub antes de salvar.',false); return; }
     msg('Salvando…'); const api='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+FILE; const H={Authorization:'Bearer '+t,Accept:'application/vnd.github+json'};
     try{
       let sha; const g=await fetch(api+'?ref=main',{headers:H,cache:'no-store'}); if(g.ok) sha=(await g.json()).sha; else if(g.status!==404) throw new Error('leitura '+g.status);
-      const out={}; P.weeks.forEach(w=>['aula','lab'].forEach(x=>out[x+w.p]=isOn(x+w.p))); P.other.forEach(([k])=>out[k]=isOn(k));
+      const out={}; P.weeks.forEach(w=>['sem','aula','lab'].forEach(x=>out[x+w.p]=isOn(x+w.p))); P.other.forEach(([k])=>out[k]=isOn(k));
       const body={message:'Painel: visibilidade das páginas',content:btoa(unescape(encodeURIComponent(JSON.stringify(out,null,1)+'\n'))),branch:'main'}; if(sha) body.sha=sha;
       const r=await fetch(api,{method:'PUT',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(body)});
       if(!r.ok){ const e=await r.json().catch(()=>({})); throw new Error(r.status+' '+(e.message||'')); }
