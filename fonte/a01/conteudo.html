@@ -93,17 +93,17 @@
   </ol>
   <div class="exgrid">
     <article class="ex"><div class="k"><b>Exemplo · amplitude</b><span>equilíbrio fora do zero</span></div>
-      <p>Um sensor registra a posição de um bloco oscilando. Os picos ficam em 5,2 cm e os vales em 1,2 cm. Qual é a amplitude? Onde fica o equilíbrio?</p>
+      <p>Um sensor registra a posição de um bloco oscilando. Os picos ficam em 5,0 cm e os vales em 1,0 cm. Qual é a amplitude? Onde fica o equilíbrio?</p>
       <figure><!--fig:leitura_amp--></figure>
       <details class="exsol"><summary>Ver solução</summary><div class="sol">
-        <p>A distância pico–vale é \(5{,}2 - 1{,}2 = 4{,}0\) cm, e a amplitude é a metade: \(A = 2{,}0\) cm.</p>
-        <p>O equilíbrio fica no meio: \((5{,}2 + 1{,}2)/2 = 3{,}2\) cm. Ler “do eixo ao pico” daria 5,2 cm, errado: aqui o eixo do sensor não coincide com o equilíbrio.</p>
+        <p>A distância pico–vale é \(5{,}0 - 1{,}0 = 4{,}0\) cm, e a amplitude é a metade: \(A = 2{,}0\) cm.</p>
+        <p>O equilíbrio fica no meio: \((5{,}0 + 1{,}0)/2 = 3{,}0\) cm. Ler “do eixo ao pico” daria 5,0 cm, errado: aqui o eixo do sensor não coincide com o equilíbrio.</p>
       </div></details></article>
     <article class="ex"><div class="k"><b>Exemplo · período</b><span>vários ciclos</span></div>
-      <p>Num registro, o primeiro pico aparece em \(t = 0{,}30\) s e o sexto em \(t = 2{,}30\) s. Calcule o período, a frequência e a frequência angular.</p>
+      <p>Num registro, o primeiro pico aparece em \(t = 0{,}20\) s e o sexto em \(t = 2{,}20\) s. Calcule o período, a frequência e a frequência angular.</p>
       <figure><!--fig:leitura_per--></figure>
       <details class="exsol"><summary>Ver solução</summary><div class="sol">
-        <p>Do 1º ao 6º pico há 5 ciclos (não 6): \(T = (2{,}30 - 0{,}30)/5 = 0{,}40\) s.</p>
+        <p>Do 1º ao 6º pico há 5 ciclos (não 6): \(T = (2{,}20 - 0{,}20)/5 = 0{,}40\) s.</p>
         <p>\(f = 1/T = 2{,}5\) Hz e \(\omega = 2\pi f = 15{,}7\) rad/s. Medir um ciclo só, com o mesmo erro de leitura, daria um erro cinco vezes maior no período.</p>
       </div></details></article>
     <article class="ex"><div class="k"><b>Exemplo · fase inicial</b><span>escolhendo o quadrante</span></div>
@@ -117,13 +117,13 @@
   </div>
   <article class="ex"><div class="k"><b>Exemplo · tudo junto</b><span>do gráfico à equação</span></div>
     <p>O gráfico mostra o registro de um oscilador. Determine \(A\), \(T\), \(f\), \(\omega\) e \(\theta_0\) e escreva \(x(t)\).</p>
-    <figure><!--fig:leitura_x--><figcaption>Registro de um oscilador: picos em 0,667 s e 2,267 s; em \(t = 0\), \(x = 2\) cm e descendo.</figcaption></figure>
+    <figure><!--fig:leitura_x--><figcaption>Registro de um oscilador; em \(t = 0\), \(x = 2\) cm e descendo.</figcaption></figure>
     <details class="exsol"><summary>Ver solução</summary><div class="sol">
       <p><b>Amplitude.</b> Picos em +4 cm e vales em −4 cm: \(A = 4{,}0\) cm (equilíbrio em zero).</p>
-      <p><b>Período.</b> Entre os picos de 0,667 s e 2,267 s há 2 ciclos: \(T = 1{,}600/2 = 0{,}80\) s. Então \(f = 1{,}25\) Hz e \(\omega = 2\pi/0{,}80 = 7{,}85\) rad/s.</p>
+      <p><b>Período.</b> Os picos marcados estão em 1,0 s e 3,4 s, com 2 ciclos entre eles: \(T = 2{,}4/2 = 1{,}2\) s. Então \(f = 1/1{,}2 = 0{,}83\) Hz e \(\omega = 2\pi/1{,}2 = 5{,}24\) rad/s.</p>
       <p><b>Fase inicial.</b> \(\operatorname{sen}\theta_0 = x(0)/A = 2/4 = 0{,}5\): \(\pi/6\) ou \(5\pi/6\). Em \(t = 0\) a curva desce, \(\cos\theta_0 \lt 0\): \(\theta_0 = 5\pi/6\) (150°).</p>
-      <div class="formula key">\[x(t) = 4{,}0\,\operatorname{sen}\!\left(7{,}85\,t + \tfrac{5\pi}{6}\right)\ \text{cm}\]</div>
-      <p><b>Conferência.</b> O primeiro pico ocorre quando \(7{,}85\,t + 5\pi/6 = 5\pi/2\), ou seja, \(t = (5\pi/3)/7{,}85 = 0{,}667\) s, como no gráfico.</p>
+      <div class="formula key">\[x(t) = 4{,}0\,\operatorname{sen}\!\left(5{,}24\,t + \tfrac{5\pi}{6}\right)\ \text{cm}\]</div>
+      <p><b>Conferência.</b> O primeiro pico ocorre quando \(5{,}24\,t + 5\pi/6 = 5\pi/2\), ou seja, \(t = (5\pi/3)/5{,}24 = 1{,}0\) s, como no gráfico.</p>
     </div></details></article>
   <div class="callout"><b class="t">Por que a senoide?</b><p>Na próxima aula veremos que qualquer sistema com uma força restauradora proporcional ao deslocamento oscila exatamente assim. E sinais periódicos mais complicados, como os da figura do item 3, podem ser escritos como somas de senoides; por isso a senoide é a peça básica de toda a disciplina.</p></div>
 </section>
