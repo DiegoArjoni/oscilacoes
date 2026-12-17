@@ -43,7 +43,7 @@ function plot(o) {
   (o.hlines || []).forEach(h => { s += `<line class="${h.cls || 'mut'} ln dash thin" x1="${X(h.from ?? x0)}" y1="${Y(h.y)}" x2="${X(h.to ?? x1)}" y2="${Y(h.y)}"/>`; if (h.t) s += `<text class="an ${h.cls || 'mut'}" x="${X(h.tx ?? h.to ?? x1) - 2}" y="${Y(h.y) - 5}" text-anchor="end">${h.t}</text>`; });
   (o.vlines || []).forEach(h => { s += `<line class="${h.cls || 'mut'} ln dash thin" x1="${X(h.x)}" y1="${Y(h.from ?? y0)}" x2="${X(h.x)}" y2="${Y(h.to ?? y1)}"/>`; if (h.t) s += `<text class="an ${h.cls || 'mut'}" x="${X(h.x) + 4}" y="${Y(h.ty ?? (h.to ?? y1)) + 12}">${h.t}</text>`; });
   (o.spans || []).forEach(sp => { // cota horizontal (ex.: período)
-    const yy = Y(sp.y); s += `<line class="${sp.cls || 'c2'} ln thin" x1="${X(sp.a)}" y1="${yy}" x2="${X(sp.b)}" y2="${yy}" marker-start="url(#${id})" marker-end="url(#${id})"/><text class="an ${sp.cls || 'c2'}" x="${(X(sp.a) + X(sp.b)) / 2}" y="${yy - 6}" text-anchor="middle">${sp.t}</text>`;
+    const yy = Y(sp.y); s += `<line class="${sp.cls || 'c2'} ln thin" x1="${X(sp.a)}" y1="${yy}" x2="${X(sp.b)}" y2="${yy}" marker-start="url(#${id})" marker-end="url(#${id})"/><text class="an ${sp.cls || 'c2'}" x="${(X(sp.a) + X(sp.b)) / 2}" y="${sp.below ? yy + 16 : yy - 6}" text-anchor="middle">${sp.t}</text>`;
   });
   (o.vspans || []).forEach(sp => {
     const xx = X(sp.x); s += `<line class="${sp.cls || 'c2'} ln thin" x1="${xx}" y1="${Y(sp.a)}" x2="${xx}" y2="${Y(sp.b)}" marker-start="url(#${id})" marker-end="url(#${id})"/><text class="an ${sp.cls || 'c2'}" x="${xx + 6}" y="${(Y(sp.a) + Y(sp.b)) / 2 + 4}">${sp.t}</text>`;
@@ -147,13 +147,15 @@ FIG.fasor = () => {
   return s + '</svg>';
 };
 
-FIG.xt = () => { // x(t) anotado
-  const A = 1, w = TAU / 4, th = 0.6;
-  return plot({ w: 600, h: 260, x: [0, 9, 1], y: [-1.4, 1.4, 0.5], xl: 't', yl: 'x', aria: 'Gráfico x(t) com amplitude e período',
-    curves: [{ f: t => A * Math.sin(w * t + th), cls: 'c1' }],
+FIG.xt = () => { // x(t) anotado: amplitude, período e fase inicial
+  const A = 1, w = TAU / 4, th = 1.0;
+  return plot({ w: 600, h: 290, x: [0, 9, 1], y: [-1.65, 1.45, 0.5], xl: 't', yl: 'x', aria: 'Gráfico x(t) com amplitude, período e fase inicial, comparado com a curva de fase zero',
+    curves: [{ f: t => A * Math.sin(w * t), cls: 'mut', dash: 1 }, { f: t => A * Math.sin(w * t + th), cls: 'c1' }],
     hlines: [{ y: 1, t: '+A', cls: 'c2' }, { y: -1, t: '−A', cls: 'c2' }],
-    spans: [{ a: (Math.PI / 2 - th) / w, b: (Math.PI / 2 - th) / w + 4, y: 1.22, t: 'período T' }],
-    dots: [{ x: 0, y: Math.sin(th), t: 'x(0) = A sen θ₀', cls: 'c3' }] });
+    spans: [{ a: (Math.PI / 2 - th) / w, b: (Math.PI / 2 - th) / w + 4, y: 1.25, t: 'período T' },
+            { a: (3 * Math.PI / 2 - th) / w, b: 3, y: -1.2, t: 'θ₀/ω', cls: 'c3', below: 1 }],
+    dots: [{ x: 0, y: Math.sin(th), cls: 'c3' }],
+    texts: [{ x: 5.15, y: -1.27, t: '● x(0) = A sen θ₀', cls: 'c3' }, { x: 5.15, y: -1.52, t: 'tracejada: mesma onda com θ₀ = 0', cls: 'mut' }] });
 };
 
 FIG.xva = () => plot({ w: 600, h: 260, x: [0, 2, 0.25], y: [-1.3, 1.3, 0.5], xl: 't / T', yl: '', aria: 'Posição, velocidade e aceleração no MHS',
