@@ -166,7 +166,7 @@ for (const w of W) {
   const ctSec = at.ct ? `<section class="blk" id="s-ct"><h2><small>Teste seu entendimento</small>Perguntas conceituais</h2><p>Escolha uma alternativa antes de ler a explicação. Em sala, estas perguntas são usadas para votar, discutir em pares e votar de novo.</p><div class="ctset">${ctHtml(at.ct)}</div></section>` : '';
   const insBefore = (html, sec) => { const m = /<section class="blk[^"]*"( id="[^"]*")?>\s*<h2><small>[^<]*(Para estudar|Bibliografia)/.exec(html); return m ? html.slice(0, m.index) + sec + html.slice(m.index) : html + sec; };
   const cont = insBefore(contId.replace('</header>', '</header>' + top), ctSec);
-  const contPrint = insBefore(cont0.replace('</header>', '</header>' + top), at.ct ? ctPrint(at.ct, w.n) : '');
+  const contPrint = cont0.replace('</header>', '</header>' + top);
   for (const m of contId.matchAll(/<section class="blk[^"]*" id="(s-\d+)">\s*<h2>([\s\S]*?)<\/h2>([\s\S]*?)<\/section>/g))
     SIDX.push({ t: txt(m[2].replace(/<small>[\s\S]*?<\/small>/, '')), p: `Aula ${w.n} · ${w.titulo}`, u: `aula${pad(w.n)}.html?s=${m[1]}#conteudo`, x: txt(m[3]).slice(0, 1500) });
   const exs = ex(`${d}/exercicios.html`) ? parseEx(R(`${d}/exercicios.html`)) : [];
@@ -176,7 +176,7 @@ for (const w of W) {
   const exInt = exs.length ? `<div class="exintro"><p class="lead">Exercícios da aula ${w.n}: ${exs.length} questões, do livro-texto, das listas da Física II e inéditas. Clique em “Ver resposta” ou “Ver resolução” em cada uma, ou imprima a lista do jeito que precisar.</p></div>${PRINTBAR}<div class="exgroup">${renderEx(w.n, exs)}</div>` : '<p>Sem exercícios nesta aula.</p>';
   const apEx = exs.length ? `<section class="blk"><h2><small>Exercícios</small>Lista da aula</h2><p>Respostas no fim da apostila; resoluções na versão online.</p>${exs.map((e, i) => `<div class="ex"><div class="k"><b>${w.n}.${i + 1}</b>${e.fonte === 'novo' ? '' : `<span>${esc(e.ref)}</span>`}</div>${enunOf(e)}</div>`).join('')}</section>
 <section class="blk"><h2>Respostas</h2><div class="anslist">${exs.map((e, i) => `<p><b>${w.n}.${i + 1}</b> ${e.resp}</p>`).join('')}</div></section>` : '';
-  const ap = `<div class="cover-meta"><span>${C.head}</span><span>Engenharia Civil · Engenharia Mecânica</span><span>1º semestre de 2027</span><span>Aula ${w.n}</span></div>${toPrint(contPrint)}${apEx}`;
+  const ap = `<div class="cover-meta"><span>${C.head}</span><span>Engenharia Civil · Engenharia Mecânica</span><span>1º semestre de 2027</span><span>Aula ${w.n}</span></div>${toPrint(contPrint)}`; // v2: apostila só com conteúdo e exemplos resolvidos; exercícios ficam na aba Exercícios
   const prev = w.n > 1 ? { href: `aula${pad(w.n - 1)}.html`, t: `Aula ${w.n - 1} · ${W[w.n - 2].titulo}` } : null;
   const next = w.n < W.length ? { href: `aula${pad(w.n + 1)}.html`, t: `Aula ${w.n + 1} · ${W[w.n].titulo}` } : null;
   const labLink = `<div class="callout no-print"><b class="t">Prática desta semana</b><p><a href="lab${pad(w.n)}.html">Lab ${w.n} · ${esc(w.lab.titulo)} →</a></p></div>`;
